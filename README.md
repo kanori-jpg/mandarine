@@ -24,7 +24,7 @@ hors connexion fonctionnent.
 | Page | Ce qu’elle contient |
 | --- | --- |
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
-| **Les histoires** | 9 textes gradués à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
+| **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Pinyin et tons** | les 5 tons, les 21 initiales, les 36 finales, les 8 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
@@ -41,7 +41,7 @@ index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
 style.css       tout le style, 5 thèmes de couleurs + mode nuit
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
-histoires.js    les 9 histoires et les mots de tous les jours (contenu seul)
+histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
@@ -152,18 +152,47 @@ et n'est lu qu'à la première fiche ouverte. Provenance et licence : voir `LICE
 
 ## Les histoires
 
-Neuf textes courts, de « Ma journée » au chengyu 画蛇添足, classés en trois niveaux. Le lecteur
+Neuf textes courts qui se lisent seuls, de « Ma journée » au chengyu 画蛇添足, plus un feuilleton
+en six épisodes, le tout classé en trois niveaux. Le lecteur
 découpe chaque phrase en mots — il prend le plus long mot connu, de quatre caractères à un — et
 toucher un mot ouvre la barre du bas : pinyin, sens, 🔊, ✍️ tracé, ➕ mes cartes. Le pinyin et la
 traduction sont cachés par défaut (deux boutons les montrent, et toucher une phrase ouvre la
 sienne seule). « ▶ Tout écouter » lit l'histoire phrase après phrase. La question de fin vaut
 +8 XP la première fois.
 
+### Le feuilleton
+
+« Le chat du cinquième » (五楼的猫) tient en six épisodes qui se suivent : un chat noir frappe
+chaque soir à la porte d'Anna, et il faut remonter jusqu'au cinquième étage pour savoir d'où il
+vient. Les épisodes montent de niveau au fil de l'histoire, gardent les mêmes personnages, et le
+vocabulaire d'un épisode resservira dans les suivants.
+
+Dans les données, un épisode est une histoire comme les autres avec deux champs de plus :
+`serie: 'doudou'` et `ep: 1`. La liste les montre à part, dans leur ordre, avec le bouton
+« Reprendre à l'épisode n » ; dans le lecteur, les flèches avant / après restent à l'intérieur du
+feuilleton au lieu de retomber sur les histoires seules.
+
+**Les étages** : en Chine le rez-de-chaussée est le 一楼, donc 三楼 n'est pas notre « troisième ».
+Les traductions du feuilleton gardent le compte chinois, celui qu'on lit dans le texte, et la
+glose du mot 楼 le dit.
+
 **Ajouter une histoire** : un objet de plus dans `HISTOIRES` (`histoires.js`), puis
 `python outils/sons.py` et `python outils/traces.py` pour les sons et les tracés des nouveaux mots.
 Les mots déjà dans le site n'ont pas à être répétés dans `mots` : seuls les mots nouveaux. Pour un
-mot outil qui revient partout, c'est `MOTS_COURANTS`, en haut du même fichier.
+mot outil qui revient partout, c'est `MOTS_COURANTS`, en haut du même fichier — et c'est aussi là
+que doit aller un mot employé par plusieurs histoires, sinon le découpage casse là où il manque
+(每天 redevient 每 + 天).
+
+**Relire une histoire neuve** : ouvrir le site, puis dans la console
+
+```js
+HISTOIRES.forEach((h) => { const d = dicoHistoire(h.mots);
+  h.texte.forEach((p) => console.log(decouper(p.hz, d).map((m) => m.t).join('|'))); });
+```
+
+Les mots sans glose s'affichent déjà en gris pâle dans la page, mais cette liste montre en plus
+les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « huit, douze ».
 
 ## Ce qui pourrait venir ensuite
 
-- Des articles, un feuilleton — pour aller plus loin que les histoires.
+- Des articles : des textes qui n'ont pas été écrits pour l'exercice (une recette, un mode d'emploi, un article de journal très court).

@@ -599,3 +599,22 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .pieces .piece:hover { color: var(--accent); }
 .pieces small { display: block; font-size: .72rem; color: var(--muted); text-align: center; margin-top: -2px; }
 .pieces .plus { color: var(--muted); font-size: 1.3rem; }
+
+/* ============ Le feuilleton ============ */
+.feuilleton h3 { display: flex; align-items: center; gap: 10px; }
+.feu-titre { margin: 2px 0 6px; }
+.feu-titre .hz { font-size: 1.25rem; margin-left: 4px; }
+.ep-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.ep-case {
+  display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.ep-case:hover { border-color: var(--accent); }
+.ep-case.lue { border-left: 5px solid var(--green); }
+.ep-n {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem;
+  display: grid; place-items: center;
+}
+.ep-case.lue .ep-n { background: var(--green); }
+.ep-band { color: var(--muted); font-size: .85rem; margin: 0 0 4px; }

@@ -47,18 +47,23 @@ document.addEventListener('click', (e) => {
 }, true);
 const NIVEAUX = { 1: 'Débutant', 2: 'Ça avance', 3: 'Plus costaud' };
 
+// Les histoires qui se lisent seules, et les épisodes du feuilleton, dans l'ordre
+const SEULES = HISTOIRES.filter((h) => !h.serie);
+const EPISODES = HISTOIRES.filter((h) => h.serie === FEUILLETON.id).sort((a, b) => a.ep - b.ep);
+const estLu = (h) => !!(S.histoires[h.id] || {}).lu;
+
 /* ============ La liste ============ */
 function histoires() {
   const lues = HISTOIRES.filter((h) => (S.histoires[h.id] || {}).lu).length;
   app.innerHTML = `
   <h2>Les histoires <span lang="zh-CN" class="h2-zh">故事</span></h2>
-  <p class="sub">De petits textes à lire en entier. Touche n’importe quel mot pour son pinyin, son sens et son son — le pinyin et la traduction restent cachés tant que tu n’en as pas besoin.</p>
+  <p class="sub">De petits textes à lire en entier, et un feuilleton en ${EPISODES.length} épisodes. Touche n’importe quel mot pour son pinyin, son sens et son son — le pinyin et la traduction restent cachés tant que tu n’en as pas besoin.</p>
   <section class="card">
     <p class="sub">${lues} / ${HISTOIRES.length} histoire${lues > 1 ? 's' : ''} lue${lues > 1 ? 's' : ''} · +8 XP la première fois</p>
     <div class="jauge"><i style="width:${Math.round((lues / HISTOIRES.length) * 100)}%"></i></div>
   </section>
   <div class="hist-liste mt">
-    ${HISTOIRES.map((h) => {
+    ${SEULES.map((h) => {
       const etat = S.histoires[h.id] || {};
       return `<a class="hist-case${etat.lu ? ' lue' : ''}" href="#/histoire/${h.id}">
         <span class="hist-em">${h.emoji}</span>
@@ -70,9 +75,36 @@ function histoires() {
         </span>
       </a>`;
     }).join('')}
-  </div>`;
+  </div>
+  ${blocFeuilleton()}`;
 }
 routes.histoires = histoires;
+
+/* ============ Le feuilleton ============ */
+function blocFeuilleton() {
+  const lus = EPISODES.filter(estLu).length;
+  // Là où on en est : le premier épisode pas encore lu, ou le premier tout court
+  const reprendre = EPISODES.find((e) => !estLu(e)) || EPISODES[0];
+  return `<section class="card mt feuilleton">
+    <h3><span class="hist-em">${FEUILLETON.emoji}</span> Le feuilleton</h3>
+    <p class="feu-titre"><b>${esc(FEUILLETON.titre)}</b> <span class="hz" lang="zh-CN">${esc(FEUILLETON.zh)}</span> ${PY(FEUILLETON.py)}</p>
+    <p>${esc(FEUILLETON.resume)}</p>
+    <p class="sub">${lus} / ${EPISODES.length} épisodes lus · ils se lisent dans l’ordre</p>
+    <div class="jauge"><i style="width:${Math.round((lus / EPISODES.length) * 100)}%"></i></div>
+    <ol class="ep-liste">
+      ${EPISODES.map((e) => `<li><a class="ep-case${estLu(e) ? ' lue' : ''}" href="#/histoire/${e.id}">
+        <span class="ep-n">${e.ep}</span>
+        <span class="hist-txt">
+          <b>${esc(e.titre)}</b>
+          <span class="hz" lang="zh-CN">${esc(e.zh)}</span> ${PY(e.py)}
+          <small>${esc(e.resume)}</small>
+          <small class="hist-meta">${NIVEAUX[e.niveau]} · ${e.texte.length} phrases${estLu(e) ? ' · ✅ lu' : ''}</small>
+        </span>
+      </a></li>`).join('')}
+    </ol>
+    <div class="row centre mt"><a class="btn" href="#/histoire/${reprendre.id}">${lus ? `▶ Reprendre à l’épisode ${reprendre.ep}` : '▶ Commencer l’épisode 1'}</a></div>
+  </section>`;
+}
 
 /* ============ Le lecteur ============ */
 function histoire(id) {
@@ -80,9 +112,15 @@ function histoire(id) {
   if (!h) { location.hash = '#/histoires'; return; }
   const dico = dicoHistoire(h.mots);
   const etat = S.histoires[h.id] || (S.histoires[h.id] = {});
+  // On ne saute pas du feuilleton aux histoires seules : chaque suite reste dans sa file
+  const file = h.serie ? EPISODES : SEULES;
+  const place = file.indexOf(h);
+  const avant = file[place - 1];
+  const apres = file[place + 1];
   app.innerHTML = `
   <a class="retour" href="#/histoires">← Les histoires</a>
   <section class="card hist-tete">
+    ${h.serie ? `<p class="ep-band">${FEUILLETON.emoji} ${esc(FEUILLETON.titre)} · épisode ${h.ep} sur ${EPISODES.length}</p>` : ''}
     <span class="hist-em gros">${h.emoji}</span>
     <h2>${esc(h.titre)}</h2>
     <p class="hz moyen" lang="zh-CN">${esc(h.zh)}</p>
@@ -122,8 +160,8 @@ function histoire(id) {
   </section>
 
   <div class="row centre mt">
-    ${h.id > 1 ? `<a class="btn ghost petit" href="#/histoire/${h.id - 1}">← ${esc(histoireDe(h.id - 1).titre)}</a>` : ''}
-    ${histoireDe(h.id + 1) ? `<a class="btn ghost petit" href="#/histoire/${h.id + 1}">${esc(histoireDe(h.id + 1).titre)} →</a>` : ''}
+    ${avant ? `<a class="btn ghost petit" href="#/histoire/${avant.id}">← ${esc(avant.titre)}</a>` : ''}
+    ${apres ? `<a class="btn${h.serie ? '' : ' ghost'} petit" href="#/histoire/${apres.id}">${h.serie ? `Épisode ${apres.ep} : ` : ''}${esc(apres.titre)} →</a>` : ''}
   </div>
   ${barreMot()}`;
 
