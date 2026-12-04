@@ -694,3 +694,5 @@ window.SONS = {
 "鼻子": "zh/4aac88471a3b.mp3",
 "龙": "zh/075e4194fa8f.mp3"
 };
+// Les sons refaits après un signalement 🚩 : le site efface leur drapeau pour qu'on les réécoute.
+window.SONS_REFAITS = {};

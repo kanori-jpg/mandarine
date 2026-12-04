@@ -77,6 +77,7 @@ const defaults = () => ({
   xp: 0, yuan: 0, days: {}, streak: 0, lastDay: null, cards: {}, badges: [], best: { chrono: 0, memoire: 0, tons: 0 },
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
+  sonsAvis: {}, sonsRefaitVu: {},
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
@@ -176,6 +177,9 @@ function confetti() {
 /* ============ Le son ============
    Les fichiers enregistrés (audio/sons.js) d'abord, sinon la voix chinoise du navigateur. */
 const SOUNDS = window.SONS || {};
+// L'enregistrement d'un texte — sauf s'il a été signalé 🚩 : en attendant qu'il soit refait,
+// c'est la voix du navigateur qui le lit (voir signaler.js).
+const fichierSon = (t) => ((S.sonsAvis || {})[t] === 'faux' ? null : SOUNDS[t] || null);
 let player = null, finSon = null;
 function stopAudio() {
   if (player) { player.pause(); player.onended = null; player.onerror = null; player = null; }
@@ -216,7 +220,7 @@ function speak(texte, vitesse = 1) {
       u.onend = fini; u.onerror = fini;
       speechSynthesis.speak(u);
     }
-    const f = SOUNDS[texte];
+    const f = fichierSon(texte);
     if (f) {
       player = LECTEUR;
       player.onended = fini;

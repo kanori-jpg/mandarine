@@ -32,6 +32,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin && url.href.startsWith(RACINE)) {
+    // Les signalements de sons (serveur local) : rien a garder, c'est une reponse du moment
+    if (url.pathname.includes('/api/')) return;
     if (req.mode === 'navigate') return e.respondWith(page(e));
     if (/\/audio\/.+\.(mp3|wav|ogg)$/i.test(url.pathname)) return e.respondWith(son(req));
     return e.respondWith(fichier(req));

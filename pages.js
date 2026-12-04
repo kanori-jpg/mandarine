@@ -424,6 +424,9 @@ function progres() {
     <h3>Mes réglages</h3>
     <label class="coche"><input type="checkbox" id="optPy" ${S.sansPinyin ? 'checked' : ''}> Cacher le pinyin dans les dialogues</label>
     <label class="coche"><input type="checkbox" id="optTrad" ${S.trad ? 'checked' : ''}> Montrer les caractères traditionnels</label>
+    <h3 class="mt">Les sons</h3>
+    <p class="sub">Un mot mal prononcé ? Touche 🚩 dans la bulle qui suit l’écoute : il sera refait avec une autre voix.</p>
+    <div class="row"><a class="btn ghost" href="#/sons">🔊 Les sons signalés</a></div>
     <h3 class="mt">Ma progression</h3>
     <p class="sub">Tout est gardé dans ce navigateur. Enregistre un fichier de temps en temps : c’est ta seule sauvegarde.</p>
     <div class="row">

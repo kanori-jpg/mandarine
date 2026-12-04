@@ -4,3 +4,4 @@ outils/
 serveur.py
 Lancer Zhongwen.bat
 __pycache__/
+audio/signalements.json

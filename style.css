@@ -428,6 +428,28 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
 .badge b { display: block; font-size: .85rem; }
 .badge small { color: var(--muted); font-size: .7rem; display: block; line-height: 1.35; }
 
+/* ============ Signaler un son ============ */
+.bulle-son {
+  position: fixed; right: 16px; bottom: 16px; z-index: 75; display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px 7px 16px;
+  box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: .22s;
+}
+.bulle-son.vu { opacity: 1; transform: none; pointer-events: auto; }
+.bulle-son .hz { font-size: 1.15rem; }
+.bulle-son-btn { background: var(--bg2); border-radius: 999px; padding: 6px 13px; font-weight: 800; font-size: .82rem; white-space: nowrap; }
+.bulle-son-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.bulle-son-btn.on { background: var(--accent); color: #fff; }
+.sons-liste { display: flex; flex-direction: column; gap: 7px; }
+.son-ligne { display: flex; align-items: center; gap: 12px; background: var(--bg2); border-radius: 12px; padding: 8px 13px; }
+.son-ecoute { background: var(--card); border-radius: 999px; padding: 6px 12px; }
+.son-ecoute:hover { background: var(--accent-soft); }
+.son-txt { flex: 1; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.son-txt small { color: var(--muted); }
+.commande {
+  flex: 1; min-width: 200px; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 10px;
+  font-family: ui-monospace, Consolas, monospace; font-size: .82rem; overflow-x: auto; white-space: nowrap;
+}
+
 /* ============ Toast et confettis ============ */
 #toast {
   position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);

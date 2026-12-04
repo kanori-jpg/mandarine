@@ -43,6 +43,7 @@ contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
+signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 audio/          les enregistrements (zh/*.mp3), sons.js la table, index.json le suivi
 outils/         scripts non publiés : sons.py (les voix), faire_icones.py
@@ -70,17 +71,31 @@ connexion. Si un son manque, la voix du navigateur prend le relais.
 ```
 python outils/sons.py            # fabrique les sons manquants et réécrit audio/sons.js
 python outils/sons.py --compter  # dit seulement ce qu'il y aurait à faire
-python outils/sons.py --refaire 你好 谢谢    # refait ces sons avec la voix suivante
+python outils/sons.py --liste    # les sons signalés 🚩 depuis le site
+python outils/sons.py --refaire  # refait tous les sons signalés, avec la voix suivante
+python outils/sons.py --refaire 你好 谢谢    # refait ces sons-là en particulier
 ```
 
 Le nom de chaque fichier est l'empreinte de son texte : ajouter du vocabulaire ne refait jamais les
 sons existants, et `audio/index.json` garde la trace de ce qui a été fabriqué. L'outil monte tout seul
 le `?v=` de `audio/sons.js` dans `index.html`.
 
+### Signaler un son mal prononcé 🚩
+
+Après chaque écoute, une bulle « 🚩 Mal prononcé ? » apparaît quelques secondes en bas de l'écran.
+Un son signalé est aussitôt écarté — c'est la voix du navigateur qui le lit — et la page
+**« Les sons »** (`#/sons`, lien depuis *Mes progrès*) liste ce qui reste à refaire.
+
+Quand le site est ouvert avec `Lancer Zhongwen.bat`, le signalement part vers `serveur.py`, qui
+l'écrit dans `audio/signalements.json` (non publié). Il suffit alors de dire
+« j'ai signalé des sons » ou de lancer `python outils/sons.py --refaire` : chaque son est refait avec
+la voix suivante (*Xiaoxiao*, *Yunxi*, *Xiaoyi*, *Yunjian*), l'ancien fichier est supprimé, et le
+🚩 s'efface tout seul sur le site pour qu'on réécoute. Signalé depuis le téléphone, le 🚩 reste dans
+le navigateur : la page « Les sons » donne la commande à copier.
+
 ## Ce qui pourrait venir ensuite
 
 - De vraies voix humaines (Lingua Libre, Wikimedia) en plus de la synthèse.
-- Un bouton 🚩 pour signaler un son mal prononcé, comme dans Ivrit.
 - Le tracé animé des caractères (ordre des traits).
 - Des histoires à lire, des articles, un feuilleton — comme dans Ivrit.
 - Les clés : lister aussi les caractères qui les contiennent (il y faudrait une table des composants).
