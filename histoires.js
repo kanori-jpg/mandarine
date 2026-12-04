@@ -41,6 +41,11 @@ const MOTS_COURANTS = [
   ['事', 'shì', 'affaire, chose'], ['添', 'tiān', 'ajouter'], ['足', 'zú', 'pied ; suffisant'],
   ['一起', 'yìqǐ', 'ensemble'], ['名字', 'míngzi', 'prénom, nom'],
   ['高高兴兴', 'gāogāo-xìngxìng', 'tout content (forme redoublée)'],
+  ['一点', 'yìdiǎn', 'un peu'], ['吧', 'ba', 'particule : proposition, « allez »'],
+  ['常常', 'chángcháng', 'souvent'], ['可是', 'kěshì', 'mais'], ['就是', 'jiùshì', 'c’est justement, cela veut dire'],
+  ['那个', 'nà ge', 'celui-là, ce…'], ['吃饭', 'chīfàn', 'prendre un repas'],
+  ['十一', 'shíyī', 'onze'], ['十二', 'shí’èr', 'douze'], ['十六', 'shíliù', 'seize'],
+  ['好吧', 'hǎo ba', 'bon, d’accord'], ['什么', 'shénme', 'quoi, quel'],
 ];
 
 const HISTOIRES = [
@@ -59,7 +64,7 @@ const HISTOIRES = [
     mots: [
       ['每天', 'měitiān', 'tous les jours'], ['起床', 'qǐchuáng', 'se lever'], ['先', 'xiān', 'd’abord'],
       ['然后', 'ránhòu', 'ensuite'], ['上班', 'shàngbān', 'aller au travail'], ['常常', 'chángcháng', 'souvent'],
-      ['忘', 'wàng', 'oublier'], ['一会儿', 'yíhuìr', 'un moment'],
+      ['忘', 'wàng', 'oublier'], ['一会儿', 'yíhuìr', 'un moment'], ['早饭', 'zǎofàn', 'petit-déjeuner'],
     ],
     question: { q: 'À quelle heure se lève-t-elle ?', choix: ['六点 — six heures', '七点半 — sept heures et demie', '十一点 — onze heures'], bonne: 0 },
   },
@@ -73,7 +78,7 @@ const HISTOIRES = [
       { hz: '早上它坐在窗户前面看鸟。', py: 'Zǎoshang tā zuò zài chuānghu qiánmiàn kàn niǎo.', fr: 'Le matin il s’assied devant la fenêtre et regarde les oiseaux.' },
       { hz: '我叫它的名字，它不看我。', py: 'Wǒ jiào tā de míngzi, tā bú kàn wǒ.', fr: 'J’appelle son nom : il ne me regarde pas.' },
       { hz: '我打开一个鱼罐头，它马上来了。', py: 'Wǒ dǎkāi yí ge yú guàntou, tā mǎshàng lái le.', fr: 'J’ouvre une boîte de poisson : il arrive tout de suite.' },
-      { hz: '猫听不懂名字，可是听得懂鱼。', py: 'Māo tīng bu dǒng míngzi, kěshì tīng de dǒng yú.', fr: 'Le chat ne comprend pas les prénoms, mais il comprend le poisson.' },
+      { hz: '猫听不懂名字，可是听得懂鱼。', py: 'Māo tīng bu dǒng míngzi, kěshì tīng de dǒng yú.', fr: 'Le chat ne comprend pas les noms, mais il comprend le poisson.' },
     ],
     mots: [
       ['只', 'zhī', 'classificateur des animaux'], ['睡觉', 'shuìjiào', 'dormir'], ['小时', 'xiǎoshí', 'heure (durée)'],
@@ -85,7 +90,7 @@ const HISTOIRES = [
   },
   {
     id: 3, emoji: '👨‍👩‍👦', niveau: 1, titre: 'Ma famille', zh: '我的家', py: 'Wǒ de jiā',
-    resume: 'Quatre personnes, un chien, et les dimanches au parc.',
+    resume: 'Quatre personnes, un chien, et les week-ends au parc.',
     texte: [
       { hz: '我家有四个人：爸爸、妈妈、弟弟和我。', py: 'Wǒ jiā yǒu sì ge rén: bàba, māma, dìdi hé wǒ.', fr: 'Nous sommes quatre : papa, maman, mon petit frère et moi.' },
       { hz: '爸爸是老师，他在大学教中文。', py: 'Bàba shì lǎoshī, tā zài dàxué jiāo Zhōngwén.', fr: 'Papa est professeur, il enseigne le chinois à l’université.' },
@@ -99,7 +104,7 @@ const HISTOIRES = [
       ['大学', 'dàxué', 'université'], ['教', 'jiāo', 'enseigner'], ['医生', 'yīshēng', 'médecin'],
       ['今年', 'jīnnián', 'cette année'], ['岁', 'suì', 'an (âge)'], ['踢', 'tī', 'taper du pied'],
       ['足球', 'zúqiú', 'football'], ['周末', 'zhōumò', 'week-end'], ['公园', 'gōngyuán', 'parc'],
-      ['时候', 'shíhou', 'moment'],
+      ['时候', 'shíhou', 'moment'], ['小黑', 'Xiǎo Hēi', 'Petit Noir (le chien)'],
     ],
     question: { q: 'Quel âge a le petit frère ?', choix: ['十岁 — dix ans', '四岁 — quatre ans', '十四岁 — quatorze ans'], bonne: 0 },
   },
@@ -110,7 +115,7 @@ const HISTOIRES = [
       { hz: '服务员：你好，几位？', py: 'Fúwùyuán: Nǐ hǎo, jǐ wèi?', fr: 'Le serveur : Bonjour, vous êtes combien ?' },
       { hz: '小明：两位，谢谢。', py: 'Xiǎo Míng: Liǎng wèi, xièxie.', fr: 'Xiao Ming : Deux, merci.' },
       { hz: '服务员：你们想吃什么？', py: 'Fúwùyuán: Nǐmen xiǎng chī shénme?', fr: 'Le serveur : Qu’est-ce que vous voulez manger ?' },
-      { hz: '小明：我要一碗牛肉面。', py: 'Xiǎo Míng: Wǒ yào yì wǎn niúròu miàn.', fr: 'Xiao Ming : Je voudrais un bol de nouilles au bœuf.' },
+      { hz: '小明：我要一碗牛肉面。', py: 'Xiǎo Míng: Wǒ yào yì wǎn niúròumiàn.', fr: 'Xiao Ming : Je voudrais un bol de nouilles au bœuf.' },
       { hz: '丽丽：我不吃肉，我要一个青菜。', py: 'Lìli: Wǒ bù chī ròu, wǒ yào yí ge qīngcài.', fr: 'Lili : Je ne mange pas de viande, je voudrais un légume vert.' },
       { hz: '服务员：喝点什么？', py: 'Fúwùyuán: Hē diǎn shénme?', fr: 'Le serveur : Et à boire ?' },
       { hz: '小明：两杯茶，谢谢。', py: 'Xiǎo Míng: Liǎng bēi chá, xièxie.', fr: 'Xiao Ming : Deux thés, merci.' },
@@ -119,13 +124,13 @@ const HISTOIRES = [
     mots: [
       ['服务员', 'fúwùyuán', 'serveur, serveuse'], ['位', 'wèi', 'classificateur poli des personnes'],
       ['碗', 'wǎn', 'bol'], ['牛肉', 'niúròu', 'bœuf'], ['肉', 'ròu', 'viande'],
-      ['青菜', 'qīngcài', 'légume vert'], ['好吃', 'hǎochī', 'bon (à manger)'], ['高兴', 'gāoxìng', 'content'],
+      ['牛肉面', 'niúròumiàn', 'nouilles au bœuf'], ['青菜', 'qīngcài', 'légume vert'], ['好吃', 'hǎochī', 'bon (à manger)'], ['很好吃', 'hěn hǎochī', 'très bon'], ['高兴', 'gāoxìng', 'content'],
     ],
     question: { q: 'Pourquoi Lili ne prend-elle pas les nouilles au bœuf ?', choix: ['Elle ne mange pas de viande', 'Elle n’a pas faim', 'C’est trop cher'], bonne: 0 },
   },
   {
     id: 5, emoji: '🍎', niveau: 2, titre: 'Au marché', zh: '买东西', py: 'Mǎi dōngxi',
-    resume: 'Marchander un kilo de pommes, comme tout le monde le fait là-bas.',
+    resume: 'Marchander un kilo de pommes, un samedi matin au marché.',
     texte: [
       { hz: '星期六早上，丽丽去市场买菜。', py: 'Xīngqīliù zǎoshang, Lìli qù shìchǎng mǎi cài.', fr: 'Samedi matin, Lili va faire ses courses au marché.' },
       { hz: '市场里人很多，很热闹。', py: 'Shìchǎng lǐ rén hěn duō, hěn rènao.', fr: 'Il y a beaucoup de monde, c’est très animé.' },
@@ -146,7 +151,7 @@ const HISTOIRES = [
     id: 6, emoji: '🧭', niveau: 2, titre: 'Demander son chemin', zh: '问路', py: 'Wèn lù',
     resume: 'Première fois à Pékin, et la gare introuvable.',
     texte: [
-      { hz: '我第一次来北京，不认识路。', py: 'Wǒ dì-yī cì lái Běijīng, bú rènshi lù.', fr: 'C’est la première fois que je viens à Pékin, je ne connais pas les rues.' },
+      { hz: '我第一次来北京，不认识路。', py: 'Wǒ dì-yī cì lái Běijīng, bú rènshi lù.', fr: 'C’est la première fois que je viens à Pékin, je ne connais pas le chemin.' },
       { hz: '我想去火车站，可是找不到。', py: 'Wǒ xiǎng qù huǒchēzhàn, kěshì zhǎo bu dào.', fr: 'Je veux aller à la gare, mais je ne la trouve pas.' },
       { hz: '我问一个老人：请问，火车站怎么走？', py: 'Wǒ wèn yí ge lǎorén: Qǐngwèn, huǒchēzhàn zěnme zǒu?', fr: 'Je demande à un vieux monsieur : excusez-moi, par où va-t-on à la gare ?' },
       { hz: '他说：一直走，到红绿灯往左拐。', py: 'Tā shuō: Yìzhí zǒu, dào hónglǜdēng wǎng zuǒ guǎi.', fr: 'Il dit : tout droit, et au feu vous tournez à gauche.' },
@@ -169,7 +174,7 @@ const HISTOIRES = [
     texte: [
       { hz: '春节是中国最重要的节日。', py: 'Chūnjié shì Zhōngguó zuì zhòngyào de jiérì.', fr: 'La fête du printemps est la fête la plus importante de Chine.' },
       { hz: '过年以前，大家都回家。', py: 'Guònián yǐqián, dàjiā dōu huí jiā.', fr: 'Avant le Nouvel An, tout le monde rentre chez soi.' },
-      { hz: '门上贴着红色的对联。', py: 'Mén shàng tiē zhe hóngsè de duìlián.', fr: 'Sur les portes sont collées des sentences rouges.' },
+      { hz: '门上贴着红色的对联。', py: 'Mén shàng tiēzhe hóngsè de duìlián.', fr: 'Sur les portes sont collées des bandes rouges couvertes de vœux.' },
       { hz: '年三十晚上，全家人一起吃饺子。', py: 'Nián sānshí wǎnshang, quánjiā rén yìqǐ chī jiǎozi.', fr: 'Le soir du réveillon, toute la famille mange des raviolis.' },
       { hz: '孩子们收到红包，非常高兴。', py: 'Háizimen shōudào hóngbāo, fēicháng gāoxìng.', fr: 'Les enfants reçoivent des enveloppes rouges, ils sont ravis.' },
       { hz: '十二点，外面有很多烟花。', py: 'Shí’èr diǎn, wàimiàn yǒu hěn duō yānhuā.', fr: 'À minuit, dehors, il y a beaucoup de feux d’artifice.' },
@@ -178,7 +183,7 @@ const HISTOIRES = [
     mots: [
       ['春节', 'Chūnjié', 'la fête du printemps'], ['重要', 'zhòngyào', 'important'], ['节日', 'jiérì', 'fête'],
       ['过年', 'guònián', 'passer le Nouvel An'], ['以前', 'yǐqián', 'avant'], ['贴', 'tiē', 'coller'],
-      ['对联', 'duìlián', 'sentence parallèle (bande rouge)'], ['饺子', 'jiǎozi', 'raviolis'],
+      ['对联', 'duìlián', 'sentence parallèle (bande rouge)'], ['年三十', 'nián sānshí', 'le soir du réveillon du Nouvel An'], ['全家人', 'quánjiā rén', 'toute la famille'], ['饺子', 'jiǎozi', 'raviolis'],
       ['红包', 'hóngbāo', 'enveloppe rouge'], ['非常', 'fēicháng', 'extrêmement'], ['烟花', 'yānhuā', 'feu d’artifice'],
     ],
     question: { q: 'Que mange la famille le soir du réveillon ?', choix: ['饺子 — des raviolis', '面条 — des nouilles', '月饼 — des gâteaux de lune'], bonne: 0 },
@@ -187,12 +192,12 @@ const HISTOIRES = [
     id: 8, emoji: '🐍', niveau: 3, titre: 'Dessiner des pattes au serpent', zh: '画蛇添足', py: 'Huà shé tiān zú',
     resume: 'L’histoire derrière le chengyu : en faire trop, c’est tout perdre.',
     texte: [
-      { hz: '很久以前，几个人一起喝酒。', py: 'Hěn jiǔ yǐqián, jǐ ge rén yìqǐ hē jiǔ.', fr: 'Il y a très longtemps, plusieurs hommes buvaient ensemble.' },
+      { hz: '很久以前，几个人一起喝酒。', py: 'Hěn jiǔ yǐqián, jǐ ge rén yìqǐ hē jiǔ.', fr: 'Il y a très longtemps, quelques personnes buvaient ensemble.' },
       { hz: '酒不多，大家都想喝。', py: 'Jiǔ bù duō, dàjiā dōu xiǎng hē.', fr: 'Il n’y avait pas beaucoup de vin, et tous voulaient en boire.' },
       { hz: '有人说：我们画蛇吧，谁最快谁喝。', py: 'Yǒu rén shuō: Wǒmen huà shé ba, shéi zuì kuài shéi hē.', fr: 'Quelqu’un dit : dessinons un serpent — le plus rapide boira.' },
       { hz: '一个人很快就画好了。', py: 'Yí ge rén hěn kuài jiù huà hǎo le.', fr: 'L’un d’eux eut vite fini son dessin.' },
       { hz: '他看见别人还没画完，就给蛇加了四只脚。', py: 'Tā kànjiàn biérén hái méi huà wán, jiù gěi shé jiā le sì zhī jiǎo.', fr: 'Voyant que les autres n’avaient pas terminé, il ajouta quatre pattes à son serpent.' },
-      { hz: '这时候，另一个人画完了，拿起酒就喝。', py: 'Zhè shíhou, lìng yí ge rén huà wán le, ná qǐ jiǔ jiù hē.', fr: 'À ce moment-là, un autre finit, prit le vin et but.' },
+      { hz: '这时候，另一个人画完了，拿起酒就喝。', py: 'Zhè shíhou, lìng yí ge rén huà wán le, náqǐ jiǔ jiù hē.', fr: 'À ce moment-là, un autre finit, prit le vin et but.' },
       { hz: '他说：蛇没有脚，你画的不是蛇。', py: 'Tā shuō: Shé méiyǒu jiǎo, nǐ huà de bú shì shé.', fr: 'Il dit : un serpent n’a pas de pattes — ce que tu as dessiné n’est pas un serpent.' },
       { hz: '从那以后，画蛇添足就是做多余的事。', py: 'Cóng nà yǐhòu, huà shé tiān zú jiùshì zuò duōyú de shì.', fr: 'Depuis, « dessiner des pattes au serpent » veut dire en faire trop.' },
     ],
@@ -200,7 +205,7 @@ const HISTOIRES = [
       ['很久', 'hěn jiǔ', 'très longtemps'], ['酒', 'jiǔ', 'alcool, vin'], ['画', 'huà', 'dessiner'],
       ['蛇', 'shé', 'serpent'], ['谁', 'shéi', 'qui'], ['快', 'kuài', 'rapide'], ['别人', 'biérén', 'les autres'],
       ['完', 'wán', 'finir'], ['加', 'jiā', 'ajouter'], ['脚', 'jiǎo', 'pied, patte'], ['另', 'lìng', 'un autre'],
-      ['拿', 'ná', 'prendre'], ['多余', 'duōyú', 'superflu'],
+      ['拿', 'ná', 'prendre'], ['拿起', 'náqǐ', 'prendre en main'], ['多余', 'duōyú', 'superflu'], ['画蛇添足', 'huà shé tiān zú', 'dessiner des pattes au serpent : en faire trop'],
     ],
     question: { q: 'Pourquoi n’a-t-il pas bu le vin ?', choix: ['Il a ajouté des pattes au serpent', 'Il dessinait trop lentement', 'Il ne voulait pas boire'], bonne: 0 },
   },
