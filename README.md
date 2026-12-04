@@ -44,8 +44,8 @@ app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
 sw.js, pwa.js   le site hors connexion, l'application installable
-audio/sons.js   les enregistrements ({} pour l'instant : c'est la voix du navigateur qui lit)
-outils/         scripts qui ne sont pas publiés (fabrication des icônes)
+audio/          les enregistrements (zh/*.mp3), sons.js la table, index.json le suivi
+outils/         scripts non publiés : sons.py (les voix), faire_icones.py
 ```
 
 ## Les conventions
@@ -62,16 +62,25 @@ outils/         scripts qui ne sont pas publiés (fabrication des icônes)
 
 ## Le son
 
-Les mots sont lus par la voix chinoise de l’appareil. Sur Windows, la meilleure est celle de
-Microsoft Edge ; dans Chrome, il faut que la voix « Chinois (simplifié) » soit installée dans Windows
-(Paramètres → Heure et langue → Voix).
+Chaque mot, phrase et réplique de dialogue a son enregistrement dans `audio/zh/`, fabriqué par
+**`outils/sons.py`** avec les voix neuronales chinoises de Microsoft (`edge-tts`, voix *Xiaoxiao*,
+ralenties de 10 %). L'appareil garde les sons dès la première écoute : ils marchent ensuite hors
+connexion. Si un son manque, la voix du navigateur prend le relais.
 
-Des enregistrements pourront être ajoutés plus tard dans `audio/` : il suffira de remplir
-`audio/sons.js` (`{ "你好": "nihao.mp3" }`) et ils passeront avant la synthèse, comme dans Ivrit.
+```
+python outils/sons.py            # fabrique les sons manquants et réécrit audio/sons.js
+python outils/sons.py --compter  # dit seulement ce qu'il y aurait à faire
+python outils/sons.py --refaire 你好 谢谢    # refait ces sons avec la voix suivante
+```
+
+Le nom de chaque fichier est l'empreinte de son texte : ajouter du vocabulaire ne refait jamais les
+sons existants, et `audio/index.json` garde la trace de ce qui a été fabriqué. L'outil monte tout seul
+le `?v=` de `audio/sons.js` dans `index.html`.
 
 ## Ce qui pourrait venir ensuite
 
-- Des vrais enregistrements audio, et un outil pour les fabriquer.
+- De vraies voix humaines (Lingua Libre, Wikimedia) en plus de la synthèse.
+- Un bouton 🚩 pour signaler un son mal prononcé, comme dans Ivrit.
 - Le tracé animé des caractères (ordre des traits).
 - Des histoires à lire, des articles, un feuilleton — comme dans Ivrit.
 - Les clés : lister aussi les caractères qui les contiennent (il y faudrait une table des composants).

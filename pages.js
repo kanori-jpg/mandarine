@@ -482,8 +482,8 @@ function credits() {
   </section>
   <section class="card mt">
     <h3>Les sons</h3>
-    <p>Les mots sont lus par la voix chinoise de l’appareil (synthèse vocale du navigateur). Sur Windows, la meilleure est celle de Microsoft Edge ; on peut aussi ajouter la voix « Chinois (simplifié) » dans les paramètres de Windows.</p>
-    <p class="sub">Des enregistrements pourront être ajoutés plus tard dans <code>audio/</code> : ils passeront alors avant la synthèse.</p>
+    <p>Les mots, les phrases et les dialogues sont enregistrés un par un avec les voix neuronales chinoises de Microsoft (<code>edge-tts</code>), voix <i>Xiaoxiao</i>, lues à 90 % de la vitesse normale. Les fichiers sont dans <code>audio/</code> et l’appareil les garde dès la première écoute : ils fonctionnent ensuite sans connexion.</p>
+    <p class="sub">Si un enregistrement manque, c’est la voix chinoise du navigateur qui prend le relais. Le bouton 🐢 qui apparaît après l’écoute rejoue le son plus lentement, sans changer la hauteur de la voix.</p>
   </section>
   <section class="card mt">
     <h3>La langue</h3>
