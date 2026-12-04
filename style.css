@@ -4,22 +4,27 @@
    ============================================================ */
 
 :root {
-  --bg: #f7f3ea;
-  --bg2: #efe8da;
-  --ink: #23262c;
-  --muted: #6d6a63;
-  --card: #fffdf8;
-  --line: #e4dccb;
-  --accent: #c0392b;
-  --accent-soft: #fbe9e5;
-  --accent-fonce: #8e2a20;
-  --gold: #c99b3f;
+  --bg: #f4eee1;
+  --bg2: #e9e0cd;
+  --ink: #272a2f;
+  --muted: #736e63;
+  --card: #fffdf7;
+  --line: #ded3bd;
+  --accent: #a8372a;          /* 朱砂, le cinabre des sceaux */
+  --accent-soft: #f7e7e1;
+  --accent-fonce: #7d2419;
+  --gold: #bd9442;
   --green: #3f9b6d;
   --red: #d94f45;
   --blue: #3c6fd1;
-  --radius: 16px;
-  --shadow: 0 6px 22px rgba(35, 38, 44, .08);
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(70, 58, 40, .07);
   --rail: 92px;
+  /* Le décor : la couleur de l'encre et le voile de papier des cartes */
+  --encre: #2f3640;
+  --voile: rgba(255, 253, 247, .88);
+  --lavis: rgba(146, 132, 104, .10);
+  --serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
   /* Les tons, toujours les mêmes couleurs */
   --t1: #d4322a;
   --t2: #d98a1f;
@@ -27,11 +32,11 @@
   --t4: #3360c4;
   --t5: #8a8a8a;
 }
-html[data-theme="lanterne"] { --bg: #fdf4ef; --bg2: #f8e7dc; --card: #fffaf6; --line: #f0dccd; --accent: #d94f45; --accent-soft: #fde8e4; --accent-fonce: #a5342c; --gold: #e2a33d; }
-html[data-theme="jade"] { --bg: #f1f7f3; --bg2: #e3efe7; --card: #fbfefc; --line: #d8e7dd; --accent: #2f8f6a; --accent-soft: #e3f2ea; --accent-fonce: #1f6a4d; --gold: #c9a63f; }
-html[data-theme="nuit"] { --bg: #171c28; --bg2: #121620; --ink: #e9ecf3; --muted: #9aa3b5; --card: #1f2634; --line: #2c3545; --accent: #e8734d; --accent-soft: #33261f; --accent-fonce: #c05435; --gold: #d9b24c; --shadow: 0 6px 22px rgba(0, 0, 0, .35); }
-html[data-theme="pivoine"] { --bg: #fdf2f6; --bg2: #f7e3ec; --card: #fffafc; --line: #f0d8e3; --accent: #b5538f; --accent-soft: #fae7f2; --accent-fonce: #8a3a6c; --gold: #d49a4f; }
-html[data-nuit="oui"] { --bg: #14171f; --bg2: #0f1218; --ink: #e8ebf1; --muted: #98a0ae; --card: #1c2029; --line: #2a303b; --accent-soft: #2a2420; --shadow: 0 6px 22px rgba(0, 0, 0, .4); }
+html[data-theme="lanterne"] { --bg: #fcf1e9; --bg2: #f6e3d6; --card: #fffaf6; --line: #eed9c8; --accent: #c6453a; --accent-soft: #fde8e4; --accent-fonce: #96302a; --gold: #e2a33d; --encre: #4a3a33; --voile: rgba(255, 250, 246, .88); --lavis: rgba(170, 120, 90, .10); }
+html[data-theme="jade"] { --bg: #eff5f0; --bg2: #e0ebe3; --card: #fbfefc; --line: #d2e2d7; --accent: #2f8f6a; --accent-soft: #e3f2ea; --accent-fonce: #1f6a4d; --gold: #c9a63f; --encre: #26423a; --voile: rgba(251, 254, 252, .88); --lavis: rgba(80, 130, 105, .10); }
+html[data-theme="nuit"] { --bg: #171c28; --bg2: #121620; --ink: #e9ecf3; --muted: #9aa3b5; --card: #1f2634; --line: #2c3545; --accent: #e8734d; --accent-soft: #33261f; --accent-fonce: #c05435; --gold: #d9b24c; --shadow: 0 10px 30px rgba(0, 0, 0, .35); --encre: #9fb4d6; --voile: rgba(31, 38, 52, .86); --lavis: rgba(120, 150, 200, .10); }
+html[data-theme="pivoine"] { --bg: #fbf0f4; --bg2: #f5e0ea; --card: #fffafc; --line: #eed3e0; --accent: #b5538f; --accent-soft: #fae7f2; --accent-fonce: #8a3a6c; --gold: #d49a4f; --encre: #4a2c3e; --voile: rgba(255, 250, 252, .88); --lavis: rgba(160, 100, 140, .10); }
+html[data-nuit="oui"] { --bg: #14171f; --bg2: #0f1218; --ink: #e8ebf1; --muted: #98a0ae; --card: #1c2029; --line: #2a303b; --accent-soft: #2a2420; --shadow: 0 10px 30px rgba(0, 0, 0, .4); --encre: #8fa4c4; --voile: rgba(28, 32, 41, .86); --lavis: rgba(110, 140, 190, .09); }
 html[data-nuit="oui"] .ban-encre { opacity: .25; }
 
 * { box-sizing: border-box; }
@@ -40,16 +45,30 @@ body {
   margin: 0;
   font-family: 'Nunito', system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: var(--bg);
   min-height: 100vh;
+  /* Du papier de riz : deux lavis très pâles, et la trame des fibres */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 18% -12%, rgba(255, 255, 255, .5), transparent 62%),
+    radial-gradient(900px 520px at 102% 2%, var(--lavis), transparent 66%),
+    repeating-linear-gradient(93deg, rgba(120, 108, 86, .030) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(3deg, rgba(120, 108, 86, .022) 0 1px, transparent 1px 4px);
+  background-attachment: fixed;
 }
 .hz, [lang="zh-CN"], [lang="zh-TW"] { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 600; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
 input { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
-h1, h2, h3 { margin: 0 0 .4em; line-height: 1.2; }
-h2 { font-size: 1.55rem; }
-h3 { font-size: 1.15rem; }
+h1, h2, h3 { margin: 0 0 .4em; line-height: 1.2; font-family: var(--serif); font-weight: 600; letter-spacing: .005em; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.4rem; }
+/* Un coup de pinceau sous les titres de page */
+main > h2::after {
+  content: ''; display: block; width: 84px; height: 7px; margin-top: 4px;
+  background-color: var(--accent); opacity: .75;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M1 5.6q10-3.4 26-3.6 18-.2 34 1.2 16 1.4 38 .4-20 4.6-40 4.4-18-.2-34-1.4Q10 5.4 1 5.6z'/></svg>") no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M1 5.6q10-3.4 26-3.6 18-.2 34 1.2 16 1.4 38 .4-20 4.6-40 4.4-18-.2-34-1.4Q10 5.4 1 5.6z'/></svg>") no-repeat center / 100% 100%;
+}
 p { line-height: 1.6; }
 code { background: var(--bg2); padding: 1px 5px; border-radius: 5px; font-size: .9em; }
 
@@ -67,17 +86,19 @@ code { background: var(--bg2); padding: 1px 5px; border-radius: 5px; font-size: 
 .hz.enorme { font-size: 4.2rem; }
 
 /* ============ La coquille ============ */
-.shell { display: flex; min-height: 100vh; }
+.shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
 .rail {
   width: var(--rail); flex: none; position: sticky; top: 0; height: 100vh;
-  background: var(--card); border-right: 1px solid var(--line);
+  background: var(--voile); backdrop-filter: blur(7px); border-right: 1px solid var(--line);
   display: flex; flex-direction: column; align-items: center; padding: 12px 0; z-index: 30;
 }
 .rail-ruban { display: flex; flex-direction: column; align-items: center; height: 100%; width: 100%; }
+/* Le logo est un sceau : carré, rouge cinabre, avec son liseré blanc */
 .rail-logo {
-  width: 52px; height: 52px; flex: none; border-radius: 12px; background: var(--accent); color: #fff;
-  display: grid; place-items: center; font-size: 1.9rem; font-family: 'Noto Serif SC', serif; font-weight: 700;
-  box-shadow: 0 3px 0 var(--accent-fonce); margin-bottom: 14px;
+  width: 52px; height: 52px; flex: none; border-radius: 7px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 1.85rem; font-family: 'Noto Serif SC', serif; font-weight: 700;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .4), 0 3px 10px rgba(80, 30, 20, .22);
+  margin-bottom: 14px;
 }
 .nav { display: flex; flex-direction: column; gap: 2px; width: 100%; overflow-y: auto; flex: 1; scrollbar-width: thin; }
 .nav::-webkit-scrollbar { width: 5px; }
@@ -115,17 +136,19 @@ code { background: var(--bg2); padding: 1px 5px; border-radius: 5px; font-size: 
 .content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .top {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 25;
+  padding: 10px 20px; background: var(--voile); backdrop-filter: blur(7px);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 25;
 }
 .stats { display: flex; gap: 6px; font-weight: 800; font-size: .9rem; }
 .stats span { background: var(--bg2); padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
 .top-actions { display: flex; gap: 8px; }
 .save-top { background: var(--bg2); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
 .save-top:hover { background: var(--accent-soft); color: var(--accent); }
-main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 90px; }
+/* La marge du bas est large expres : c'est la que le paysage a l'encre respire. */
+main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px; }
 
 /* ============ Briques communes ============ */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.card { background: var(--voile); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
 .mt { margin-top: 18px; }
 .center, .centre { text-align: center; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -480,6 +503,7 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
   .rail-themes { left: 8px; right: 8px; bottom: auto; top: 62px; }
   .nav-fl { display: none; }
   .banniere { grid-template-columns: 1fr; padding: 20px; }
+  .ban-dragon { width: 48%; opacity: .34; right: -18px; }
   .banniere h1 { font-size: 2.3rem; }
   .top { padding: 8px 12px; }
   main { padding: 16px 12px 70px; }
@@ -661,3 +685,84 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .chg-q:first-of-type { border-top: 0; }
 .chg-mot { margin: 10px 0 0; }
 .chg-pourquoi { margin: 2px 0 8px; color: var(--muted); font-size: .9rem; }
+
+/* ============================================================
+   Le décor : le paysage à l'encre et le dragon des nuages
+   Peints en SVG dans index.html, derrière tout le reste, et
+   teints par --encre : chaque thème et le mode nuit les suivent.
+   ============================================================ */
+.decor {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  color: var(--encre);
+}
+.decor-paysage {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  width: 100%; height: min(44vh, 360px);
+}
+.mt-loin { fill: currentColor; opacity: .11; }
+.mt-milieu { fill: currentColor; opacity: .16; }
+.mt-pres { fill: currentColor; opacity: .24; }
+.mt-pres .pins path, .mt-pres .barques path {
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.mt-temple { opacity: .34; }
+.mt-temple-loin { opacity: .13; }
+.pagode path { fill: currentColor; }
+.pagode .pag-jour { fill: var(--bg); }
+
+.dragon { display: block; width: 100%; height: auto; }
+/* Le fantôme : à gauche, retourné, assez pâle pour ne jamais gêner une lecture. */
+.decor-dragon {
+  position: absolute; left: -7vw; top: 22vh;
+  width: min(32vw, 340px); opacity: .08; transform: scaleX(-1);
+}
+/* Celui de la bannière, lui, est fait pour être vu. Dès qu'il y a de la place il prend sa
+   propre colonne, entre le titre et le mot du jour ; sur un téléphone il se replie dans le
+   coin, derrière le texte. */
+.ban-dragon {
+  position: absolute; right: -14px; top: -10px; width: min(40%, 215px);
+  color: var(--encre); opacity: .5; pointer-events: none;
+}
+@media (min-width: 880px) {
+  .banniere { grid-template-columns: 1.7fr 170px 1.05fr; }
+  .ban-txt { order: 1; }
+  .ban-dragon { order: 2; position: static; width: 170px; opacity: .75; align-self: center; }
+  .ban-mot { order: 3; }
+}
+/* dr-reserve, dr-gap et le ventre du nuage sont peints couleur papier : l'œil, les plis de la
+   crinière et la queue avalée se creusent dans l'encre au lieu d'être dessinés par-dessus. */
+.dr-plein { fill: currentColor; stroke: none; }
+.dr-trait { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.dr-reserve { fill: var(--bg); stroke: none; }
+.dr-gap { fill: none; stroke: var(--bg); stroke-linecap: round; stroke-linejoin: round; }
+.dr-nuage { fill: var(--bg); stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
+.dr-brume { fill: none; stroke: currentColor; stroke-linecap: round; opacity: .5; }
+
+/* Sur un téléphone, le dragon passerait derrière le titre : il remonte dans le coin */
+@media (max-width: 760px) {
+  .decor-dragon { top: 30vh; left: -14vw; width: 58vw; opacity: .07; }
+  .decor-paysage { height: min(30vh, 240px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .decor-dragon { animation: dragon-souffle 26s ease-in-out infinite; }
+}
+@keyframes dragon-souffle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-14px, 10px, 0); }
+}
+
+/* ============ Le poème du jour ============ */
+.poeme { text-align: center; }
+.poeme-chapeau { display: block; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: .76rem; }
+.poeme h3 { font-family: var(--serif); font-size: 1.5rem; margin: 6px 0 2px; }
+.poeme h3 i { color: var(--muted); font-size: 1.05rem; font-style: italic; }
+.poeme-qui { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+.poeme-vers { display: grid; gap: 6px; justify-items: center; }
+.poeme-v {
+  display: grid; gap: 1px; justify-items: center; width: 100%; max-width: 420px;
+  padding: 7px 10px; border: 0; border-radius: var(--radius);
+  background: transparent; font: inherit; color: inherit; cursor: pointer;
+}
+.poeme-v:hover { background: var(--bg2); }
+.poeme-v .hz { letter-spacing: .12em; }
+.poeme-v small { color: var(--muted); }

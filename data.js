@@ -81,6 +81,79 @@ const REGLES_PINYIN = [
   ['Où se met l’accent du ton', 'Sur la voyelle la plus ouverte, dans l’ordre a, o, e, puis i, u, ü. Dans « iu » et « ui », il va sur la deuxième.', ['hǎo', 'xiè', 'jiǔ', 'duì']],
 ];
 
+// Le poème du jour : six quatrains des Tang (VIIe-IXe siècle), depuis longtemps dans le
+// domaine public. Les traductions sont faites pour le site, au plus près du mot à mot : on
+// est là pour lire du chinois, pas pour faire de la belle poésie française.
+// Un vers : [hanzi, pinyin, français]
+const POEMES = [
+  {
+    hz: '静夜思', py: 'Jìng yè sī', fr: 'Pensée d’une nuit calme',
+    quiHz: '李白', quiPy: 'Lǐ Bái', quand: '701-762',
+    vers: [
+      ['床前明月光', 'chuáng qián míng yuè guāng', 'Devant le lit, la lune claire'],
+      ['疑是地上霜', 'yí shì dì shàng shuāng', 'On dirait du givre sur le sol'],
+      ['举头望明月', 'jǔ tóu wàng míng yuè', 'Je lève la tête : la lune claire'],
+      ['低头思故乡', 'dī tóu sī gù xiāng', 'Je la baisse : mon pays me manque'],
+    ],
+    note: 'Les vingt caractères les plus connus de toute la poésie chinoise : en Chine, on les apprend avant de savoir écrire.',
+  },
+  {
+    hz: '春晓', py: 'Chūn xiǎo', fr: 'Aube de printemps',
+    quiHz: '孟浩然', quiPy: 'Mèng Hàorán', quand: '689-740',
+    vers: [
+      ['春眠不觉晓', 'chūn mián bù jué xiǎo', 'Au printemps on dort sans voir l’aube'],
+      ['处处闻啼鸟', 'chù chù wén tí niǎo', 'Partout on entend chanter les oiseaux'],
+      ['夜来风雨声', 'yè lái fēng yǔ shēng', 'Cette nuit, un bruit de vent et de pluie'],
+      ['花落知多少', 'huā luò zhī duō shǎo', 'Combien de fleurs sont tombées ? qui sait'],
+    ],
+    note: '处处 chùchù, « partout », est un mot redoublé : le chinois en est plein, et ils sonnent toujours un peu comme une chanson.',
+  },
+  {
+    hz: '登鹳雀楼', py: 'Dēng Guànquè lóu', fr: 'En montant à la tour des Cigognes',
+    quiHz: '王之涣', quiPy: 'Wáng Zhīhuàn', quand: '688-742',
+    vers: [
+      ['白日依山尽', 'bái rì yī shān jìn', 'Le soleil blanc s’éteint contre la montagne'],
+      ['黄河入海流', 'huáng hé rù hǎi liú', 'Le fleuve Jaune s’en va couler à la mer'],
+      ['欲穷千里目', 'yù qióng qiān lǐ mù', 'Pour que l’œil porte à mille lis'],
+      ['更上一层楼', 'gèng shàng yì céng lóu', 'Monte encore d’un étage'],
+    ],
+    note: 'Le dernier vers est devenu un encouragement ordinaire : 更上一层楼, « monte encore d’un étage », se dit à qui vient déjà de bien faire.',
+  },
+  {
+    hz: '相思', py: 'Xiāng sī', fr: 'Se manquer',
+    quiHz: '王维', quiPy: 'Wáng Wéi', quand: '701-761',
+    vers: [
+      ['红豆生南国', 'hóng dòu shēng nán guó', 'Le haricot rouge pousse au pays du Sud'],
+      ['春来发几枝', 'chūn lái fā jǐ zhī', 'Au printemps il donne quelques branches'],
+      ['愿君多采撷', 'yuàn jūn duō cǎi xié', 'Cueilles-en beaucoup, je t’en prie'],
+      ['此物最相思', 'cǐ wù zuì xiāng sī', 'Rien ne dit mieux qu’on se manque'],
+    ],
+    note: '红豆, le haricot rouge, est la graine de l’amour en Chine comme la rose chez nous.',
+  },
+  {
+    hz: '江雪', py: 'Jiāng xuě', fr: 'Neige sur le fleuve',
+    quiHz: '柳宗元', quiPy: 'Liǔ Zōngyuán', quand: '773-819',
+    vers: [
+      ['千山鸟飞绝', 'qiān shān niǎo fēi jué', 'Sur mille montagnes, plus un oiseau'],
+      ['万径人踪灭', 'wàn jìng rén zōng miè', 'Sur dix mille sentiers, plus une trace'],
+      ['孤舟蓑笠翁', 'gū zhōu suō lì wēng', 'Barque seule, vieil homme en cape de paille'],
+      ['独钓寒江雪', 'dú diào hán jiāng xuě', 'Il pêche seul la neige du fleuve froid'],
+    ],
+    note: 'Quatre vers, vingt caractères, et un paysage entier : c’est exactement ce que peignent les lavis à l’encre.',
+  },
+  {
+    hz: '鹿柴', py: 'Lù zhài', fr: 'L’enclos aux cerfs',
+    quiHz: '王维', quiPy: 'Wáng Wéi', quand: '701-761',
+    vers: [
+      ['空山不见人', 'kōng shān bú jiàn rén', 'Montagne vide, personne en vue'],
+      ['但闻人语响', 'dàn wén rén yǔ xiǎng', 'On entend seulement l’écho des voix'],
+      ['返景入深林', 'fǎn jǐng rù shēn lín', 'Le jour qui revient entre dans la forêt'],
+      ['复照青苔上', 'fù zhào qīng tái shàng', 'Et se pose encore sur la mousse verte'],
+    ],
+    note: 'Ici 柴 se lit zhài, « l’enclos », et non chái, « le bois à brûler » : les vieux poèmes gardent des lectures à eux.',
+  },
+];
+
 // Les tons qui changent (变调) : [id, titre, formule, écrit ?, explication, exemples, remarque]
 // Un exemple : [hanzi, pinyin écrit, pinyin dit (vide si rien ne bouge à l'écrit), français]
 const CHANGEMENTS = [

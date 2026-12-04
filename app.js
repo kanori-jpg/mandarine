@@ -388,7 +388,9 @@ function accueil() {
   const nouveaux = WORDS.filter((x) => !S.cards[x.hz]).length;
   const h = new Date().getHours();
   const salut = h < 11 ? ['早上好', 'zǎoshang hǎo', 'Bonjour'] : h < 14 ? ['中午好', 'zhōngwǔ hǎo', 'Bon midi'] : h < 18 ? ['下午好', 'xiàwǔ hǎo', 'Bon après-midi'] : h < 23 ? ['晚上好', 'wǎnshang hǎo', 'Bonsoir'] : ['晚安', 'wǎn’ān', 'Bonne nuit'];
-  const mot = WORDS[Math.floor(Date.now() / 864e5) % WORDS.length];
+  const jour = Math.floor(Date.now() / 864e5);
+  const mot = WORDS[jour % WORDS.length];
+  const poeme = POEMES[jour % POEMES.length];
   const prochaine = LECONS.find((l) => !S.lecons[l.id]) || LECONS[LECONS.length - 1];
   const dateFr = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   const taches = [
@@ -407,6 +409,7 @@ function accueil() {
   app.innerHTML = `
   <section class="banniere">
     <div class="ban-encre" aria-hidden="true"></div>
+    <div class="ban-dragon" aria-hidden="true">${dragon()}</div>
     <div class="ban-txt">
       <h1><span lang="zh-CN">中文</span> <em>!</em></h1>
       <p class="ban-salut">${HZ(salut[0], '', salut[1])} · ${PY(salut[1])} — ${salut[2]}</p>
@@ -435,6 +438,20 @@ function accueil() {
   </section>
 
   ${GROUPES.map(([nom, ids]) => `<h2 class="mt">${nom}</h2><div class="grille">${ids.map(tuile).join('')}</div>`).join('')}
+
+  <section class="card mt poeme">
+    <small class="poeme-chapeau">Le poème du jour</small>
+    <h3>${HZ(poeme.hz, '', poeme.py)} <i>${esc(poeme.fr)}</i></h3>
+    <p class="poeme-qui">${HZ(poeme.quiHz, '', poeme.quiPy)} ${PY(poeme.quiPy)} · ${esc(poeme.quand)}</p>
+    <div class="poeme-vers">
+      ${poeme.vers.map(([hz, py, fr]) => `<button class="poeme-v" data-say="${esc(hz)}">
+        ${HZ(hz, 'moyen', py)}
+        ${PY(py)}
+        <small>${esc(fr)}</small>
+      </button>`).join('')}
+    </div>
+    <p class="sub">${esc(poeme.note)}</p>
+  </section>
 
   <section class="card mt center">
     <p class="sub">« ${CHENGYU[5][2] } » — ${esc(CHENGYU[5][3])}</p>
@@ -638,6 +655,13 @@ function ficheMot(w) {
 
 /* ============ Départ ============
    On attend que toutes les pages (pages.js, jeux.js) aient inscrit leurs routes. */
-function demarrer() { appliquerTheme(); header(); majRail(); route(); }
+/* Le dragon est dessiné une seule fois, dans le <template> de la coquille. On le recopie là
+   où on en a besoin : en grand dans la bannière, en fantôme dans le décor de chaque page. */
+const dragon = () => $('#tplDragon').innerHTML;
+
+function demarrer() {
+  $('.decor').insertAdjacentHTML('afterbegin', `<div class="decor-dragon" aria-hidden="true">${dragon()}</div>`);
+  appliquerTheme(); header(); majRail(); route();
+}
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
 else demarrer();

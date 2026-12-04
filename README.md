@@ -34,12 +34,13 @@ hors connexion fonctionnent.
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
 | **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |
+| **Le poème du jour** | 6 quatrains des Tang au bas de l’accueil, chaque vers à écouter |
 
 ## Les fichiers
 
 ```
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
-style.css       tout le style, 5 thèmes de couleurs + mode nuit
+style.css       tout le style, 5 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
@@ -235,6 +236,43 @@ Les trois règles tenaient avant en trois lignes parmi les « pièges d'écritur
 rien à faire (ce sont des règles de prononciation), et l'onglet des tons affirmait que ces
 changements ne se notent jamais — ce qui est faux pour 一 et 不. Les données sont dans `data.js`
 (`CHANGEMENTS` et `EXO_TONS`), la page dans `pages.js`.
+
+## Le dessin du site
+
+Le site est peint comme un lavis : papier de riz (deux voiles et deux trames de fibres en CSS,
+dans `body`), encre `--encre`, cinabre `--accent`, titres en Cormorant Garamond soulignés d'un
+trait de pinceau. Les barres et les cartes sont translucides (`--voile` + `backdrop-filter`) :
+le décor se voit à travers.
+
+Le décor lui-même est en SVG dans `index.html`, derrière tout le reste (`.decor`, `z-index: 0`) :
+
+- **Le paysage**, en bas de chaque page — trois chaînes de montagnes de plus en plus pâles,
+  une rive, des pins, deux barques, et **deux pagodes** : une grande sur la rive, une minuscule
+  dans la brume du fond. La pagode est dessinée dans son propre repère (100 × 160, le sol à
+  y = 150) puis posée deux fois ; ses auvents sont creusés et leurs pointes relevées, sans quoi
+  elle ressemble à un sapin. `main` a 190 px de marge en bas, pour lui laisser de la place.
+- **Le dragon**, rangé une seule fois dans `<template id="tplDragon">` et recopié par `app.js`
+  à deux endroits : en grand dans la bannière de l'accueil, où il est fait pour être vu, et
+  en fantôme à gauche du décor fixe, où il passe derrière les pages. C'est un 神龙见首不见尾,
+  « du dragon divin on voit la tête, jamais la queue » : la tête prend toute la place et le
+  corps file dans un nuage. Un dragon entier vu de profil, à cette taille, se lit comme une
+  anguille — c'est pour ça qu'il n'y en a pas.
+
+Tout est à `currentColor` : chaque thème et le mode nuit reteignent le décor sans y toucher.
+Les classes du dragon ne disent que la façon de peindre — `dr-plein` à l'encre, `dr-trait` au
+pinceau, `dr-reserve` et `dr-gap` **réservent le papier** (`fill: var(--bg)`) : l'œil, les plis
+de la crinière et le ventre du nuage sont creusés dans l'encre, pas posés dessus.
+
+## Le poème du jour
+
+Six quatrains des Tang (`POEMES` dans `data.js`), un par jour, au bas de l'accueil : 静夜思,
+春晓, 登鹳雀楼, 相思, 江雪, 鹿柴. Ils ont mille trois cents ans et n'appartiennent plus à
+personne ; les traductions sont écrites pour le site, au plus près du mot à mot — on est là
+pour lire du chinois, pas pour faire de la belle poésie française. Chaque vers s'écoute.
+
+Ils ne passent pas par le découpage en mots : la langue des Tang n'est pas celle du
+dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduction sont donc
+écrits à la main, vers par vers.
 
 ## Ce qui pourrait venir ensuite
 
