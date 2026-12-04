@@ -1,0 +1,6 @@
+# Seul le site est publié : pas les sauvegardes, les outils ni le serveur local
+sauvegarde*/
+outils/
+serveur.py
+Lancer Zhongwen.bat
+__pycache__/

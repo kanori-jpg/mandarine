@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c0392b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Zhongwen">
+  <title>Zhongwen ! — Le chinois, un caractère après l’autre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side rail">
+      <div class="rail-ruban">
+        <a href="#/" class="brand rail-logo" title="Accueil" lang="zh-CN">中</a>
+        <nav class="nav" id="nav" aria-label="Menu principal"></nav>
+        <div class="rail-bas">
+          <button class="rail-palette" id="railPalette" type="button" aria-label="Changer de thème" aria-expanded="false" aria-controls="railThemes">🎨</button>
+          <a href="#/progres" class="rail-moi" id="railMoi" aria-label="Mes progrès"></a>
+        </div>
+      </div>
+      <div class="rail-themes" id="railThemes" hidden></div>
+    </aside>
+    <div class="rail-bulle" id="railBulle" role="tooltip" hidden></div>
+    <div class="content">
+      <header class="top">
+        <div class="stats">
+          <span id="hStreak" title="Jours d’affilée">🔥 0</span>
+          <span id="hXp" title="Points d’expérience">⭐ 0</span>
+          <span id="hYuan" title="Yuans gagnés">元 0</span>
+          <span id="hLvl" title="Niveau">Niv. 1</span>
+        </div>
+        <div class="top-actions">
+          <a class="save-top" href="#/pinyin">🎵 <em>Les tons</em></a>
+          <a class="save-top" href="#/progres">💾 <em>Sauvegarder</em></a>
+        </div>
+      </header>
+      <main id="app"></main>
+    </div>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="audio/sons.js?v=1"></script>
+  <script src="data.js?v=2"></script>
+  <script src="contenu.js?v=1"></script>
+  <script src="app.js?v=2"></script>
+  <script src="pages.js?v=2"></script>
+  <script src="jeux.js?v=1"></script>
+  <script src="pwa.js?v=1"></script>
+</body>
+</html>

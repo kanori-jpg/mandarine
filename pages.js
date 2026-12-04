@@ -1,0 +1,499 @@
+'use strict';
+/* ============ Pinyin et tons ============ */
+function pinyin(partie = 'tons') {
+  const onglets = [['tons', '🎵 Les tons'], ['initiales', '🅰️ Les initiales'], ['finales', '🅾️ Les finales'], ['regles', '📐 Les pièges']];
+  const haut = `
+  <h2>Pinyin et tons <span lang="zh-CN" class="h2-zh">拼音</span></h2>
+  <p class="sub">Le pinyin écrit le chinois avec nos lettres. Il ne se lit pas comme du français : voici le mode d’emploi.</p>
+  <div class="onglets">${onglets.map(([id, nom]) => `<a href="#/pinyin/${id}" class="${partie === id ? 'on' : ''}">${nom}</a>`).join('')}</div>`;
+
+  if (partie === 'initiales' || partie === 'finales') {
+    const liste = partie === 'initiales' ? INITIALES : FINALES;
+    const familles = [...new Set(liste.map((x) => x[partie === 'initiales' ? 4 : 3]))];
+    app.innerHTML = haut + familles.map((f) => `
+      <h3 class="mt">${esc(f)}</h3>
+      <div class="sons">
+        ${liste.filter((x) => x[partie === 'initiales' ? 4 : 3] === f).map((x) => {
+          const [lettre, pron, a, b] = partie === 'initiales' ? x : [x[0], x[1], null, x[2]];
+          const ex = partie === 'initiales' ? x[3] : x[2];
+          return `<button class="son-case" data-son="${esc(lettre)}" data-say="${esc(ex[0])}">
+            <span class="son-l">${esc(lettre)}</span>
+            <small class="son-p">${esc(pron)}</small>
+            <span class="son-ex">${HZ(ex[0], '', ex[1])} ${PY(ex[1])}</span>
+            <small>${esc(ex[2])}</small>
+          </button>`;
+        }).join('')}
+      </div>`).join('')
+      + (partie === 'initiales' ? `<section class="card mt"><h3>Le piège des aspirées</h3><p>Le chinois ne distingue pas « p » et « b » comme le français, mais le souffle : <b>b, d, g, j, zh, z</b> se disent sans air, <b>p, t, k, q, ch, c</b> avec un gros coup d’air. Mets ta main devant la bouche : sur 八 bā elle ne doit pas bouger, sur 爬 pá elle doit sentir le souffle.</p></section>` : '')
+      + `<p class="sub mt">Touche une case pour entendre son exemple.</p>`;
+    $$('[data-son]').forEach((b) => b.addEventListener('click', () => {
+      if (partie === 'initiales' && !S.pinyinVu.includes(b.dataset.son)) { S.pinyinVu.push(b.dataset.son); save(); verifierBadges(); }
+    }));
+    return;
+  }
+
+  if (partie === 'regles') {
+    app.innerHTML = haut + `<div class="regles">${REGLES_PINYIN.map(([titre, txt, ex]) => `
+      <section class="card">
+        <h3>${esc(titre)}</h3>
+        <p>${esc(txt)}</p>
+        <div class="row">${ex.map((e) => `<span class="puce">${esc(e)}</span>`).join('')}</div>
+      </section>`).join('')}</div>`;
+    return;
+  }
+
+  // Les tons
+  app.innerHTML = haut + `
+  <section class="card">
+    <h3>Une syllabe, quatre mots</h3>
+    <p>En chinois, la hauteur de la voix fait partie du mot. La syllabe « ma » dite sur quatre hauteurs donne quatre mots qui n’ont rien à voir.</p>
+    <div class="tons">
+      ${TONS.map(([n, nom, marque, desc, ex]) => `
+        <button class="ton-case t${n}" data-say="${esc(ex[0])}">
+          <span class="ton-courbe" aria-hidden="true">${['', '─', '╱', '╰╱', '╲', '·'][n]}</span>
+          <span class="ton-n">${n === 5 ? 'neutre' : n + 'ᵉ ton'}</span>
+          ${HZ(ex[0], 'moyen', ex[1])}
+          ${PY(ex[1], 'gros')}
+          <small>${esc(ex[2])}</small>
+          <small class="ton-desc">${esc(desc)}</small>
+        </button>`).join('')}
+    </div>
+    <p class="sub">Les couleurs des tons sont les mêmes partout sur le site : rouge pour le premier, orange pour le deuxième, vert pour le troisième, bleu pour le quatrième, gris pour le neutre.</p>
+    <div class="row centre"><a class="btn" href="#/tons">🎵 S’entraîner à reconnaître les tons</a></div>
+  </section>
+  <section class="card mt">
+    <h3>Les deux règles qui changent tout</h3>
+    <p><b>Deux troisièmes tons de suite :</b> le premier devient un deuxième. 你好 s’écrit nǐ hǎo et se dit « ní hǎo ». 很好 se dit « hén hǎo ».</p>
+    <p><b>Le 不 bù :</b> devant un quatrième ton, il passe au deuxième. 不是 se dit bú shì, 不去 bú qù, mais 不好 reste bù hǎo.</p>
+    <p class="sub">On continue d’écrire le ton d’origine : ces glissements ne se notent pas.</p>
+  </section>`;
+}
+routes.pinyin = pinyin;
+
+/* ============ Les caractères ============ */
+function caracteres(partie = 'traits', arg) {
+  const onglets = [['traits', '✍️ Les traits'], ['ordre', '🔢 L’ordre'], ['cles', '🗝️ Les clés'], ['nombres', '🔢 Compter']];
+  const haut = `
+  <h2>Les caractères <span lang="zh-CN" class="h2-zh">汉字</span></h2>
+  <p class="sub">Un caractère n’est pas un dessin à copier : c’est un assemblage de traits et de clés, écrit dans un ordre précis.</p>
+  <div class="onglets">${onglets.map(([id, nom]) => `<a href="#/caracteres/${id}" class="${partie === id ? 'on' : ''}">${nom}</a>`).join('')}</div>`;
+
+  if (partie === 'ordre') {
+    app.innerHTML = haut + `
+    <section class="card">
+      <h3>Pourquoi un ordre ?</h3>
+      <p>L’ordre des traits donne au caractère son équilibre, et permet de le reconnaître quand il est écrit vite. C’est aussi lui qui compte les traits, et le nombre de traits sert à chercher dans un dictionnaire.</p>
+    </section>
+    <div class="regles mt">
+      ${ORDRE_TRAITS.map(([regle, ex, detail], i) => `
+        <section class="card ordre-case">
+          <span class="ordre-n">${i + 1}</span>
+          <div>
+            <h3>${esc(regle)}</h3>
+            <p>${esc(detail)}</p>
+          </div>
+          <span class="hz enorme" lang="zh-CN">${esc(ex)}</span>
+        </section>`).join('')}
+    </div>`;
+    return;
+  }
+
+  if (partie === 'nombres') {
+    const n = (x) => ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][x];
+    app.innerHTML = haut + `
+    <section class="card">
+      <h3>De zéro à dix</h3>
+      <div class="sons">
+        ${Array.from({ length: 11 }, (_, i) => {
+          const w = WORDS.find((x) => x.hz === n(i));
+          return `<button class="son-case" data-say="${n(i)}"><span class="hz grand" lang="zh-CN">${n(i)}</span>${w ? PY(w.py) : ''}<small>${i}</small></button>`;
+        }).join('')}
+      </div>
+      <h3 class="mt">Au-delà : un vrai calcul</h3>
+      <p>Les nombres s’assemblent comme une opération. Onze, c’est « dix-un ». Vingt, c’est « deux-dix ». Vingt-cinq, c’est « deux-dix-cinq ».</p>
+      <div class="sons">
+        ${[['十一', 'shíyī', '11'], ['十五', 'shíwǔ', '15'], ['二十', 'èrshí', '20'], ['二十五', 'èrshíwǔ', '25'], ['五十', 'wǔshí', '50'], ['九十九', 'jiǔshíjiǔ', '99'], ['一百', 'yìbǎi', '100'], ['一百零八', 'yìbǎi líng bā', '108'], ['一千', 'yìqiān', '1 000'], ['一万', 'yíwàn', '10 000']].map(([hz, py, fr]) =>
+          `<button class="son-case" data-say="${hz}">${HZ(hz, 'moyen', py)}${PY(py)}<small>${fr}</small></button>`).join('')}
+      </div>
+      <p class="sub mt">Les Chinois comptent par tranches de quatre chiffres : 10 000 a son propre mot, 万 wàn, et un million se dit « cent 万 ».</p>
+    </section>
+    <section class="card mt">
+      <h3>Les classificateurs</h3>
+      <p>On ne compte jamais un nom directement : il faut un mot de mesure entre le nombre et le nom, comme « deux tranches de pain » en français.</p>
+      <table class="tableau">
+        <tr><th>Classificateur</th><th>Pour quoi</th><th>Exemple</th></tr>
+        ${CLASSIFICATEURS.map(([cl, py, emploi, ex]) => `<tr>
+          <td><button class="conj-c" data-say="${esc(cl)}"><span class="hz" lang="zh-CN">${esc(cl)}</span> ${PY(py)}</button></td>
+          <td>${esc(emploi)}</td>
+          <td><button class="conj-c" data-say="${esc(ex[0])}">${HZ(ex[0], '', ex[1])} ${PY(ex[1])}<small>${esc(ex[2])}</small></button></td>
+        </tr>`).join('')}
+      </table>
+    </section>`;
+    return;
+  }
+
+  if (partie === 'cles') {
+    if (arg) {
+      const k = CLES.find((x) => x[0] === arg);
+      if (k) {
+        if (!S.clesVues.includes(k[0])) { S.clesVues.push(k[0]); save(); addXP(2); verifierBadges(); }
+        const dedans = WORDS.filter((w) => [...w.hz].some((c) => c === k[0] || (k[1] && c === k[1]))).slice(0, 12);
+        app.innerHTML = `<a class="retour" href="#/caracteres/cles">← Les clés</a>
+        <section class="card fiche">
+          <span class="hz enorme" lang="zh-CN">${esc(k[0])}</span>
+          ${k[1] ? `<p class="sub">À gauche ou en haut d’un caractère : <span class="hz moyen" lang="zh-CN">${esc(k[1])}</span></p>` : ''}
+          <h2>${esc(k[2])}</h2>
+          <p>${esc(k[4])}</p>
+          <div class="row centre">${sayBtn(k[3][0], '🔊 ' + k[3][0])}</div>
+          <p class="sub">Exemple : ${HZ(k[3][0], '', k[3][1])} ${PY(k[3][1])} — ${esc(k[3][2])}</p>
+        </section>
+        ${dedans.length ? `<section class="card mt"><h3>Mots du site où on la retrouve</h3><div class="dico">${dedans.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b></a>`).join('')}</div></section>` : ''}`;
+        return;
+      }
+    }
+    app.innerHTML = haut + `
+    <section class="card">
+      <h3>L’alphabet caché</h3>
+      <p>Une partie du caractère suggère le sens (la clé), l’autre souvent le son. 妈 mā, c’est la femme 女 pour le sens et le cheval 马 pour le son. Reconnaître les clés, c’est pouvoir deviner un caractère inconnu — et le chercher dans un dictionnaire.</p>
+      <p class="sub">${S.clesVues.length} / ${CLES.length} clés ouvertes · +2 XP par nouvelle clé</p>
+      <div class="jauge"><i style="width:${Math.round((S.clesVues.length / CLES.length) * 100)}%"></i></div>
+    </section>
+    <div class="cles mt">
+      ${CLES.map((k) => `<a class="cle-case${S.clesVues.includes(k[0]) ? ' vue' : ''}" href="#/caracteres/cles/${encodeURIComponent(k[0])}">
+        <span class="hz grand" lang="zh-CN">${esc(k[0])}</span>
+        ${k[1] ? `<small class="cle-var" lang="zh-CN">${esc(k[1])}</small>` : ''}
+        <b>${esc(k[2])}</b>
+      </a>`).join('')}
+    </div>`;
+    return;
+  }
+
+  // Les traits
+  app.innerHTML = haut + `
+  <section class="card">
+    <h3>Les huit traits de base</h3>
+    <p>Tous les caractères, sans exception, s’écrivent avec ces quelques gestes. Chacun a un nom et un sens de tracé.</p>
+    <div class="traits">
+      ${TRAITS.map(([t, zh, py, fr, geste]) => `
+        <div class="trait-case">
+          <span class="hz enorme" lang="zh-CN">${esc(t)}</span>
+          <b>${esc(fr)}</b>
+          <button class="conj-c" data-say="${esc(zh)}"><span class="hz" lang="zh-CN">${esc(zh)}</span> ${PY(py)}</button>
+          <small>${esc(geste)}</small>
+        </div>`).join('')}
+    </div>
+  </section>
+  <section class="card mt">
+    <h3>Comment s’y prendre</h3>
+    <p>Un caractère s’écrit dans un carré imaginaire : tous font la même taille, qu’ils aient deux traits ou vingt. On garde la main souple, on va de haut en bas et de gauche à droite, sans revenir en arrière.</p>
+    <p class="sub">Les sept règles d’ordre sont dans l’onglet suivant : elles suffisent à écrire presque tous les caractères correctement.</p>
+    <div class="row centre"><a class="btn" href="#/caracteres/ordre">Voir l’ordre des traits</a></div>
+  </section>`;
+}
+routes.caracteres = caracteres;
+
+/* ============ Les leçons ============ */
+function lecons() {
+  const faites = Object.keys(S.lecons).length;
+  app.innerHTML = `
+  <h2>Les leçons <span lang="zh-CN" class="h2-zh">课文</span></h2>
+  <p class="sub">Dix dialogues du quotidien. Chacun apporte des mots, un point de grammaire et un petit test.</p>
+  <section class="card">
+    <div class="row entre"><b>${faites} / ${LECONS.length} leçons terminées</b></div>
+    <div class="jauge"><i style="width:${Math.round((faites / LECONS.length) * 100)}%"></i></div>
+  </section>
+  <div class="lecons mt">
+    ${LECONS.map((l) => {
+      const ouverte = l.id === 1 || S.lecons[l.id - 1] || S.lecons[l.id];
+      return `<a class="lecon-case${S.lecons[l.id] ? ' faite' : ''}${ouverte ? '' : ' fermee'}" href="${ouverte ? `#/lecon/${l.id}` : '#'}">
+        <span class="lecon-n">${l.id}</span>
+        <span class="lecon-em">${l.emoji}</span>
+        <span class="lecon-txt"><b lang="zh-CN">${esc(l.titre)}</b><small>${esc(l.sous)}</small></span>
+        <span class="lecon-etat">${S.lecons[l.id] ? '✓' : ouverte ? '→' : '🔒'}</span>
+      </a>`;
+    }).join('')}
+  </div>
+  <p class="sub mt">Une leçon s’ouvre quand la précédente est terminée.</p>`;
+}
+routes.lecons = lecons;
+
+function lecon(id) {
+  const l = LECONS.find((x) => x.id === +id);
+  if (!l) { location.hash = '#/lecons'; return; }
+  const mots = (l.mots || []).map(([hz, py, fr]) => ({ hz, py, fr }));
+  const duTheme = themeWords(l.theme).slice(0, 10);
+  app.innerHTML = `
+  <a class="retour" href="#/lecons">← Les leçons</a>
+  <section class="card lecon-tete">
+    <span class="lecon-em gros">${l.emoji}</span>
+    <div>
+      <small>Leçon ${l.id}</small>
+      <h2 lang="zh-CN">${esc(l.titre)}</h2>
+      <p class="sub">${esc(l.sous)}</p>
+    </div>
+    <button class="btn ghost petit" id="togglePy">${S.sansPinyin ? 'Montrer le pinyin' : 'Cacher le pinyin'}</button>
+  </section>
+
+  <section class="card mt">
+    <div class="row entre"><h3>Le dialogue</h3><button class="btn ghost petit" id="toutLire">🔊 Tout écouter</button></div>
+    <div class="dialogue">
+      ${l.dialogue.map(([qui, hz, py, fr], i) => `
+        <div class="dlg ${qui === 'A' ? 'a' : 'b'}" data-i="${i}">
+          <span class="dlg-qui">${qui}</span>
+          <div class="dlg-bulle">
+            <button class="dlg-say" data-say="${esc(hz)}" title="Écouter">${HZ(hz, 'moyen', py)}</button>
+            <small class="dlg-py${S.sansPinyin ? ' cache' : ''}">${PY(py)}</small>
+            <small class="dlg-fr">${esc(fr)}</small>
+          </div>
+        </div>`).join('')}
+    </div>
+    ${l.note ? `<p class="note">💡 ${esc(l.note)}</p>` : ''}
+  </section>
+
+  ${mots.length ? `<section class="card mt">
+    <h3>Mots nouveaux</h3>
+    <div class="dico">${mots.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b></a>`).join('')}</div>
+  </section>` : ''}
+
+  <section class="card mt">
+    <h3>Le vocabulaire du thème</h3>
+    <p class="sub">${esc(themeName(l.theme))} — ces mots reviendront dans tes cartes.</p>
+    <div class="dico">${duTheme.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b></a>`).join('')}</div>
+  </section>
+
+  <section class="card mt">
+    <h3>Le point de grammaire</h3>
+    <div class="row">${(l.points || []).map((p) => { const g = GRAMMAIRE.find((x) => x.id === p); return g ? `<a class="btn ghost petit" href="#/grammaire/${g.id}">🧩 ${esc(g.titre)}</a>` : ''; }).join('')}</div>
+    ${(l.points || []).map((p) => { const g = GRAMMAIRE.find((x) => x.id === p); return g ? `<div class="gram-apercu"><b>${esc(g.titre)}</b><p>${esc(g.resume)}</p>${g.ex.slice(0, 2).map((e) => `<button class="conj-c" data-say="${esc(e[0])}">${HZ(e[0], '', e[1])} ${PY(e[1])}<small>${esc(e[2])}</small></button>`).join('')}</div>` : ''; }).join('')}
+  </section>
+
+  <section class="card mt center">
+    <h3>Prêt pour le test ?</h3>
+    <p class="sub">Huit questions sur le dialogue et les mots de la leçon.</p>
+    <a class="btn" href="#/quiz/lecon-${l.id}">${S.lecons[l.id] ? 'Refaire le test' : 'Faire le test'}</a>
+    ${l.id < LECONS.length && S.lecons[l.id] ? `<a class="btn ghost" href="#/lecon/${l.id + 1}">Leçon suivante →</a>` : ''}
+  </section>`;
+  $('#togglePy').onclick = () => { S.sansPinyin = !S.sansPinyin; save(); lecon(id); };
+  $('#toutLire').onclick = async () => {
+    for (const [, hz] of l.dialogue) {
+      const el = $(`.dlg [data-say="${hz.replace(/"/g, '\\"')}"]`);
+      if (el) el.closest('.dlg')?.classList.add('lu');
+      await speak(hz);
+      if (el) el.closest('.dlg')?.classList.remove('lu');
+    }
+  };
+}
+routes.lecon = lecon;
+
+/* ============ Grammaire ============ */
+function grammaire(id) {
+  if (id) {
+    const g = GRAMMAIRE.find((x) => x.id === id);
+    if (g) {
+      if (!S.gramVues.includes(g.id)) { S.gramVues.push(g.id); save(); addXP(3); }
+      const i = GRAMMAIRE.indexOf(g);
+      app.innerHTML = `
+      <a class="retour" href="#/grammaire">← La grammaire</a>
+      <section class="card">
+        <small>Point ${i + 1} / ${GRAMMAIRE.length}</small>
+        <h2>${esc(g.titre)}</h2>
+        <p class="resume">${esc(g.resume)}</p>
+        <p>${esc(g.texte)}</p>
+        <div class="exemples">
+          ${g.ex.map((e) => `<button class="ex-case" data-say="${esc(e[0])}">${HZ(e[0], 'moyen', e[1])}${PY(e[1])}<small>${esc(e[2])}</small></button>`).join('')}
+        </div>
+        ${g.piege ? `<p class="note attention">⚠️ ${esc(g.piege)}</p>` : ''}
+      </section>
+      <div class="row entre mt">
+        ${i > 0 ? `<a class="btn ghost" href="#/grammaire/${GRAMMAIRE[i - 1].id}">← ${esc(GRAMMAIRE[i - 1].titre)}</a>` : '<span></span>'}
+        ${i < GRAMMAIRE.length - 1 ? `<a class="btn" href="#/grammaire/${GRAMMAIRE[i + 1].id}">${esc(GRAMMAIRE[i + 1].titre)} →</a>` : '<span></span>'}
+      </div>`;
+      return;
+    }
+  }
+  app.innerHTML = `
+  <h2>Grammaire <span lang="zh-CN" class="h2-zh">语法</span></h2>
+  <p class="sub">Le chinois ne conjugue pas, ne décline pas, n’accorde rien. Sa grammaire tient en quelques règles de place et une poignée de petits mots.</p>
+  <section class="card">
+    <p class="sub">${S.gramVues.length} / ${GRAMMAIRE.length} points lus · +3 XP par point</p>
+    <div class="jauge"><i style="width:${Math.round((S.gramVues.length / GRAMMAIRE.length) * 100)}%"></i></div>
+  </section>
+  <div class="gram-liste mt">
+    ${GRAMMAIRE.map((g, i) => `<a class="gram-case${S.gramVues.includes(g.id) ? ' vue' : ''}" href="#/grammaire/${g.id}">
+      <span class="gram-n">${i + 1}</span>
+      <span><b>${esc(g.titre)}</b><small>${esc(g.resume)}</small></span>
+      <span class="gram-fl">→</span>
+    </a>`).join('')}
+  </div>`;
+}
+routes.grammaire = grammaire;
+
+/* ============ Découvrir ============ */
+function decouvrir(id) {
+  if (id) {
+    const d = DECOUVRIR.find((x) => x.id === id);
+    if (d) {
+      if (!S.decoVues.includes(d.id)) { S.decoVues.push(d.id); save(); addXP(3); }
+      app.innerHTML = `
+      <a class="retour" href="#/decouvrir">← Découvrir</a>
+      <section class="card">
+        <p class="grand-em">${d.emoji}</p>
+        <h2>${esc(d.titre)}</h2>
+        <p class="texte">${esc(d.texte)}</p>
+        <div class="dico">${(d.mots || []).map(([hz, py, fr]) => `<button class="dico-case" data-say="${esc(hz)}">${HZ(hz, '', py)}${PY(py)}<b>${esc(fr)}</b></button>`).join('')}</div>
+      </section>`;
+      return;
+    }
+  }
+  app.innerHTML = `
+  <h2>Découvrir <span lang="zh-CN" class="h2-zh">文化</span></h2>
+  <p class="sub">Dix curiosités pour comprendre comment cette langue fonctionne, et le pays qui la parle.</p>
+  <div class="grille">
+    ${DECOUVRIR.map((d) => `<a class="tuile${S.decoVues.includes(d.id) ? ' vue' : ''}" href="#/decouvrir/${d.id}" style="--c:#c9752b">
+      <span class="tuile-em">${d.emoji}</span>
+      <span><b>${esc(d.titre)}</b><small>${esc(d.texte.slice(0, 70))}…</small></span></a>`).join('')}
+  </div>
+  <section class="card mt">
+    <h3>Expressions à quatre caractères <span lang="zh-CN">成语</span></h3>
+    <p class="sub">Des proverbes figés en quatre syllabes, que tout le monde connaît et place dans la conversation.</p>
+    <div class="chengyu">
+      ${CHENGYU.map(([hz, py, mot, sens]) => `<button class="chy-case" data-say="${esc(hz)}">
+        ${HZ(hz, 'moyen', py)}
+        ${PY(py)}
+        <small class="chy-mot">« ${esc(mot)} »</small>
+        <b>${esc(sens)}</b>
+      </button>`).join('')}
+    </div>
+  </section>`;
+}
+routes.decouvrir = decouvrir;
+
+/* ============ Mes progrès ============ */
+function progres() {
+  const lv = level(), de = levelXp(lv), a = levelXp(lv + 1);
+  const pct = Math.round(((S.xp - de) / (a - de)) * 100);
+  const jours = Array.from({ length: 7 }, (_, i) => { const k = addDays(i - 6); return [k, S.days[k] || 0]; });
+  const maxJ = Math.max(S.goal, ...jours.map((j) => j[1]));
+  const sus = mastered(), vus = Object.keys(S.cards).length;
+  const erreurs = Object.entries(S.erreurs).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([hz, n]) => [motDe(hz), n]).filter((x) => x[0]);
+  app.innerHTML = `
+  <h2>Mes progrès <span lang="zh-CN" class="h2-zh">进度</span></h2>
+  <section class="card progres-tete">
+    <div class="anneau" style="--p:${pct}"><span>${lv}</span></div>
+    <div>
+      <h3>Niveau ${lv}</h3>
+      <p class="sub">${S.xp} XP · ${a - S.xp} XP avant le niveau ${lv + 1}</p>
+      <div class="row"><span class="pastille">🔥 ${streakNow()} jour${streakNow() > 1 ? 's' : ''}</span><span class="pastille"><span lang="zh-CN">元</span> ${S.yuan}</span><span class="pastille">🃏 ${sus} mots sus</span></div>
+    </div>
+  </section>
+
+  <section class="card mt">
+    <h3>Ces sept jours</h3>
+    <div class="histo">
+      ${jours.map(([k, v]) => `<div class="histo-col" title="${k} : ${v} XP">
+        <i style="height:${Math.max(3, Math.round((v / maxJ) * 100))}%" class="${v >= S.goal ? 'atteint' : ''}"></i>
+        <small>${new Date(k + 'T00:00').toLocaleDateString('fr-FR', { weekday: 'narrow' })}</small>
+      </div>`).join('')}
+    </div>
+    <div class="row">
+      <label>Objectif quotidien : <input type="number" id="objectif" value="${S.goal}" min="10" max="300" step="10" size="4"> XP</label>
+    </div>
+  </section>
+
+  <section class="card mt">
+    <h3>Le vocabulaire</h3>
+    <p class="sub">${vus} mot${vus > 1 ? 's' : ''} rencontré${vus > 1 ? 's' : ''}, ${sus} maîtrisé${sus > 1 ? 's' : ''} sur ${WORDS.length}.</p>
+    <div class="themes-barres">
+      ${THEMES.map((t) => { const ws = themeWords(t.id), m = mastered(ws); return `<a class="tb" href="#/cartes/${t.id}"><span>${t.emoji} ${esc(t.name)}</span><span class="tb-j"><i style="width:${Math.round((m / Math.max(1, ws.length)) * 100)}%"></i></span><small>${m}/${ws.length}</small></a>`; }).join('')}
+    </div>
+  </section>
+
+  ${erreurs.length ? `<section class="card mt">
+    <h3>Les mots qui résistent</h3>
+    <div class="dico">${erreurs.map(([w, n]) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b><small>${n} erreur${n > 1 ? 's' : ''}</small></a>`).join('')}</div>
+  </section>` : ''}
+
+  <section class="card mt">
+    <h3>Mes badges <small class="sub">${S.badges.length} / ${BADGES.length}</small></h3>
+    <div class="badges">
+      ${BADGES.map((b) => `<div class="badge${S.badges.includes(b.id) ? ' eu' : ''}" title="${esc(b.desc)}"><span>${b.em}</span><b>${esc(b.nom)}</b><small>${esc(b.desc)}</small></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="card mt">
+    <h3>Mes réglages</h3>
+    <label class="coche"><input type="checkbox" id="optPy" ${S.sansPinyin ? 'checked' : ''}> Cacher le pinyin dans les dialogues</label>
+    <label class="coche"><input type="checkbox" id="optTrad" ${S.trad ? 'checked' : ''}> Montrer les caractères traditionnels</label>
+    <h3 class="mt">Ma progression</h3>
+    <p class="sub">Tout est gardé dans ce navigateur. Enregistre un fichier de temps en temps : c’est ta seule sauvegarde.</p>
+    <div class="row">
+      <button class="btn" id="exporter">💾 Enregistrer un fichier</button>
+      <button class="btn ghost" id="importer">📂 Restaurer un fichier</button>
+      <button class="btn red" id="remise">Tout remettre à zéro</button>
+      <input type="file" id="fichier" accept=".json" hidden>
+    </div>
+    ${S.lastExport ? `<p class="sub">Dernière sauvegarde : ${new Date(S.lastExport).toLocaleString('fr-FR')}</p>` : ''}
+  </section>
+  <p class="sub center mt"><a href="#/credits">Crédits et mentions</a></p>`;
+
+  $('#objectif').onchange = (e) => { S.goal = Math.max(10, Math.min(300, +e.target.value || 40)); save(); toast('Objectif mis à jour.'); };
+  $('#optPy').onchange = (e) => { S.sansPinyin = e.target.checked; save(); };
+  $('#optTrad').onchange = (e) => { S.trad = e.target.checked; save(); };
+  $('#exporter').onclick = () => {
+    S.lastExport = Date.now(); save();
+    const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `zhongwen-${dayKey()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Fichier enregistré.');
+  };
+  $('#importer').onclick = () => $('#fichier').click();
+  $('#fichier').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (!d || typeof d !== 'object' || d.xp === undefined) throw new Error('fichier');
+        S = Object.assign(defaults(), d); save();
+        toast('Progression restaurée.');
+        location.reload();
+      } catch { toast('Ce fichier n’est pas une sauvegarde de Zhongwen.'); }
+    };
+    r.readAsText(f);
+  };
+  $('#remise').onclick = () => {
+    if (!confirm('Tout remettre à zéro : XP, série, cartes, badges et mots ajoutés. C’est sans retour. Continuer ?')) return;
+    S = defaults(); save(); location.reload();
+  };
+}
+routes.progres = progres;
+
+/* ============ Crédits ============ */
+function credits() {
+  app.innerHTML = `
+  <h2>Crédits <span lang="zh-CN" class="h2-zh">鸣谢</span></h2>
+  <section class="card">
+    <h3>Le site</h3>
+    <p>Zhongwen ! est un site d’apprentissage du chinois mandarin écrit à la main, sans cadre ni bibliothèque : du HTML, du CSS et du JavaScript. Tout tient dans ce dossier et fonctionne hors connexion.</p>
+    <p class="sub">Même famille que « Ivrit ! », le site d’hébreu.</p>
+  </section>
+  <section class="card mt">
+    <h3>Les sons</h3>
+    <p>Les mots sont lus par la voix chinoise de l’appareil (synthèse vocale du navigateur). Sur Windows, la meilleure est celle de Microsoft Edge ; on peut aussi ajouter la voix « Chinois (simplifié) » dans les paramètres de Windows.</p>
+    <p class="sub">Des enregistrements pourront être ajoutés plus tard dans <code>audio/</code> : ils passeront alors avant la synthèse.</p>
+  </section>
+  <section class="card mt">
+    <h3>La langue</h3>
+    <p>Le mandarin enseigné ici est celui de la Chine continentale : caractères simplifiés et transcription pinyin. Les formes traditionnelles sont indiquées quand elles diffèrent.</p>
+    <p>Le vocabulaire suit de près les premiers niveaux du HSK, l’examen officiel de chinois.</p>
+  </section>
+  <section class="card mt">
+    <h3>Les polices</h3>
+    <p>Noto Sans SC et Noto Serif SC (Google Fonts, licence SIL Open Font) pour les caractères, Nunito pour le français.</p>
+  </section>
+  <p class="sub center mt"><a href="#/progres">← Mes progrès</a></p>`;
+}
+routes.credits = credits;
