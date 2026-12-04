@@ -62,14 +62,22 @@ async function fichier(req) {
     return rep;
   } catch { return new Response('', { status: 504 }); }
 }
-// Les sons : gardés dès la première écoute
+// Les sons : gardés dès la première écoute.
+// La balise <audio> demande souvent un morceau de fichier (en-tête Range) : la réponse est
+// alors un 206 que le cache refuse. Les sons étant petits, on demande toujours le fichier
+// entier, par son adresse seule — ainsi il est gardé pour de bon et réécoutable hors connexion.
 async function son(req) {
   const cache = await caches.open(SONS);
-  const garde = await cache.match(req);
+  const adresse = new URL(req.url).href;
+  const garde = await cache.match(adresse);
   if (garde) return garde;
-  const rep = await fetch(req);
-  if (rep.ok) cache.put(req, rep.clone());
-  return rep;
+  try {
+    const rep = await fetch(adresse, { cache: 'no-store' });
+    if (rep.ok && rep.status === 200) await cache.put(adresse, rep.clone());
+    return rep;
+  } catch {
+    return new Response('', { status: 504 });
+  }
 }
 // Les polices Google : gardées une fois pour toutes
 async function police(e) {
