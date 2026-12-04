@@ -202,6 +202,7 @@ const barreMot = () => `
     <b id="motFr"></b>
   </div>
   <div class="row" id="motActions"></div>
+  <div class="mot-bar-credit" id="motCredit"></div>
 </div>`;
 
 function montrerMot(hz, dico) {
@@ -217,6 +218,7 @@ function montrerMot(hz, dico) {
     ${[...hz].length === 1 ? `<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(hz)}">✍️ Tracé</a>` : ''}
     ${connu ? `<a class="btn ghost petit" href="#/dictionnaire/${encodeURIComponent(hz)}">📔 Sa fiche</a>`
       : info.py ? `<button class="btn ghost petit" id="motCarte">➕ Mes cartes</button>` : ''}`;
+  $('#motCredit').innerHTML = creditVoix(hz);
   const carte = $('#motCarte');
   if (carte) carte.onclick = () => { if (ajouterMesMots([hz, info.py, info.fr])) { toast('Ajouté à tes cartes.'); majRail(); } };
   $('#motX').onclick = () => { barre.hidden = true; };

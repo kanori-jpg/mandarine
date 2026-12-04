@@ -151,7 +151,13 @@ function caracteres(partie = 'traits', arg) {
       const k = CLES.find((x) => x[0] === arg);
       if (k) {
         if (!S.clesVues.includes(k[0])) { S.clesVues.push(k[0]); save(); addXP(2); verifierBadges(); }
-        const dedans = WORDS.filter((w) => [...w.hz].some((c) => c === k[0] || (k[1] && c === k[1]))).slice(0, 12);
+        const morceaux = [k[0], k[1]].filter(Boolean);
+        // Pas seulement les mots où la clé est un caractère entier : aussi ceux où elle est
+        // cachée dedans — 氵 dans 河, 海, 法 (voir composants.js et tracer.js).
+        const tous = motsAvecMorceau(morceaux);
+        const entiers = tous.filter((w) => [...w.hz].some((c) => morceaux.includes(c)));
+        const caches = tous.filter((w) => !entiers.includes(w));
+        const dedans = entiers.concat(caches).slice(0, 18);
         app.innerHTML = `<a class="retour" href="#/caracteres/cles">← Les clés</a>
         <section class="card fiche">
           <span class="hz enorme" lang="zh-CN">${esc(k[0])}</span>
@@ -161,7 +167,11 @@ function caracteres(partie = 'traits', arg) {
           <div class="row centre">${sayBtn(k[3][0], '🔊 ' + k[3][0])}<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(k[0])}">✍️ Son tracé</a></div>
           <p class="sub">Exemple : ${HZ(k[3][0], '', k[3][1])} ${PY(k[3][1])} — ${esc(k[3][2])}</p>
         </section>
-        ${dedans.length ? `<section class="card mt"><h3>Mots du site où on la retrouve</h3><div class="dico">${dedans.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b></a>`).join('')}</div></section>` : ''}`;
+        ${dedans.length ? `<section class="card mt">
+          <h3>Mots du site où on la retrouve</h3>
+          <p class="sub">${tous.length} mot${tous.length > 1 ? 's' : ''} en tout${caches.length ? ` — dont ${caches.length} où elle est cachée à l’intérieur d’un caractère` : ''}.</p>
+          <div class="dico">${dedans.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b></a>`).join('')}</div>
+        </section>` : ''}`;
         return;
       }
     }
@@ -439,7 +449,7 @@ function progres() {
     <label class="coche"><input type="checkbox" id="optPy" ${S.sansPinyin ? 'checked' : ''}> Cacher le pinyin dans les dialogues</label>
     <label class="coche"><input type="checkbox" id="optTrad" ${S.trad ? 'checked' : ''}> Montrer les caractères traditionnels</label>
     <h3 class="mt">Les sons</h3>
-    <p class="sub">Un mot mal prononcé ? Touche 🚩 dans la bulle qui suit l’écoute : il sera refait avec une autre voix.</p>
+    <p class="sub">Un mot mal prononcé ? Touche 🚩 dans la bulle qui suit l’écoute. Tu y choisis aussi d’entendre, ou non, les voix de vraies personnes.</p>
     <div class="row"><a class="btn ghost" href="#/sons">🔊 Les sons signalés</a></div>
     <h3 class="mt">Ma progression</h3>
     <p class="sub">Tout est gardé dans ce navigateur. Enregistre un fichier de temps en temps : c’est ta seule sauvegarde.</p>
@@ -490,6 +500,14 @@ routes.progres = progres;
 
 /* ============ Crédits ============ */
 function credits() {
+  // Un locuteur, ses mots et sa licence : les licences CC demandent que ce soit dit quelque part
+  const voix = Object.values(window.VOIX || {});
+  const parLocuteur = {};
+  voix.forEach((v) => {
+    const cle = v.auteur + ' · ' + v.licence;
+    (parLocuteur[cle] = parLocuteur[cle] || { auteur: v.auteur, licence: v.licence, source: v.source, n: 0 }).n += 1;
+  });
+  const locuteurs = Object.values(parLocuteur).sort((a, b) => b.n - a.n);
   app.innerHTML = `
   <h2>Crédits <span lang="zh-CN" class="h2-zh">鸣谢</span></h2>
   <section class="card">
@@ -498,7 +516,7 @@ function credits() {
     <p class="sub">Même famille que « Ivrit ! », le site d’hébreu.</p>
   </section>
   <section class="card mt">
-    <h3>Les sons</h3>
+    <h3>Les sons de synthèse</h3>
     <p>Les mots, les phrases et les dialogues sont enregistrés un par un avec les voix neuronales chinoises de Microsoft (<code>edge-tts</code>), voix <i>Xiaoxiao</i>, lues à 90 % de la vitesse normale. Les fichiers sont dans <code>audio/</code> et l’appareil les garde dès la première écoute : ils fonctionnent ensuite sans connexion.</p>
     <p class="sub">Si un enregistrement manque, c’est la voix chinoise du navigateur qui prend le relais. Le bouton 🐢 qui apparaît après l’écoute rejoue le son plus lentement, sans changer la hauteur de la voix.</p>
   </section>
@@ -507,6 +525,15 @@ function credits() {
     <p>Le mandarin enseigné ici est celui de la Chine continentale : caractères simplifiés et transcription pinyin. Les formes traditionnelles sont indiquées quand elles diffèrent.</p>
     <p>Le vocabulaire suit de près les premiers niveaux du HSK, l’examen officiel de chinois.</p>
   </section>
+  ${voix.length ? `<section class="card mt">
+    <h3>Les voix de vraies personnes</h3>
+    <p>${voix.length} mots du site sont dits par un locuteur de <a href="https://lingualibre.org/" target="_blank" rel="noopener">Lingua Libre</a>, le projet d’enregistrement de Wikimédia. Quand une telle voix existe, c’est elle qu’on entend ; sinon, c’est la synthèse.</p>
+    <ul class="locuteurs">
+      ${locuteurs.map((l) => `<li><a href="${esc(l.source)}" target="_blank" rel="noopener">${esc(l.auteur)}</a> — ${l.n} mot${l.n > 1 ? 's' : ''} · ${esc(l.licence)}</li>`).join('')}
+    </ul>
+    <p class="sub">Les enregistrements sont repris tels quels, convertis en MP3 et débarrassés du silence du début et de la fin ; ils restent sous leur licence d’origine. Le détail est dans <code>LICENCES.md</code>.</p>
+    <p class="sub">Un mot mal dit ? Le drapeau 🚩 écarte cette voix-là et rend la main à la synthèse.</p>
+  </section>` : ''}
   <section class="card mt">
     <h3>Les tracés</h3>
     <p>Le dessin trait par trait de chaque caractère vient de <b>Make Me a Hanzi</b>, qui l’a extrait des polices calligraphiques <b>Arphic</b> (<i>AR PL UMing</i> et <i>AR PL KaitiM</i>), distribuées sous licence publique Arphic et LGPL.</p>

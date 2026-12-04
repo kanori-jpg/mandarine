@@ -78,6 +78,7 @@ const defaults = () => ({
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
   sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, histPy: false, histFr: false,
+  voixHumaines: true, voixRefusees: {},
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
@@ -177,9 +178,16 @@ function confetti() {
 /* ============ Le son ============
    Les fichiers enregistrés (audio/sons.js) d'abord, sinon la voix chinoise du navigateur. */
 const SOUNDS = window.SONS || {};
-// L'enregistrement d'un texte — sauf s'il a été signalé 🚩 : en attendant qu'il soit refait,
-// c'est la voix du navigateur qui le lit (voir signaler.js).
-const fichierSon = (t) => ((S.sonsAvis || {})[t] === 'faux' ? null : SOUNDS[t] || null);
+const VOIX = window.VOIX || {};
+// Trois rangs pour dire un mot : la voix d'une vraie personne (Lingua Libre) quand il en
+// existe une, sinon l'enregistrement de synthèse, sinon la voix du navigateur. Le drapeau 🚩
+// fait descendre d'un rang : voix humaine écartée, ou son de synthèse à refaire (voir signaler.js).
+const voixDe = (t) => (S.voixHumaines === false || (S.voixRefusees || {})[t] ? null : VOIX[t] || null);
+function fichierSon(t) {
+  const humaine = voixDe(t);
+  if (humaine) return 'humain/' + humaine.fichier;
+  return (S.sonsAvis || {})[t] === 'faux' ? null : SOUNDS[t] || null;
+}
 let player = null, finSon = null;
 function stopAudio() {
   if (player) { player.pause(); player.onended = null; player.onerror = null; player = null; }
@@ -588,6 +596,12 @@ function dictionnaire(cherche = '') {
 }
 routes.dictionnaire = dictionnaire;
 
+// Qui a enregistré ce mot, quand c'est une vraie personne : son nom et sa licence vont avec le son
+function creditVoix(hz) {
+  const v = voixDe(hz);
+  return v ? `<p class="credit-voix">🎙️ Dit par <a href="${esc(v.source)}" target="_blank" rel="noopener">${esc(v.auteur)}</a> · ${esc(v.licence)}</p>` : '';
+}
+
 function ficheMot(w) {
   const c = S.cards[w.hz];
   const chars = [...w.hz].filter((x) => /[一-鿿]/.test(x));
@@ -602,6 +616,7 @@ function ficheMot(w) {
     <h2>${esc(w.fr)}</h2>
     <div class="row centre">${sayBtn(w.hz, '🔊 Écouter')}<button class="btn ghost petit" id="ficheCarte">${c ? 'Revoir maintenant' : 'Mettre dans mes cartes'}</button></div>
     <p class="sub">${esc(themeName(w.theme))}${TRAD[w.hz] ? ` · traditionnel : <span lang="zh-TW">${esc(TRAD[w.hz])}</span>` : ''}</p>
+    ${creditVoix(w.hz)}
     ${c ? `<p class="sub">Vue ${c.vus} fois · boîte ${(c.box || 0) + 1}/${BOITES.length}${c.due ? ` · prochaine revue le ${c.due}` : ''}</p>` : ''}
   </section>
   <section class="card mt">

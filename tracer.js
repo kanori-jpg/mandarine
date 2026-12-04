@@ -27,6 +27,55 @@ function chargerTraces() {
   return tracesPromesse;
 }
 const traceDe = (hz) => (window.TRACES || {})[hz] || null;
+
+/* ============ De quoi un caractère est fait (composants.js) ============ */
+const COMPO = window.COMPO || {};
+const SIGNES = '⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻？';
+// Les morceaux visibles d'un caractère, sans les signes qui disent comment ils sont placés
+const piecesDe = (hz) => [...((COMPO[hz] || {}).d || '')].filter((c) => !SIGNES.includes(c) && c !== hz);
+
+// Tous les morceaux, y compris ceux des morceaux : c'est ainsi que 清 contient 氵, via 青
+const _pieces = {};
+function toutesPieces(hz) {
+  if (_pieces[hz]) return _pieces[hz];
+  const vues = new Set(), file = piecesDe(hz);
+  while (file.length) {
+    const p = file.shift();
+    if (vues.has(p)) continue;
+    vues.add(p);
+    piecesDe(p).forEach((x) => file.push(x));
+  }
+  _pieces[hz] = vues;
+  return vues;
+}
+// Ce caractère contient-il l'un de ces morceaux (la clé, ou sa forme réduite) ?
+const contientMorceau = (hz, morceaux) => morceaux.some((m) => hz === m || toutesPieces(hz).has(m));
+// Les mots du site écrits avec un caractère qui contient ce morceau
+const motsAvecMorceau = (morceaux) => WORDS.filter((w) => [...w.hz].some((c) => contientMorceau(c, morceaux)));
+const nomDeCle = (c) => { const k = CLES.find((x) => x[0] === c || x[1] === c); return k ? k[2] : ''; };
+
+const FORMATIONS = {
+  picto: 'Pictogramme : le caractère dessine la chose elle-même.',
+  ideog: 'Idéogramme : le sens naît de la rencontre des parties.',
+  phono: 'Idéophonogramme : une partie donne le sens, l’autre le son — c’est le cas de la plupart des caractères.',
+};
+
+function blocComposition(hz) {
+  const c = COMPO[hz];
+  const pieces = piecesDe(hz);
+  if (!c || !pieces.length) return '';
+  const piece = (p) => `<a class="piece" href="#/tracer/${encodeURIComponent(p)}" lang="zh-CN" title="${esc(nomDeCle(p) || 'Voir son tracé')}">${esc(p)}</a>${nomDeCle(p) ? `<small>${esc(nomDeCle(p))}</small>` : ''}`;
+  const role = c.t === 'phono' && c.s && c.p
+    ? `<p>Le sens vient de <b lang="zh-CN">${esc(c.s)}</b>${nomDeCle(c.s) ? ` (${esc(nomDeCle(c.s))})` : ''}, le son de <b lang="zh-CN">${esc(c.p)}</b>.</p>`
+    : '';
+  return `<section class="card mt">
+    <h3>De quoi il est fait</h3>
+    <div class="pieces">${pieces.map(piece).join('<span class="plus">+</span>')}</div>
+    ${role}
+    ${c.t && FORMATIONS[c.t] ? `<p class="sub">${FORMATIONS[c.t]}</p>` : ''}
+    ${c.r && !pieces.includes(c.r) ? `<p class="sub">Sa clé : <b lang="zh-CN">${esc(c.r)}</b>${nomDeCle(c.r) ? ` — ${esc(nomDeCle(c.r))}` : ''}</p>` : ''}
+  </section>`;
+}
 // À l'écran : l'axe Y des données est à l'envers
 const aEcran = (med) => med.map(([x, y]) => [x, TRACE_BASE - y]);
 
@@ -193,6 +242,7 @@ function pageTrace(hz) {
       ${mot ? sayBtn(hz, '🔊 Écouter') : ''}
     </div>` : ''}
   </section>
+  ${blocComposition(hz)}
   ${cle ? `<section class="card mt"><h3>C’est une clé</h3><p>${esc(cle[4])}</p>
     <p class="sub"><a href="#/caracteres/cles/${encodeURIComponent(cle[0])}">Voir sa fiche →</a></p></section>` : ''}
   ${dedans.length ? `<section class="card mt"><h3>Des mots qui le contiennent</h3>

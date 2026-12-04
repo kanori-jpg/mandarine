@@ -26,7 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
 | **Les histoires** | 9 textes gradués à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Pinyin et tons** | les 5 tons, les 21 initiales, les 36 finales, les 8 pièges d’écriture |
-| **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés, les nombres et les classificateurs |
+| **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
 | **Dictionnaire** | 286 mots et phrases, cherchables en français, en pinyin ou en caractères |
@@ -50,8 +50,11 @@ lire.js         la liste des histoires et le lecteur mot à mot
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
-audio/          les enregistrements (zh/*.mp3), sons.js la table, index.json le suivi
-outils/         scripts non publiés : sons.py (les voix), traces.py (les tracés), faire_icones.py
+composants.js   fabriqué : de quoi chaque caractère est fait (clé, parties, type) — 40 Ko
+audio/          les enregistrements de synthèse (zh/*.mp3), sons.js la table, index.json le suivi
+audio/humain/   les mots dits par de vraies personnes, voix.js la table, index.json les crédits
+outils/         scripts non publiés : sons.py (la synthèse), voix.py (les vraies voix),
+                traces.py (les tracés), faire_icones.py
 LICENCES.md     d'où viennent les tracés et les voix
 ```
 
@@ -86,11 +89,34 @@ Le nom de chaque fichier est l'empreinte de son texte : ajouter du vocabulaire n
 sons existants, et `audio/index.json` garde la trace de ce qui a été fabriqué. L'outil monte tout seul
 le `?v=` de `audio/sons.js` dans `index.html`.
 
+### Des voix de vraies personnes
+
+Quand un mot a été enregistré par un locuteur sur **Lingua Libre** (le projet d'enregistrement de
+Wikimédia), c'est sa voix qu'on entend, avant celle de synthèse. Environ la moitié du vocabulaire
+du site est dans ce cas ; le reste — et toutes les phrases — garde la synthèse.
+
+```
+python outils/voix.py             # cherche les mots pas encore trouvés et les télécharge
+python outils/voix.py --compter   # dit seulement combien de mots auraient une voix humaine
+python outils/voix.py --tout      # recommence tout depuis zéro
+```
+
+L'outil ne cherche que les mots d'un à quatre caractères : Lingua Libre enregistre des mots, pas
+des phrases. Il garde le locuteur, la licence et l'adresse d'origine de chaque son — ce que
+demandent les licences CC — et les affiche sur la page **Crédits** et sous le mot dans le
+dictionnaire. Voir `LICENCES.md`, qui dit aussi la seule modification apportée (conversion en MP3
+et silences coupés). Après un passage, monter le `?v=` de `audio/humain/voix.js`.
+
+**Trois rangs pour dire un mot** : la voix d'une personne, sinon l'enregistrement de synthèse,
+sinon la voix du navigateur. Le drapeau 🚩 fait descendre d'un rang.
+
 ### Signaler un son mal prononcé 🚩
 
 Après chaque écoute, une bulle « 🚩 Mal prononcé ? » apparaît quelques secondes en bas de l'écran.
-Un son signalé est aussitôt écarté — c'est la voix du navigateur qui le lit — et la page
-**« Les sons »** (`#/sons`, lien depuis *Mes progrès*) liste ce qui reste à refaire.
+Si c'est une voix humaine qu'on vient d'entendre, le drapeau l'écarte pour ce mot-là et la synthèse
+reprend la main — rien à refaire sur l'ordinateur, et la page **« Les sons »** permet de la
+rétablir. Si c'est la synthèse, le son est écarté — c'est la voix du navigateur qui le lit — et la
+page **« Les sons »** (`#/sons`, lien depuis *Mes progrès*) liste ce qui reste à refaire.
 
 Quand le site est ouvert avec `Lancer Zhongwen.bat`, le signalement part vers `serveur.py`, qui
 l'écrit dans `audio/signalements.json` (non publié). Il suffit alors de dire
@@ -114,8 +140,13 @@ python outils/traces.py            # (re)fabrique traces.js pour les caractères
 python outils/traces.py --compter  # dit seulement combien il y en a
 ```
 
-Le fichier source (30 Mo) est téléchargé une fois dans `outils/`, qui n'est pas publié. À chaque
-nouveau caractère dans `data.js`, `contenu.js` ou `histoires.js`, relancer l'outil. `traces.js`
+Le même outil fabrique aussi **`composants.js`** (40 Ko, chargé au démarrage) : de quoi chaque
+caractère est fait. C'est lui qui permet à la page du tracé de dire « 河, c'est 氵 pour le sens et
+可 pour le son », et à la fiche d'une clé de lister les mots où elle est **cachée à l'intérieur**
+d'un caractère — 氵 ramène 河, 海, 法, 酒, 汤, 没… et plus seulement 水.
+
+Les deux fichiers sources (30 Mo et 3 Mo) sont téléchargés une fois dans `outils/`, qui n'est pas
+publié. À chaque nouveau caractère dans `data.js`, `contenu.js` ou `histoires.js`, relancer l'outil. `traces.js`
 fait 1 Mo : il n'est pas chargé au démarrage mais arrive en arrière-plan (`<link rel="prefetch">`),
 et n'est lu qu'à la première fiche ouverte. Provenance et licence : voir `LICENCES.md`.
 
@@ -135,6 +166,4 @@ mot outil qui revient partout, c'est `MOTS_COURANTS`, en haut du même fichier.
 
 ## Ce qui pourrait venir ensuite
 
-- De vraies voix humaines (Lingua Libre, Wikimedia) en plus de la synthèse.
 - Des articles, un feuilleton — pour aller plus loin que les histoires.
-- Les clés : lister aussi les caractères qui les contiennent (il y faudrait une table des composants).

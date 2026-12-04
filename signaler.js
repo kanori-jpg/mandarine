@@ -25,6 +25,9 @@ const SERVEUR_SONS = location.protocol.startsWith('http') && ['localhost', '127.
 })();
 
 const signales = () => Object.keys(S.sonsAvis || {}).filter((k) => S.sonsAvis[k] === 'faux');
+const ecartees = () => Object.keys(S.voixRefusees || {});
+// Le drapeau est levé si le son de synthèse est signalé, ou si la voix humaine a été écartée
+const auDrapeau = (hz) => S.sonsAvis[hz] === 'faux' || !!(S.voixRefusees || {})[hz];
 
 // Ce qu'on sait d'un texte, pour s'y retrouver dans le fichier des signalements
 function infosSon(hz) {
@@ -59,6 +62,18 @@ let serveurSonsOk = null;
 })();
 
 function signalerSon(hz, faux) {
+  // Si c'est une vraie personne qu'on vient d'entendre, le drapeau écarte sa version pour ce
+  // mot-là : la voix de synthèse reprend la main, et il n'y a rien à refaire sur l'ordinateur.
+  if (faux && voixDe(hz)) {
+    S.voixRefusees[hz] = true; save();
+    toast('Voix écartée pour ce mot : c’est la voix de synthèse qui le dira.');
+    return;
+  }
+  if (!faux && (S.voixRefusees || {})[hz]) {
+    delete S.voixRefusees[hz]; save();
+    toast('Voix de la personne rétablie.');
+    return;
+  }
   if (faux) S.sonsAvis[hz] = 'faux'; else delete S.sonsAvis[hz];
   save();
   envoyerAvis(hz, faux ? 'faux' : 'aucun').then((ok) => {
@@ -71,7 +86,7 @@ function signalerSon(hz, faux) {
 let bulleSon = null, minuteurBulle = null;
 function montrerBulleSon(texte) {
   if (!/[一-鿿]/.test(texte) || location.hash.startsWith('#/sons')) return;
-  if (!(window.SONS || {})[texte] && S.sonsAvis[texte] !== 'faux') return; // rien d'enregistré : rien à signaler
+  if (!(window.SONS || {})[texte] && !(window.VOIX || {})[texte] && !auDrapeau(texte)) return; // rien d'enregistré : rien à signaler
   if (!bulleSon) {
     bulleSon = document.createElement('div');
     bulleSon.className = 'bulle-son';
@@ -79,12 +94,12 @@ function montrerBulleSon(texte) {
     document.body.appendChild(bulleSon);
   }
   const dessiner = () => {
-    const faux = S.sonsAvis[texte] === 'faux';
+    const faux = auDrapeau(texte);
     bulleSon.innerHTML = `<span class="hz" lang="zh-CN">${esc(texte.length > 24 ? texte.slice(0, 24) + '…' : texte)}</span>
       <button type="button" class="bulle-son-btn${faux ? ' on' : ''}">${faux ? '🚩 Signalé · annuler' : '🚩 Mal prononcé ?'}</button>`;
     bulleSon.querySelector('button').onclick = (e) => {
       e.stopPropagation();
-      signalerSon(texte, S.sonsAvis[texte] !== 'faux');
+      signalerSon(texte, !auDrapeau(texte));
       dessiner();
       garder();
     };
@@ -117,7 +132,7 @@ function sons() {
   };
   app.innerHTML = `
   <h2>Les sons <span lang="zh-CN" class="h2-zh">声音</span></h2>
-  <p class="sub">Chaque mot est enregistré avec une voix de synthèse chinoise. Si l’un d’eux sonne faux, signale-le : il sera refait avec une autre voix, et en attendant c’est la voix du navigateur qui le lira.</p>
+  <p class="sub">Chaque mot est enregistré : par un locuteur de Lingua Libre quand il en existe un, sinon avec une voix de synthèse chinoise. Si l’un d’eux sonne faux, touche 🚩 : le site descend d’un cran, et tu retrouves ici ce qu’il a mis de côté.</p>
 
   <section class="card">
     <h3>À refaire <span class="pastille">${liste.length}</span></h3>
@@ -135,14 +150,28 @@ function sons() {
   </section>` : ''}
 
   <section class="card mt">
+    <h3>Des voix de vraies personnes</h3>
+    <p>Quand un mot a été enregistré par un locuteur sur Lingua Libre, c’est sa voix qu’on entend, avant celle de synthèse. ${Object.keys(window.VOIX || {}).length} mots du site sont dans ce cas.</p>
+    <label class="coche"><input type="checkbox" id="voixOn"${S.voixHumaines !== false ? ' checked' : ''}> Préférer les voix de vraies personnes</label>
+    ${ecartees().length ? `
+      <h3 class="mt">Voix écartées <span class="pastille">${ecartees().length}</span></h3>
+      <p class="sub">Pour ces mots-là, tu as préféré la voix de synthèse.</p>
+      <div class="sons-liste">${ecartees().map((hz) => ligne(hz, `<button class="lien-x" data-rendre="${esc(hz)}" title="Reprendre la voix de la personne">↺</button>`)).join('')}</div>
+    ` : ''}
+  </section>
+
+  <section class="card mt">
     <h3>Comment ça marche</h3>
-    <p>Les enregistrements sont fabriqués par <code>outils/sons.py</code> avec les voix neuronales chinoises de Microsoft. Un son signalé est refait avec la voix suivante : Xiaoxiao, puis Yunxi, puis Xiaoyi, puis Yunjian.</p>
+    <p>Les enregistrements de synthèse sont fabriqués par <code>outils/sons.py</code> avec les voix neuronales chinoises de Microsoft. Un son de synthèse signalé est refait avec la voix suivante : Xiaoxiao, puis Yunxi, puis Xiaoyi, puis Yunjian.</p>
+    <p class="sub">Le drapeau 🚩 fait toujours descendre d’un cran : une voix humaine signalée laisse la place à la synthèse, une synthèse signalée à la voix du navigateur.</p>
     <p class="sub">${(window.SONS ? Object.keys(window.SONS).length : 0)} sons enregistrés · ${Object.keys(SONS_REFAITS).length} refaits à ce jour.</p>
   </section>
   <p class="sub center mt"><a href="#/progres">← Mes progrès</a></p>`;
 
   majTransmission();
   $$('[data-annuler]').forEach((b) => (b.onclick = () => { signalerSon(b.dataset.annuler, false); sons(); }));
+  $$('[data-rendre]').forEach((b) => (b.onclick = () => { signalerSon(b.dataset.rendre, false); sons(); }));
+  $('#voixOn').onchange = (e) => { S.voixHumaines = e.target.checked; save(); sons(); };
   const copier = $('#copier');
   if (copier) copier.onclick = async () => {
     try { await navigator.clipboard.writeText(commande); toast('Commande copiée.'); }

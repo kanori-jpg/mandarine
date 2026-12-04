@@ -581,3 +581,21 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
   .mot-bar { left: 8px; right: 8px; transform: none; max-width: none; }
   body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 118px; }
 }
+
+/* ============ Les voix de vraies personnes (voix.py) ============ */
+.credit-voix { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+.credit-voix a { color: var(--muted); text-decoration: underline; }
+.credit-voix a:hover { color: var(--accent); }
+.locuteurs { margin: 8px 0 0; padding-left: 20px; line-height: 1.9; }
+.locuteurs li { color: var(--muted); }
+.locuteurs a { font-weight: 700; color: var(--ink); }
+.locuteurs a:hover { color: var(--accent); }
+.mot-bar-credit { flex-basis: 100%; text-align: center; }
+.mot-bar-credit .credit-voix { margin: 0; font-size: .8rem; }
+
+/* ============ De quoi un caractère est fait (composants.js) ============ */
+.pieces { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 6px 0 12px; }
+.pieces .piece { font-size: 2.1rem; line-height: 1.1; }
+.pieces .piece:hover { color: var(--accent); }
+.pieces small { display: block; font-size: .72rem; color: var(--muted); text-align: center; margin-top: -2px; }
+.pieces .plus { color: var(--muted); font-size: 1.3rem; }
