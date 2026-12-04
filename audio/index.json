@@ -124,6 +124,11 @@
   "f": "zh/a382c45a5b1c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "丁": {
+  "essai": 0,
+  "f": "zh/06add9f93571.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "七": {
   "essai": 0,
   "f": "zh/7db1eeb5c374.mp3",
@@ -132,6 +137,11 @@
  "七点半，我去上班。": {
   "essai": 0,
   "f": "zh/b78b5531a646.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "七点的那场。": {
+  "essai": 0,
+  "f": "zh/e4a79a94c1d7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "万": {
@@ -219,6 +229,11 @@
   "f": "zh/a79b1626fa67.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "下班": {
+  "essai": 0,
+  "f": "zh/cb9667be3556.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "下面": {
   "essai": 0,
   "f": "zh/430dcbd9fe07.mp3",
@@ -264,9 +279,24 @@
   "f": "zh/520b46a5cd19.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "东北": {
+  "essai": 0,
+  "f": "zh/f04280546704.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "东门": {
+  "essai": 0,
+  "f": "zh/d376ee1ba32a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "两": {
   "essai": 0,
   "f": "zh/aaaf4cd73842.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "两人份，十分钟。": {
+  "essai": 0,
+  "f": "zh/bde282a069a7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "两位老师": {
@@ -317,6 +347,21 @@
  "中文": {
   "essai": 0,
   "f": "zh/7be2d2d20c10.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "中杯 16元，大杯 19元": {
+  "essai": 0,
+  "f": "zh/9fe80525adb2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "主": {
+  "essai": 0,
+  "f": "zh/fbf71355e95c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "主食": {
+  "essai": 0,
+  "f": "zh/b3daaaa80281.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "丽": {
@@ -469,6 +514,16 @@
   "f": "zh/422e637005cc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "交通": {
+  "essai": 0,
+  "f": "zh/578f5fe3dc4c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "交通：近地铁十号线": {
+  "essai": 0,
+  "f": "zh/8cee28e208f2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "京": {
   "essai": 0,
   "f": "zh/812aba4f006d.mp3",
@@ -522,6 +577,16 @@
  "今年": {
   "essai": 0,
   "f": "zh/fe9ea3f07077.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "今日": {
+  "essai": 0,
+  "f": "zh/574cd4fb795b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "今日菜单": {
+  "essai": 0,
+  "f": "zh/a9bbe68ff491.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "从": {
@@ -654,6 +719,16 @@
   "f": "zh/04d7e6fc2cc7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "价": {
+  "essai": 0,
+  "f": "zh/2de6f543b070.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "份": {
+  "essai": 0,
+  "f": "zh/aa9f1ad4f91c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "会": {
   "essai": 0,
   "f": "zh/577cfff2988c.mp3",
@@ -662,6 +737,11 @@
  "会, 能, 可以": {
   "essai": 0,
   "f": "zh/ed5c4e9ccfbf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "伞": {
+  "essai": 0,
+  "f": "zh/8df31d2b02f4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "位": {
@@ -819,6 +899,11 @@
   "f": "zh/365301d25bef.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "保": {
+  "essai": 0,
+  "f": "zh/3a9756bb4428.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "倒": {
   "essai": 0,
   "f": "zh/40e2c152cdbf.mp3",
@@ -832,6 +917,16 @@
  "做": {
   "essai": 0,
   "f": "zh/715fb2c0eff5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "做法": {
+  "essai": 0,
+  "f": "zh/ce3e7357324f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "做法：": {
+  "essai": 0,
+  "f": "zh/7eea4869f7fa.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "像": {
@@ -859,6 +954,16 @@
   "f": "zh/82d45ef2106f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "免": {
+  "essai": 0,
+  "f": "zh/4414b9755be6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "免费": {
+  "essai": 0,
+  "f": "zh/aa571eee0047.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "入": {
   "essai": 0,
   "f": "zh/4a8d065902d2.mp3",
@@ -882,6 +987,16 @@
  "全家人": {
   "essai": 0,
   "f": "zh/8b4b4bf6b81d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "全糖": {
+  "essai": 0,
+  "f": "zh/6d0d2d49ce9b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "全糖、七分糖、半糖、三分糖、无糖": {
+  "essai": 0,
+  "f": "zh/f50c2759d841.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "八": {
@@ -939,9 +1054,19 @@
   "f": "zh/a3332f1c9467.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "关火": {
+  "essai": 0,
+  "f": "zh/0df2f30c8bec.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "兴": {
   "essai": 0,
   "f": "zh/cdba0bc820fa.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "内": {
+  "essai": 0,
+  "f": "zh/55f45903e8c3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "再": {
@@ -974,6 +1099,16 @@
   "f": "zh/7dc6ec1c5c99.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "冰": {
+  "essai": 0,
+  "f": "zh/6c20967f8a22.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "冰量：": {
+  "essai": 0,
+  "f": "zh/4445552fe95f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "决": {
   "essai": 0,
   "f": "zh/a888c4105bf2.mp3",
@@ -999,9 +1134,24 @@
   "f": "zh/68bf29eb0002.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "几点见": {
+  "essai": 0,
+  "f": "zh/9744e7c6e27c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "出": {
   "essai": 0,
   "f": "zh/69e859b290b2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "出发": {
+  "essai": 0,
+  "f": "zh/986b2ca2dfb8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "出租": {
+  "essai": 0,
+  "f": "zh/82b48101dd74.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "出租车": {
@@ -1024,6 +1174,11 @@
   "f": "zh/28bf227b9bf7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "切": {
+  "essai": 0,
+  "f": "zh/edb815ad6b99.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "别": {
   "essai": 0,
   "f": "zh/f162f3278f48.mp3",
@@ -1042,6 +1197,16 @@
  "到": {
   "essai": 0,
   "f": "zh/792bbe6e08f5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "到达": {
+  "essai": 0,
+  "f": "zh/3b4ef179dcca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "到达：上海虹桥 11:29": {
+  "essai": 0,
+  "f": "zh/6e338369317e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "刻": {
@@ -1074,9 +1239,19 @@
   "f": "zh/6f33503a2592.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "加珍珠 +3元": {
+  "essai": 0,
+  "f": "zh/1c488207c20c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "务": {
   "essai": 0,
   "f": "zh/abe031850707.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "勺": {
+  "essai": 0,
+  "f": "zh/dc2b0c9c59ec.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "包": {
@@ -1099,6 +1274,16 @@
   "f": "zh/685e151824a0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "北京 今天": {
+  "essai": 0,
+  "f": "zh/47b507971949.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "北京天气": {
+  "essai": 0,
+  "f": "zh/7ad399c1f52c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "北京的早上": {
   "essai": 0,
   "f": "zh/745890501a97.mp3",
@@ -1112,6 +1297,11 @@
  "匙": {
   "essai": 0,
   "f": "zh/3d8c1c3c9a51.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "区": {
+  "essai": 0,
+  "f": "zh/b6cdfecb1638.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "医": {
@@ -1189,9 +1379,19 @@
   "f": "zh/2bff6583b69a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "半糖": {
+  "essai": 0,
+  "f": "zh/6aeb70b26087.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "单": {
   "essai": 0,
   "f": "zh/a894792c7eb5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "单元": {
+  "essai": 0,
+  "f": "zh/9abfa4fb705e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "卖": {
@@ -1202,6 +1402,16 @@
  "卖水果的人说：八块。": {
   "essai": 0,
   "f": "zh/b1b60d51c6e3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "南": {
+  "essai": 0,
+  "f": "zh/e6ac67fb746a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "厅": {
+  "essai": 0,
+  "f": "zh/f54d73f7ab2e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "厕": {
@@ -1229,6 +1439,11 @@
   "f": "zh/4c2b677cfdc7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "及": {
+  "essai": 0,
+  "f": "zh/22579e1b764b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "友": {
   "essai": 0,
   "f": "zh/6cca7a3ec067.mp3",
@@ -1237,6 +1452,21 @@
  "双": {
   "essai": 0,
   "f": "zh/4e01f8387a52.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "发": {
+  "essai": 0,
+  "f": "zh/b089c8f1559e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "取": {
+  "essai": 0,
+  "f": "zh/91a521227176.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "取件码": {
+  "essai": 0,
+  "f": "zh/daf1a4583d93.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "口": {
@@ -1269,6 +1499,16 @@
   "f": "zh/cdb1d49b8e77.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "可以": {
+  "essai": 0,
+  "f": "zh/79176103e6df.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "可以！在哪儿见？": {
+  "essai": 0,
+  "f": "zh/199737b03151.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "可是": {
   "essai": 0,
   "f": "zh/0e01567957bc.mp3",
@@ -1292,6 +1532,16 @@
  "号": {
   "essai": 0,
   "f": "zh/7f5716be5cd6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "号楼": {
+  "essai": 0,
+  "f": "zh/a150122eb4f6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "号线": {
+  "essai": 0,
+  "f": "zh/3d9a16e2c4df.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "司": {
@@ -1439,6 +1689,11 @@
   "f": "zh/83eff41a2e6c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "啊": {
+  "essai": 0,
+  "f": "zh/925718bec947.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "啡": {
   "essai": 0,
   "f": "zh/4b15cfa5dfd6.mp3",
@@ -1452,6 +1707,11 @@
  "啤酒": {
   "essai": 0,
   "f": "zh/c738607c0e86.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "啤酒 10元": {
+  "essai": 0,
+  "f": "zh/09d94699e1e5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "喂": {
@@ -1534,6 +1794,16 @@
   "f": "zh/ede5b1e64059.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "地址": {
+  "essai": 0,
+  "f": "zh/67d2d7970f4a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "地址：幸福路18号楼3单元502": {
+  "essai": 0,
+  "f": "zh/0d2fefa89e64.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "地铁": {
   "essai": 0,
   "f": "zh/3dad7790f9b4.mp3",
@@ -1544,6 +1814,11 @@
   "f": "zh/79efb0f3bc33.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "址": {
+  "essai": 0,
+  "f": "zh/98257ca05082.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "坐": {
   "essai": 0,
   "f": "zh/4a1e3b19faa5.mp3",
@@ -1552,6 +1827,11 @@
  "块": {
   "essai": 0,
   "f": "zh/e44b48e08914.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "型": {
+  "essai": 0,
+  "f": "zh/1496fa30a1d2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "声": {
@@ -1592,6 +1872,16 @@
  "多久": {
   "essai": 0,
   "f": "zh/21f353af45c0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "多云": {
+  "essai": 0,
+  "f": "zh/39b6b4c78771.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "多云转晴，12度到22度": {
+  "essai": 0,
+  "f": "zh/c5bad16dedc3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "多余": {
@@ -1709,6 +1999,11 @@
   "f": "zh/fe4c23d62830.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "奶茶": {
+  "essai": 0,
+  "f": "zh/ecded626ff4f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她": {
   "essai": 0,
   "f": "zh/7f2fa5ddbee2.mp3",
@@ -1739,9 +2034,19 @@
   "f": "zh/4c56bae695b9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "好啊，几点？": {
+  "essai": 0,
+  "f": "zh/485eac949e71.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "好，我买两个。": {
   "essai": 0,
   "f": "zh/a13ee272a179.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "好，明天见。": {
+  "essai": 0,
+  "f": "zh/012e07120234.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "妈": {
@@ -1797,6 +2102,11 @@
  "娜": {
   "essai": 0,
   "f": "zh/201d19371f4c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "婆": {
+  "essai": 0,
+  "f": "zh/3350da940d59.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "子": {
@@ -1934,6 +2244,26 @@
   "f": "zh/3a2c5d5f1646.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "室": {
+  "essai": 0,
+  "f": "zh/4faa260fd0a1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "宫": {
+  "essai": 0,
+  "f": "zh/0407383e00c8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "宫保鸡丁": {
+  "essai": 0,
+  "f": "zh/14b71ecfefbd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "宫保鸡丁 38元": {
+  "essai": 0,
+  "f": "zh/98879ec0e3cd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "家": {
   "essai": 0,
   "f": "zh/7de8177ce74b.mp3",
@@ -1974,6 +2304,11 @@
   "f": "zh/922517cc7363.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "小区": {
+  "essai": 0,
+  "f": "zh/d40f5e8a9c1e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "小时": {
   "essai": 0,
   "f": "zh/99f6904ff388.mp3",
@@ -2004,6 +2339,11 @@
   "f": "zh/3e5be3b89ae2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "小雨": {
+  "essai": 0,
+  "f": "zh/4bbdd1ec9a12.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "小黑": {
   "essai": 0,
   "f": "zh/79786d19c648.mp3",
@@ -2022,6 +2362,11 @@
  "就是": {
   "essai": 0,
   "f": "zh/931fe70bd1c1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "层": {
+  "essai": 0,
+  "f": "zh/7895e237ab17.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "山": {
@@ -2139,6 +2484,16 @@
   "f": "zh/f598d362c5db.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "平": {
+  "essai": 0,
+  "f": "zh/3c9abaf959cc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "平米": {
+  "essai": 0,
+  "f": "zh/92a91842ea02.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "年": {
   "essai": 0,
   "f": "zh/6f14c2641c25.mp3",
@@ -2154,6 +2509,16 @@
   "f": "zh/1c196327beb9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "幸": {
+  "essai": 0,
+  "f": "zh/45e4bc999326.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "幸福": {
+  "essai": 0,
+  "f": "zh/41d5e0b8c423.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "床": {
   "essai": 0,
   "f": "zh/a30d8f6da605.mp3",
@@ -2162,6 +2527,21 @@
  "店": {
   "essai": 0,
   "f": "zh/22df192e24c1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "度": {
+  "essai": 0,
+  "f": "zh/304fce687a69.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "座": {
+  "essai": 0,
+  "f": "zh/2176b4faeddc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "座位": {
+  "essai": 0,
+  "f": "zh/d3b8067d9253.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "开": {
@@ -2202,6 +2582,11 @@
  "弹": {
   "essai": 0,
   "f": "zh/8dae9fd3c64f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "影": {
+  "essai": 0,
+  "f": "zh/ed29e09cb060.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "往": {
@@ -2284,6 +2669,26 @@
   "f": "zh/f5b9d2541596.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "快递": {
+  "essai": 0,
+  "f": "zh/e983216c683f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "快递到了": {
+  "essai": 0,
+  "f": "zh/8718e0c40e89.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "快递柜": {
+  "essai": 0,
+  "f": "zh/47d2c5efd57b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "快递柜在小区东门，二十四小时都可以取。": {
+  "essai": 0,
+  "f": "zh/ae8c7cdae4d8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "怎": {
   "essai": 0,
   "f": "zh/0448a9d839fb.mp3",
@@ -2324,6 +2729,11 @@
   "f": "zh/b980e177e5fc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "您的快递已到": {
+  "essai": 0,
+  "f": "zh/10ed0aff0055.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "想": {
   "essai": 0,
   "f": "zh/a48f3ad06d5e.mp3",
@@ -2357,6 +2767,11 @@
  "我": {
   "essai": 0,
   "f": "zh/34f201bc507e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我七点下班，来不及。": {
+  "essai": 0,
+  "f": "zh/fe47c5cf8838.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我下午两点有课。": {
@@ -2759,6 +3174,16 @@
   "f": "zh/510cf918d2af.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "房型": {
+  "essai": 0,
+  "f": "zh/ad9e95e81c53.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "房型：两室一厅": {
+  "essai": 0,
+  "f": "zh/d8237ade7741.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "房间": {
   "essai": 0,
   "f": "zh/dab2ced9277b.mp3",
@@ -2792,6 +3217,16 @@
  "打开": {
   "essai": 0,
   "f": "zh/65fc81e16119.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "打散": {
+  "essai": 0,
+  "f": "zh/7dc0961148ee.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "打电话": {
+  "essai": 0,
+  "f": "zh/aab40b763414.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "找": {
@@ -2859,6 +3294,11 @@
   "f": "zh/7a7a877adec9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "提前": {
+  "essai": 0,
+  "f": "zh/d79295572ade.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "摔": {
   "essai": 0,
   "f": "zh/841e088713e5.mp3",
@@ -2879,6 +3319,16 @@
   "f": "zh/59a684eebe33.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "收件人": {
+  "essai": 0,
+  "f": "zh/529414cfe547.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "收件人：王丽": {
+  "essai": 0,
+  "f": "zh/c81f204077aa.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "收到": {
   "essai": 0,
   "f": "zh/e37d13e3d717.mp3",
@@ -2889,9 +3339,24 @@
   "f": "zh/6967b59e3d63.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "放葱，关火。": {
+  "essai": 0,
+  "f": "zh/cee0fc81b955.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "放鸡蛋，一起炒一分钟。": {
+  "essai": 0,
+  "f": "zh/da3d40b740ca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "教": {
   "essai": 0,
   "f": "zh/aa03e08180f2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "散": {
+  "essai": 0,
+  "f": "zh/bcaae47837aa.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "敲": {
@@ -2907,6 +3372,11 @@
  "文": {
   "essai": 0,
   "f": "zh/1d56b27a5e87.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "料": {
+  "essai": 0,
+  "f": "zh/49efc042ad44.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "斤": {
@@ -2937,6 +3407,16 @@
  "旅行": {
   "essai": 0,
   "f": "zh/92c1b6c8fd3f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "无": {
+  "essai": 0,
+  "f": "zh/72077749f794.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "无糖": {
+  "essai": 0,
+  "f": "zh/d5bf7309a32d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "日": {
@@ -2999,6 +3479,11 @@
   "f": "zh/b76ce230d32c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "明天去看电影吗？": {
+  "essai": 0,
+  "f": "zh/6578eef4e12f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "明天我去北京": {
   "essai": 0,
   "f": "zh/a185cfdd4b59.mp3",
@@ -3012,6 +3497,11 @@
  "明天见！": {
   "essai": 0,
   "f": "zh/858213e3dcc4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "明天：小雨，10度到16度，记得带伞。": {
+  "essai": 0,
+  "f": "zh/fbf5ea20c1cc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "星": {
@@ -3139,6 +3629,11 @@
   "f": "zh/4c28ae7aa6b4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "晴": {
+  "essai": 0,
+  "f": "zh/0d05046a439f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "最": {
   "essai": 0,
   "f": "zh/dfa685b3855d.mp3",
@@ -3224,6 +3719,26 @@
   "f": "zh/99f9baae947e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "朝": {
+  "essai": 0,
+  "f": "zh/695aad811ab9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "朝南": {
+  "essai": 0,
+  "f": "zh/bd39cdebb472.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "朝向": {
+  "essai": 0,
+  "f": "zh/4c0923612258.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "朝向：朝南": {
+  "essai": 0,
+  "f": "zh/fe104f24dc1c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "期": {
   "essai": 0,
   "f": "zh/fc73601f2012.mp3",
@@ -3264,6 +3779,21 @@
   "f": "zh/cdd2c6d477a0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "材": {
+  "essai": 0,
+  "f": "zh/24d632d68dc6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "材料": {
+  "essai": 0,
+  "f": "zh/ce60171d740e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "材料：": {
+  "essai": 0,
+  "f": "zh/36da693f81d7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "条": {
   "essai": 0,
   "f": "zh/bce2ef61514a.mp3",
@@ -3272,6 +3802,11 @@
  "来": {
   "essai": 0,
   "f": "zh/4b1d6193e498.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "来不及": {
+  "essai": 0,
+  "f": "zh/ca0162c7e987.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "杯": {
@@ -3304,6 +3839,11 @@
   "f": "zh/faedfa5f98c3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "柜": {
+  "essai": 0,
+  "f": "zh/a2a868ffe333.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "树": {
   "essai": 0,
   "f": "zh/78039feab96e.mp3",
@@ -3319,6 +3859,11 @@
   "f": "zh/e7a0cc5d37c7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "根": {
+  "essai": 0,
+  "f": "zh/204efde944c5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "桌": {
   "essai": 0,
   "f": "zh/c4a493bcda24.mp3",
@@ -3332,6 +3877,26 @@
  "桌子上有一本书。": {
   "essai": 0,
   "f": "zh/4d77da05e747.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "桥": {
+  "essai": 0,
+  "f": "zh/579c8d68cdfa.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "梯": {
+  "essai": 0,
+  "f": "zh/2359322718f5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "检": {
+  "essai": 0,
+  "f": "zh/d8d0d1a13f8a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "检票口": {
+  "essai": 0,
+  "f": "zh/6c751167b37c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "椅": {
@@ -3357,6 +3922,16 @@
  "楼下": {
   "essai": 0,
   "f": "zh/d97701817086.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "楼层": {
+  "essai": 0,
+  "f": "zh/f6e4a4ab800e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "楼层：6楼，有电梯": {
+  "essai": 0,
+  "f": "zh/b6840a23468e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "横": {
@@ -3392,6 +3967,21 @@
  "歌": {
   "essai": 0,
   "f": "zh/3a3857bfa3f6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "正": {
+  "essai": 0,
+  "f": "zh/b67ca1194c0f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "正常": {
+  "essai": 0,
+  "f": "zh/f78d037abccd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "正常冰、少冰、去冰、热饮": {
+  "essai": 0,
+  "f": "zh/4489ba518d58.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "步": {
@@ -3549,6 +4139,21 @@
   "f": "zh/8ed4d4b22743.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "清": {
+  "essai": 0,
+  "f": "zh/e577cd812ea4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "清炒时蔬": {
+  "essai": 0,
+  "f": "zh/43b92f3b9006.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "清炒时蔬 18元（素）": {
+  "essai": 0,
+  "f": "zh/65323447d725.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "渴": {
   "essai": 0,
   "f": "zh/f019851ab420.mp3",
@@ -3584,6 +4189,11 @@
   "f": "zh/7e6ef8e8a853.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "炒": {
+  "essai": 0,
+  "f": "zh/2c52d2c76a95.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "点": {
   "essai": 0,
   "f": "zh/1d59ea7cbbee.mp3",
@@ -3604,9 +4214,24 @@
   "f": "zh/1aff05b63671.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "热油，炒鸡蛋三十秒，盛出来。": {
+  "essai": 0,
+  "f": "zh/709766f636ea.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "热菜": {
+  "essai": 0,
+  "f": "zh/653459e9a0a3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "热闹": {
   "essai": 0,
   "f": "zh/20d6b4313027.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "热饮": {
+  "essai": 0,
+  "f": "zh/280dbdcccb6d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "然": {
@@ -3714,6 +4339,11 @@
   "f": "zh/16e7363ac628.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "牛肉面 26元": {
+  "essai": 0,
+  "f": "zh/372cc5578f3d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "狗": {
   "essai": 0,
   "f": "zh/2fcbe72fbfe8.mp3",
@@ -3779,6 +4409,26 @@
   "f": "zh/cd0ccff65fa2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "珍": {
+  "essai": 0,
+  "f": "zh/80192421e2d7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "珍珠": {
+  "essai": 0,
+  "f": "zh/869423c7db0d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "珍珠奶茶": {
+  "essai": 0,
+  "f": "zh/95b94c8c6617.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "珠": {
+  "essai": 0,
+  "f": "zh/cfda17d055ba.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "班": {
   "essai": 0,
   "f": "zh/1f7fea733e64.mp3",
@@ -3819,6 +4469,26 @@
   "f": "zh/9a0508dd1d3e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "电影": {
+  "essai": 0,
+  "f": "zh/ba723f5f1db5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "电影院": {
+  "essai": 0,
+  "f": "zh/acf407f6ccca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "电影院门口，九点二十。": {
+  "essai": 0,
+  "f": "zh/80569be31a2e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "电梯": {
+  "essai": 0,
+  "f": "zh/582dc8b01dce.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "电脑": {
   "essai": 0,
   "f": "zh/ec87a4b86709.mp3",
@@ -3842,6 +4512,36 @@
  "画蛇添足": {
   "essai": 0,
   "f": "zh/8171eb027780.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "番": {
+  "essai": 0,
+  "f": "zh/47b57ae549dc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "番茄": {
+  "essai": 0,
+  "f": "zh/f1b760f1d6ae.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "番茄两个": {
+  "essai": 0,
+  "f": "zh/4d7224680c2f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "番茄切块，炒两分钟，加糖。": {
+  "essai": 0,
+  "f": "zh/f02fc1d57ab7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "番茄炒蛋": {
+  "essai": 0,
+  "f": "zh/69c3e1d0aea4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "番茄炒蛋 22元": {
+  "essai": 0,
+  "f": "zh/cbd3d430950e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "疼": {
@@ -3874,6 +4574,26 @@
   "f": "zh/0746bd624955.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "盐": {
+  "essai": 0,
+  "f": "zh/1629217f3c76.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盐一点": {
+  "essai": 0,
+  "f": "zh/c0fe38bf1ad0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盛": {
+  "essai": 0,
+  "f": "zh/942006d3a26d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盛出来": {
+  "essai": 0,
+  "f": "zh/b926937ae831.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "目": {
   "essai": 0,
   "f": "zh/3a0ea34a22f0.mp3",
@@ -3887,6 +4607,11 @@
  "看": {
   "essai": 0,
   "f": "zh/5f386ebdbb5c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "看房": {
+  "essai": 0,
+  "f": "zh/58304616e33c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "看看": {
@@ -3944,6 +4669,11 @@
   "f": "zh/04faff8adc51.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "码": {
+  "essai": 0,
+  "f": "zh/a6dfd7d7a7c4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "碗": {
   "essai": 0,
   "f": "zh/435622d3a484.mp3",
@@ -3964,6 +4694,16 @@
   "f": "zh/e7965fd28e0f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "票价": {
+  "essai": 0,
+  "f": "zh/b861a9ac635a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "福": {
+  "essai": 0,
+  "f": "zh/c7927698a75c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "秋": {
   "essai": 0,
   "f": "zh/8d8f4aeca850.mp3",
@@ -3974,9 +4714,44 @@
   "f": "zh/714152477ba9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "秒": {
+  "essai": 0,
+  "f": "zh/eb6aaba1a1ca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "租": {
   "essai": 0,
   "f": "zh/5d00753a306a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "租金": {
+  "essai": 0,
+  "f": "zh/5f3d34a1947f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "租金：6500元一个月": {
+  "essai": 0,
+  "f": "zh/0dd9733a11db.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "积": {
+  "essai": 0,
+  "f": "zh/038e9ffa1ede.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "空": {
+  "essai": 0,
+  "f": "zh/82ca4a6ba635.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "空气": {
+  "essai": 0,
+  "f": "zh/1ee47403a457.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "空气质量：良": {
+  "essai": 0,
+  "f": "zh/be4b4bac5fe0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "窗": {
@@ -4074,14 +4849,39 @@
   "f": "zh/0b0e3a35bfb5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "米饭 3元一碗": {
+  "essai": 0,
+  "f": "zh/04a9b63d946a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "糖": {
   "essai": 0,
   "f": "zh/3d8cd510d07e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "糖一小勺": {
+  "essai": 0,
+  "f": "zh/b475b4368489.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "糖度": {
+  "essai": 0,
+  "f": "zh/6d93d04249d3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "糖度：": {
+  "essai": 0,
+  "f": "zh/4f281e4f5221.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "系": {
   "essai": 0,
   "f": "zh/09744c790dd7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "素": {
+  "essai": 0,
+  "f": "zh/597f864e0cfe.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "累": {
@@ -4109,9 +4909,19 @@
   "f": "zh/4e68d49452c0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "级": {
+  "essai": 0,
+  "f": "zh/27e4026a54c2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "纸": {
   "essai": 0,
   "f": "zh/905571e9327e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "线": {
+  "essai": 0,
+  "f": "zh/5d5c2afff844.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "经": {
@@ -4239,6 +5049,11 @@
   "f": "zh/e2a6d2606a0a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "腐": {
+  "essai": 0,
+  "f": "zh/f780162fb530.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "自": {
   "essai": 0,
   "f": "zh/c8c0555ddcbb.mp3",
@@ -4257,6 +5072,11 @@
  "舞": {
   "essai": 0,
   "f": "zh/873c53142889.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "良": {
+  "essai": 0,
+  "f": "zh/e10d3fdba8e4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "色": {
@@ -4294,9 +5114,19 @@
   "f": "zh/b38d961e7096.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "茄": {
+  "essai": 0,
+  "f": "zh/01dcbac135bb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "茶": {
   "essai": 0,
   "f": "zh/97a08c17dc8f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "茶 免费": {
+  "essai": 0,
+  "f": "zh/d8b1b58a45b2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "药": {
@@ -4317,6 +5147,16 @@
  "菜很好吃，他们很高兴。": {
   "essai": 0,
   "f": "zh/b2cee9c86b4e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "葱": {
+  "essai": 0,
+  "f": "zh/e263aa25e3b6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "葱一根": {
+  "essai": 0,
+  "f": "zh/d331dd493695.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "蓝": {
@@ -4342,6 +5182,11 @@
  "虫": {
   "essai": 0,
   "f": "zh/01e3994b131c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "虹": {
+  "essai": 0,
+  "f": "zh/cdb0de589eb1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "蛇": {
@@ -4419,6 +5264,16 @@
   "f": "zh/b79cb26e1cea.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "记": {
+  "essai": 0,
+  "f": "zh/ebaf99b3334f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "记得": {
+  "essai": 0,
+  "f": "zh/1729e53da0b0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "识": {
   "essai": 0,
   "f": "zh/441455d230da.mp3",
@@ -4449,9 +5304,19 @@
   "f": "zh/2c526eb6e386.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "请在三天内取件。": {
+  "essai": 0,
+  "f": "zh/81ff2d7b9a0c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "请帮我。": {
   "essai": 0,
   "f": "zh/4a7c24d4eb3f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "请提前三十分钟到站。": {
+  "essai": 0,
+  "f": "zh/cdaa1df63c6b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "请说慢一点儿。": {
@@ -4524,6 +5389,16 @@
   "f": "zh/48d834477477.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "质": {
+  "essai": 0,
+  "f": "zh/941c2a5aeb4b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "质量": {
+  "essai": 0,
+  "f": "zh/82f516820cfe.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "贴": {
   "essai": 0,
   "f": "zh/a33f9a4702cb.mp3",
@@ -4532,6 +5407,11 @@
  "贵": {
   "essai": 0,
   "f": "zh/c02ed4f4608e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "费": {
+  "essai": 0,
+  "f": "zh/f07ab143e8f5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "走": {
@@ -4614,6 +5494,16 @@
   "f": "zh/7c852e1d837c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "车次": {
+  "essai": 0,
+  "f": "zh/86de6628d2b2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车票": {
+  "essai": 0,
+  "f": "zh/a4a063455464.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "转": {
   "essai": 0,
   "f": "zh/ad9a4b24a5da.mp3",
@@ -4624,9 +5514,19 @@
   "f": "zh/a04c471ca644.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "辣": {
+  "essai": 0,
+  "f": "zh/e50be909f385.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "边": {
   "essai": 0,
   "f": "zh/586e4f0ccf87.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "达": {
+  "essai": 0,
+  "f": "zh/49b39bc0a1f4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "过": {
@@ -4647,6 +5547,11 @@
  "迎": {
   "essai": 0,
   "f": "zh/5bfa3226ee35.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "近": {
+  "essai": 0,
+  "f": "zh/d8c84172acf3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "还": {
@@ -4769,6 +5674,16 @@
   "f": "zh/471c7b464c0a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "递": {
+  "essai": 0,
+  "f": "zh/0513e1a221a8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "通": {
+  "essai": 0,
+  "f": "zh/bef21932fe01.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "遍": {
   "essai": 0,
   "f": "zh/f4c2c78cf381.mp3",
@@ -4797,6 +5712,11 @@
  "那个人笑了笑：好吧，七块。": {
   "essai": 0,
   "f": "zh/a4991d372254.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那九点半的呢？": {
+  "essai": 0,
+  "f": "zh/7561e67fabc4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "那是你的手机吗？": {
@@ -4847,6 +5767,11 @@
  "重要": {
   "essai": 0,
   "f": "zh/b7f46707527b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "量": {
+  "essai": 0,
+  "f": "zh/26f331a32409.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "金": {
@@ -5004,6 +5929,16 @@
   "f": "zh/280599352c83.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "面积": {
+  "essai": 0,
+  "f": "zh/ac2c28db8769.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "面积：85平米": {
+  "essai": 0,
+  "f": "zh/91441a4488f3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "鞋": {
   "essai": 0,
   "f": "zh/010642fdeb65.mp3",
@@ -5029,6 +5964,11 @@
   "f": "zh/534418ad36f9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "风：东北风三级": {
+  "essai": 0,
+  "f": "zh/94859a0eb622.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "飞": {
   "essai": 0,
   "f": "zh/322b8afdf9f2.mp3",
@@ -5052,6 +5992,16 @@
  "饭馆": {
   "essai": 0,
   "f": "zh/d65c028d999e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "饮": {
+  "essai": 0,
+  "f": "zh/db112229d5ed.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "饮料": {
+  "essai": 0,
+  "f": "zh/0175b1cd369e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "饺": {
@@ -5114,6 +6064,16 @@
   "f": "zh/a9bd182d2e80.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "高铁": {
+  "essai": 0,
+  "f": "zh/9c0cd8bd60bc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "高铁车票": {
+  "essai": 0,
+  "f": "zh/a79f796890e7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "高高兴兴": {
   "essai": 0,
   "f": "zh/faed17c784f2.mp3",
@@ -5149,9 +6109,29 @@
   "f": "zh/5216482077f5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "鸡蛋三个": {
+  "essai": 0,
+  "f": "zh/cf98e7257521.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "鸡蛋打散，加一点盐。": {
+  "essai": 0,
+  "f": "zh/798ea3031d6a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "麻": {
   "essai": 0,
   "f": "zh/433ea2216fa5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "麻婆豆腐": {
+  "essai": 0,
+  "f": "zh/2ee6b4355ed5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "麻婆豆腐 28元（辣）": {
+  "essai": 0,
+  "f": "zh/01bfcef640d6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "黄": {

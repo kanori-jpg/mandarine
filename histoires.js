@@ -53,6 +53,12 @@ const MOTS_COURANTS = [
   ['每天', 'měitiān', 'tous les jours'], ['然后', 'ránhòu', 'ensuite'],
   ['今年', 'jīnnián', 'cette année'], ['一些', 'yìxiē', 'quelques'],
   ['照片', 'zhàopiàn', 'photo'], ['很多', 'hěn duō', 'beaucoup de'],
+  ['元', 'yuán', 'yuan (la monnaie)'], ['吗', 'ma', 'particule : fait la question'],
+  ['可以', 'kěyǐ', 'pouvoir ; ça marche'], ['电话', 'diànhuà', 'téléphone'],
+  // Les dizaines rondes : sans elles, 二十 se lirait « deux, dix »
+  ['二十', 'èrshí', 'vingt'], ['三十', 'sānshí', 'trente'], ['四十', 'sìshí', 'quarante'],
+  ['五十', 'wǔshí', 'cinquante'], ['六十', 'liùshí', 'soixante'], ['七十', 'qīshí', 'soixante-dix'],
+  ['八十', 'bāshí', 'quatre-vingts'], ['九十', 'jiǔshí', 'quatre-vingt-dix'], ['一百', 'yìbǎi', 'cent'],
   ['事', 'shì', 'affaire, chose'], ['添', 'tiān', 'ajouter'], ['足', 'zú', 'pied ; suffisant'],
   ['一起', 'yìqǐ', 'ensemble'], ['名字', 'míngzi', 'prénom, nom'],
   ['高高兴兴', 'gāogāo-xìngxìng', 'tout content (forme redoublée)'],

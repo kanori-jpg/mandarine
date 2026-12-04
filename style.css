@@ -618,3 +618,22 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 }
 .ep-case.lue .ep-n { background: var(--green); }
 .ep-band { color: var(--muted); font-size: .85rem; margin: 0 0 4px; }
+
+/* ============ Dans la vraie vie : les documents ============ */
+.doc-feuille { background: var(--card); border-left: 5px solid var(--accent-soft); }
+.doc-bloc { padding: 7px 8px; }
+.doc-titre .hist-hz { font-size: 1.45rem; font-weight: 700; }
+.doc-item { padding-left: 20px; }
+.doc-item .hist-hz::before { content: '·'; color: var(--muted); margin-left: -14px; margin-right: 8px; }
+.doc-champ .hist-hz { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.doc-champ .doc-etiq { color: var(--muted); min-width: 5.2em; }
+.doc-note {
+  margin: 12px 0 0; padding: 11px 13px; background: var(--bg2);
+  border-radius: var(--radius); color: var(--ink); font-size: .92rem;
+}
+.doc-bulle { max-width: 86%; }
+.doc-bulle .hist-corps { background: var(--bg2); border-radius: 14px; padding: 8px 12px; }
+.doc-bulle.bulle-moi { margin-left: auto; flex-direction: row-reverse; }
+.doc-bulle.bulle-moi .hist-corps { background: var(--accent-soft); }
+.doc-tache { padding: 4px 0 2px; }
+.doc-q { font-weight: 600; margin: 10px 0 0; }

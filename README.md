@@ -25,11 +25,12 @@ hors connexion fonctionnent.
 | --- | --- |
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
 | **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
+| **Dans la vraie vie** | 8 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis — avec, pour chacun, trois informations à y retrouver |
 | **Pinyin et tons** | les 5 tons, les 21 initiales, les 36 finales, les 8 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
-| **Dictionnaire** | 286 mots et phrases, cherchables en français, en pinyin ou en caractères |
+| **Dictionnaire** | 287 mots et phrases, cherchables en français, en pinyin ou en caractères |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
 | **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |
@@ -42,11 +43,12 @@ style.css       tout le style, 5 thèmes de couleurs + mode nuit
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
+documents.js    les 8 documents de « Dans la vraie vie » (contenu seul)
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
 tracer.js       le tracé animé des caractères et l'écriture au doigt
-lire.js         la liste des histoires et le lecteur mot à mot
+lire.js         les histoires, le feuilleton, les documents : listes et lecture mot à mot
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
@@ -193,6 +195,32 @@ HISTOIRES.forEach((h) => { const d = dicoHistoire(h.mots);
 Les mots sans glose s'affichent déjà en gris pâle dans la page, mais cette liste montre en plus
 les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « huit, douze ».
 
+## Dans la vraie vie
+
+Huit documents du quotidien : une recette, un billet de train, la carte d'un restaurant, le
+panneau d'un marchand de thé au lait, un fil de messages, un bulletin météo, une petite annonce
+de location, un avis de colis. Ce ne sont pas des textes gradués — ils sont denses, pleins de
+chiffres, d'abréviations et de mots qu'on ne connaît pas, exactement comme dehors.
+
+La lecture n'a donc pas le même but que dans les histoires : à la fin de chaque document, trois
+questions demandent d'y **retrouver une information** (à quelle heure part le train, quel plat
+n'a pas de viande, quel est le code du casier). On peut y répondre sans comprendre le reste, et
+c'est précisément la compétence qu'on cherche. Tout juste du premier coup : +10 XP.
+
+Les documents sont **écrits pour le site**, dans la forme exacte des vrais, pas recopiés d'un
+texte existant — un vrai document appartient à quelqu'un. Les numéros de téléphone sont masqués
+comme ils le sont vraiment (138****5678) et les adresses sont inventées.
+
+Trois sortes de blocs leur donnent leur allure : `champ` pour les lignes « étiquette：valeur »
+d'un billet ou d'une annonce, `item` pour les listes d'une recette ou d'un menu, `bulle` pour un
+fil de messages. La quatrième, `note`, est une remarque du site en français : elle n'a pas de
+chinois, pas de son, et ne compte pas dans les lignes à écouter.
+
+**Ajouter un document** : un objet de plus dans `DOCUMENTS` (`documents.js`), puis
+`python outils/sons.py` et `python outils/traces.py`.
+
 ## Ce qui pourrait venir ensuite
 
-- Des articles : des textes qui n'ont pas été écrits pour l'exercice (une recette, un mode d'emploi, un article de journal très court).
+- Les tons qui changent : 你好 se dit *níhǎo*, 不是 se dit *búshì*. Le site écrit déjà le pinyin
+  corrigé un peu partout, mais la règle n'est expliquée nulle part.
+- D'autres documents, plus secs : un formulaire à remplir, un panneau d'aéroport, une notice.

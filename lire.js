@@ -263,3 +263,150 @@ function montrerMot(hz, dico) {
   barre.hidden = false;
   speak(hz);
 }
+
+/* ============ Dans la vraie vie : les documents ============
+   Même machinerie que les histoires (découpage en mots, barre du mot touché, tout écouter),
+   mais la lecture n'a pas le même but : on ne lit pas tout, on cherche une information. */
+
+const docDe = (id) => DOCUMENTS.find((d) => d.id === id);
+const docFait = (d) => !!(S.docs[d.id] || {}).fait;
+// Les blocs qui se lisent et s'écoutent : la note du site, en français, n'en est pas un
+const blocsLus = (d) => d.blocs.filter((b) => b.k !== 'note');
+
+function documents() {
+  const faits = DOCUMENTS.filter(docFait).length;
+  app.innerHTML = `
+  <h2>Dans la vraie vie <span lang="zh-CN" class="h2-zh">生活中文</span></h2>
+  <p class="sub">Les textes de tous les jours, dans leur forme exacte : une recette, un billet de train, une carte de restaurant, un avis de colis. Ils ne sont pas écrits pour être faciles — on n’y comprend jamais tout, et ce n’est pas le but. Il s’agit d’y trouver ce qu’on cherche.</p>
+  <section class="card">
+    <p class="sub">${faits} / ${DOCUMENTS.length} document${faits > 1 ? 's' : ''} déchiffré${faits > 1 ? 's' : ''} · +10 XP la première fois</p>
+    <div class="jauge"><i style="width:${Math.round((faits / DOCUMENTS.length) * 100)}%"></i></div>
+  </section>
+  <div class="hist-liste mt">
+    ${DOCUMENTS.map((d) => `<a class="hist-case${docFait(d) ? ' lue' : ''}" href="#/document/${d.id}">
+      <span class="hist-em">${d.emoji}</span>
+      <span class="hist-txt">
+        <b>${esc(d.titre)}</b>
+        <span class="hz" lang="zh-CN">${esc(d.zh)}</span> ${PY(d.py)}
+        <small>${esc(d.genre)}</small>
+        <small class="hist-meta">${blocsLus(d).length} lignes · ${d.mots.length} mots${docFait(d) ? ' · ✅ déchiffré' : ''}</small>
+      </span>
+    </a>`).join('')}
+  </div>`;
+}
+routes.documents = documents;
+
+function blocDoc(b, dico, n) {
+  if (b.k === 'note') return `<p class="doc-note">💡 ${esc(b.fr)}</p>`;
+  // Un champ s'écrit « étiquette：valeur » : on le montre en deux colonnes, comme sur le papier
+  const corps = b.k === 'champ'
+    ? `<p class="hz hist-hz" lang="zh-CN"><span class="doc-etiq">${phraseEnMots(b.hz.split('：')[0], dico)}</span><span class="doc-val">${phraseEnMots(b.hz.split('：').slice(1).join('：'), dico)}</span></p>`
+    : `<p class="hz hist-hz" lang="zh-CN">${phraseEnMots(b.hz, dico)}</p>`;
+  return `<div class="hist-ph doc-bloc doc-${b.k}${b.qui ? ' bulle-' + b.qui : ''}" data-n="${n}">
+    <button class="say hist-say" data-say="${esc(b.hz)}" title="Écouter">🔊</button>
+    <div class="hist-corps">
+      ${corps}
+      <p class="hist-py">${PY(b.py)}</p>
+      <p class="hist-fr">${esc(b.fr)}</p>
+    </div>
+  </div>`;
+}
+
+function document_(id) {
+  const d = docDe(id);
+  if (!d) { location.hash = '#/documents'; return; }
+  const dico = dicoHistoire(d.mots);
+  const etat = S.docs[d.id] || (S.docs[d.id] = {});
+  const lus = blocsLus(d);
+  let n = -1;
+  app.innerHTML = `
+  <a class="retour" href="#/documents">← Dans la vraie vie</a>
+  <section class="card hist-tete">
+    <span class="hist-em gros">${d.emoji}</span>
+    <h2>${esc(d.titre)}</h2>
+    <p class="hz moyen" lang="zh-CN">${esc(d.zh)}</p>
+    ${PY(d.py)}
+    <p class="sub">${esc(d.genre)} · ${esc(d.ou)}</p>
+    <div class="row centre">
+      <button class="btn ghost petit${S.histPy ? ' on' : ''}" id="hPy">拼 Pinyin</button>
+      <button class="btn ghost petit${S.histFr ? ' on' : ''}" id="hFr">FR Traduction</button>
+      <button class="btn petit" id="hTout">▶ Tout écouter</button>
+    </div>
+  </section>
+
+  <section class="card mt hist-texte doc-feuille" id="hTexte">
+    ${d.blocs.map((b) => blocDoc(b, dico, b.k === 'note' ? -1 : (n += 1))).join('')}
+  </section>
+
+  <section class="card mt">
+    <h3>Les mots du document</h3>
+    <div class="dico">
+      ${d.mots.map(([hz, py, fr]) => `<button class="dico-case" data-mot="${esc(hz)}">${HZ(hz, '', py)}${PY(py)}<b>${esc(fr)}</b></button>`).join('')}
+    </div>
+    <div class="row centre mt"><button class="btn ghost petit" id="hCartes">➕ Tous dans mes cartes</button></div>
+  </section>
+
+  <section class="card mt">
+    <h3>Trouve l’information</h3>
+    <p class="sub">Inutile de tout comprendre : la réponse est quelque part dans le document.</p>
+    ${d.taches.map((t, i) => `<div class="doc-tache">
+      <p class="doc-q">${esc(t.q)}</p>
+      <div class="choix">${t.choix.map((c, j) => `<button class="btn ghost" data-t="${i}" data-c="${j}">${esc(c)}</button>`).join('')}</div>
+    </div>`).join('')}
+    <p class="hist-verdict" id="docVerdict"></p>
+  </section>
+  ${barreMot()}`;
+
+  const texte = $('#hTexte');
+  const majAffichage = () => {
+    texte.classList.toggle('sans-py', !S.histPy);
+    texte.classList.toggle('sans-fr', !S.histFr);
+    $('#hPy').classList.toggle('on', S.histPy);
+    $('#hFr').classList.toggle('on', S.histFr);
+  };
+  majAffichage();
+  $('#hPy').onclick = () => { S.histPy = !S.histPy; save(); majAffichage(); };
+  $('#hFr').onclick = () => { S.histFr = !S.histFr; save(); majAffichage(); };
+
+  $$('.hist-ph').forEach((ph) => {
+    ph.addEventListener('click', (e) => {
+      if (e.target.closest('.mot, .say')) return;
+      ph.classList.toggle('ouverte');
+    });
+  });
+
+  dicoCourant = dico;
+
+  $('#hTout').onclick = () => lireTout({ texte: lus }, $('#hTout'));
+  $('#hCartes').onclick = () => {
+    const neufs = d.mots.filter((m) => !WORDS.some((w) => w.hz === m[0]));
+    neufs.forEach(ajouterMesMots);
+    toast(neufs.length ? `${neufs.length} mot${neufs.length > 1 ? 's' : ''} ajouté${neufs.length > 1 ? 's' : ''} à tes cartes.` : 'Ils y sont déjà tous.');
+    majRail();
+  };
+
+  // Les tâches : une réponse par question, et les XP seulement si tout est juste du premier coup
+  const verdict = $('#docVerdict');
+  const reponses = {};
+  $$('[data-t]').forEach((b) => (b.onclick = () => {
+    const i = Number(b.dataset.t);
+    if (i in reponses) return;
+    const bon = Number(b.dataset.c) === d.taches[i].bonne;
+    reponses[i] = bon;
+    $$(`[data-t="${i}"]`).forEach((x) => {
+      x.disabled = true;
+      x.classList.toggle('juste', Number(x.dataset.c) === d.taches[i].bonne);
+    });
+    b.classList.toggle('faux', !bon);
+    if (Object.keys(reponses).length < d.taches.length) return;
+    const tout = d.taches.every((_, j) => reponses[j]);
+    if (tout && !etat.fait) {
+      etat.fait = true; etat.date = dayKey(); save(); addXP(10); confetti(); verifierBadges();
+      verdict.innerHTML = '✅ Tout y est — document déchiffré ! <b>+10 XP</b>';
+    } else {
+      verdict.textContent = tout ? '✅ Tout y est.' : '❌ Pas tout : reviens-y, la réponse est dans une ligne du document.';
+    }
+    verdict.className = 'hist-verdict ' + (tout ? 'bon' : 'faux');
+  }));
+}
+routes.document = document_;
