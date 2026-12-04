@@ -79,9 +79,91 @@ const REGLES_PINYIN = [
   ['Le i qui n’est pas un i', 'Après zh, ch, sh, r, z, c, s, la lettre i ne se prononce pas « i » : c’est un bourdonnement, la langue restant en place.', ['吃 chī', '十 shí', '四 sì', '字 zì']],
   ['Les abréviations', 'Trois finales s’écrivent plus court qu’elles ne se prononcent.', ['iu = iou (九 jiǔ)', 'ui = uei (对 duì)', 'un = uen (春 chūn)']],
   ['Où se met l’accent du ton', 'Sur la voyelle la plus ouverte, dans l’ordre a, o, e, puis i, u, ü. Dans « iu » et « ui », il va sur la deuxième.', ['hǎo', 'xiè', 'jiǔ', 'duì']],
-  ['Deux troisièmes tons de suite', 'Le premier devient un deuxième ton. On continue à l’écrire au troisième ton.', ['你好 nǐ hǎo → « ní hǎo »', '很好 hěn hǎo → « hén hǎo »']],
-  ['Le 不 qui change de ton', '不 bù devient bú devant un quatrième ton.', ['不是 bú shì', '不去 bú qù', 'mais 不好 bù hǎo']],
-  ['Le 一 qui change de ton', '一 yī se dit yì devant un premier, deuxième ou troisième ton, et yí devant un quatrième ton.', ['一天 yì tiān', '一个 yí gè', 'mais 第一 dì yī']],
+];
+
+// Les tons qui changent (变调) : [id, titre, formule, écrit ?, explication, exemples, remarque]
+// Un exemple : [hanzi, pinyin écrit, pinyin dit (vide si rien ne bouge à l'écrit), français]
+const CHANGEMENTS = [
+  {
+    id: 'trois', titre: 'Deux troisièmes tons de suite', formule: '3 + 3 → 2 + 3', ecrit: false,
+    quoi: 'Le premier des deux se dit au deuxième ton. Deux troisièmes tons à la file sont presque impossibles à prononcer : la voix n’a pas le temps de plonger et de remonter deux fois de suite.',
+    exemples: [
+      ['你好', 'nǐ hǎo', 'ní hǎo', 'bonjour'],
+      ['很好', 'hěn hǎo', 'hén hǎo', 'très bien'],
+      ['可以', 'kěyǐ', 'kéyǐ', 'pouvoir, ça marche'],
+      ['水果', 'shuǐguǒ', 'shuíguǒ', 'fruit'],
+      ['老板', 'lǎobǎn', 'láobǎn', 'patron'],
+      ['几点', 'jǐ diǎn', 'jí diǎn', 'quelle heure'],
+    ],
+    note: 'Le site écrit nǐ hǎo, comme tous les dictionnaires — c’est à toi de le dire « ní hǎo ».',
+  },
+  {
+    id: 'trois-trois', titre: 'Trois troisièmes tons à la file', formule: '3 + 3 + 3 → 2 + 2 + 3', ecrit: false,
+    quoi: 'Les deux premiers montent, le dernier garde son vrai troisième ton. Si le groupe se coupe en deux (deux mots d’un côté, un de l’autre), c’est la coupe qui commande.',
+    exemples: [
+      ['我很好', 'wǒ hěn hǎo', 'wó hén hǎo', 'je vais bien'],
+      ['我想买', 'wǒ xiǎng mǎi', 'wó xiáng mǎi', 'je voudrais acheter'],
+    ],
+    note: 'À l’oreille, retiens ceci : dans une file de troisièmes tons, seul le dernier plonge vraiment.',
+  },
+  {
+    id: 'demi', titre: 'Le demi-troisième ton', formule: '3 + 1, 2, 4 ou neutre → un 3 qui ne remonte pas', ecrit: false,
+    quoi: 'Devant n’importe quel autre ton, le troisième descend… et s’arrête en bas. Il ne remonte pas. C’est de loin le cas le plus fréquent : le troisième ton complet, celui qui plonge et remonte, ne s’entend qu’en fin de phrase ou sur un mot dit tout seul.',
+    exemples: [
+      ['老师', 'lǎoshī', '', 'le professeur'],
+      ['好吃', 'hǎochī', '', 'bon (à manger)'],
+      ['很大', 'hěn dà', '', 'très grand'],
+      ['我们', 'wǒmen', '', 'nous'],
+    ],
+    note: 'Rien ne change ni à l’écrit ni dans le nom du ton : c’est sa forme qui est coupée en deux.',
+  },
+  {
+    id: 'bu', titre: 'Le 不 bù', formule: '不 + 4e ton → bú', ecrit: true,
+    quoi: '不 se dit bù partout, sauf devant un quatrième ton, où il passe au deuxième.',
+    exemples: [
+      ['不是', 'bú shì', '', 'ce n’est pas'],
+      ['不要', 'bú yào', '', 'ne pas vouloir'],
+      ['不客气', 'bú kèqi', '', 'je vous en prie'],
+      ['不好', 'bù hǎo', '', 'pas bien'],
+      ['不冷', 'bù lěng', '', 'il ne fait pas froid'],
+    ],
+    note: 'Le site écrit bú kèqi, jamais bù kèqi : c’est toute la différence avec la règle du troisième ton.',
+  },
+  {
+    id: 'yi', titre: 'Le 一 yī', formule: '一 + 4e ton → yí · 一 + 1, 2 ou 3 → yì', ecrit: true,
+    quoi: 'Devant un mot, 一 change de ton. Mais quand il compte (一、二、三) ou qu’il numérote, il garde son premier ton.',
+    exemples: [
+      ['一个', 'yí ge', '', 'un, une'],
+      ['一样', 'yíyàng', '', 'pareil'],
+      ['一天', 'yì tiān', '', 'un jour'],
+      ['一起', 'yìqǐ', '', 'ensemble'],
+      ['第一', 'dì yī', '', 'le premier'],
+      ['一月', 'yīyuè', '', 'janvier'],
+    ],
+    note: 'Devant un quatrième ton c’est yí, devant les autres yì — et yī quand il ne précède rien.',
+  },
+  {
+    id: 'milieu', titre: '一 et 不 pris en sandwich', formule: 'verbe + 一 ou 不 + le même verbe → ton neutre', ecrit: false,
+    quoi: 'Serrés entre deux fois le même mot, 一 et 不 perdent leur ton : on les dit légers et vite.',
+    exemples: [
+      ['看一看', 'kàn yi kàn', '', 'jeter un coup d’œil'],
+      ['好不好', 'hǎo bu hǎo', '', 'd’accord ?'],
+      ['是不是', 'shì bu shì', '', 'n’est-ce pas ?'],
+    ],
+    note: 'C’est la façon ordinaire de poser une question, et d’adoucir un verbe : 看一看 est bien plus doux que 看.',
+  },
+];
+
+// L'exercice : [hanzi, pinyin écrit, choix, bonne réponse, pourquoi]
+const EXO_TONS = [
+  ['你好', 'nǐ hǎo', ['ní hǎo', 'nǐ hǎo', 'nì hǎo'], 0, 'Deux troisièmes tons : le premier monte.'],
+  ['不是', 'bú shì', ['bú shì', 'bù shì', 'bu shì'], 0, '不 devant un quatrième ton : il passe au deuxième — et ça s’écrit.'],
+  ['一个', 'yí ge', ['yí ge', 'yì ge', 'yī ge'], 0, '一 devant un quatrième ton (ge vient de gè) : yí.'],
+  ['很忙', 'hěn máng', ['hěn máng', 'hén máng', 'hèn máng'], 0, 'Rien ne bouge : devant un deuxième ton, le troisième se raccourcit mais garde son ton.'],
+  ['一起', 'yìqǐ', ['yìqǐ', 'yíqǐ', 'yīqǐ'], 0, '一 devant un troisième ton : yì.'],
+  ['不好', 'bù hǎo', ['bù hǎo', 'bú hǎo', 'bu hǎo'], 0, '好 est un troisième ton, pas un quatrième : 不 ne change pas.'],
+  ['水果', 'shuǐguǒ', ['shuíguǒ', 'shuǐguǒ', 'shuǐguó'], 0, 'Encore deux troisièmes tons : le premier monte, mais on continue de l’écrire shuǐguǒ.'],
+  ['第一', 'dì yī', ['dì yī', 'dì yí', 'dì yì'], 0, '一 numérote : il reste au premier ton.'],
 ];
 
 // Traits de base : [trait, nom chinois, pinyin, nom français, sens du geste]

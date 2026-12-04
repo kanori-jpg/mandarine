@@ -26,7 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
 | **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 8 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis — avec, pour chacun, trois informations à y retrouver |
-| **Pinyin et tons** | les 5 tons, les 21 initiales, les 36 finales, les 8 pièges d’écriture |
+| **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
@@ -219,8 +219,23 @@ chinois, pas de son, et ne compte pas dans les lignes à écouter.
 **Ajouter un document** : un objet de plus dans `DOCUMENTS` (`documents.js`), puis
 `python outils/sons.py` et `python outils/traces.py`.
 
+## Les tons qui changent
+
+Un onglet de la page Pinyin (`#/pinyin/changements`), avec les six cas du 变调 : deux troisièmes
+tons de suite, trois à la file, le demi-troisième ton, le 不, le 一, et 一 ou 不 serrés entre deux
+fois le même verbe. Chaque exemple s'écoute, et un exercice de huit mots ferme la page (+8 XP si
+tout est juste du premier coup).
+
+Le point qui manquait et qui est maintenant écrit en toutes lettres : **deux de ces changements
+s'écrivent, les autres non**. 一 et 不 se notent avec leur ton changé — le site écrit bú kèqi,
+yì tiān, yí ge, comme les manuels. Le troisième ton, lui, garde sa marque d'origine : nǐ hǎo
+s'écrit nǐ hǎo partout alors que personne ne le dit comme ça.
+
+Les trois règles tenaient avant en trois lignes parmi les « pièges d'écriture », où elles n'avaient
+rien à faire (ce sont des règles de prononciation), et l'onglet des tons affirmait que ces
+changements ne se notent jamais — ce qui est faux pour 一 et 不. Les données sont dans `data.js`
+(`CHANGEMENTS` et `EXO_TONS`), la page dans `pages.js`.
+
 ## Ce qui pourrait venir ensuite
 
-- Les tons qui changent : 你好 se dit *níhǎo*, 不是 se dit *búshì*. Le site écrit déjà le pinyin
-  corrigé un peu partout, mais la règle n'est expliquée nulle part.
 - D'autres documents, plus secs : un formulaire à remplir, un panneau d'aéroport, une notice.

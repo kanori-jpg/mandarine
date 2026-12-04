@@ -1,7 +1,7 @@
 'use strict';
 /* ============ Pinyin et tons ============ */
 function pinyin(partie = 'tons') {
-  const onglets = [['tons', '🎵 Les tons'], ['initiales', '🅰️ Les initiales'], ['finales', '🅾️ Les finales'], ['regles', '📐 Les pièges']];
+  const onglets = [['tons', '🎵 Les tons'], ['changements', '🔄 Les tons qui changent'], ['initiales', '🅰️ Les initiales'], ['finales', '🅾️ Les finales'], ['regles', '📐 Les pièges']];
   const haut = `
   <h2>Pinyin et tons <span lang="zh-CN" class="h2-zh">拼音</span></h2>
   <p class="sub">Le pinyin écrit le chinois avec nos lettres. Il ne se lit pas comme du français : voici le mode d’emploi.</p>
@@ -31,6 +31,8 @@ function pinyin(partie = 'tons') {
     }));
     return;
   }
+
+  if (partie === 'changements') { changements(haut); return; }
 
   if (partie === 'regles') {
     app.innerHTML = haut + `<div class="regles">${REGLES_PINYIN.map(([titre, txt, ex]) => `
@@ -62,11 +64,77 @@ function pinyin(partie = 'tons') {
     <div class="row centre"><a class="btn" href="#/tons">🎵 S’entraîner à reconnaître les tons</a></div>
   </section>
   <section class="card mt">
-    <h3>Les deux règles qui changent tout</h3>
-    <p><b>Deux troisièmes tons de suite :</b> le premier devient un deuxième. 你好 s’écrit nǐ hǎo et se dit « ní hǎo ». 很好 se dit « hén hǎo ».</p>
-    <p><b>Le 不 bù :</b> devant un quatrième ton, il passe au deuxième. 不是 se dit bú shì, 不去 bú qù, mais 不好 reste bù hǎo.</p>
-    <p class="sub">On continue d’écrire le ton d’origine : ces glissements ne se notent pas.</p>
+    <h3>Les tons bougent</h3>
+    <p>Un ton n’est pas toujours dit comme il est écrit. 你好 s’écrit nǐ hǎo et se dit « ní hǎo » ; 不客气 s’écrit, lui, avec son changement : bú kèqi. Six règles suffisent à tout expliquer.</p>
+    <div class="row centre"><a class="btn" href="#/pinyin/changements">🔄 Les tons qui changent</a></div>
   </section>`;
+}
+/* ============ Les tons qui changent (变调) ============
+   Six règles, leurs exemples à écouter, et un exercice. Le point qui compte, et qui manquait :
+   le changement du troisième ton ne s'écrit pas, ceux de 一 et de 不 s'écrivent. */
+function changements(haut) {
+  const etat = S.tonsChanges || (S.tonsChanges = {});
+  const exemple = (e) => {
+    const [hz, ecrit, dit, fr] = e;
+    return `<button class="chg-ex" data-say="${esc(hz)}">
+      ${HZ(hz, '', ecrit)}
+      <span class="chg-py">${PY(ecrit)}${dit ? `<span class="chg-fleche">→</span>${PY(dit)}` : ''}</span>
+      <small>${esc(fr)}</small>
+    </button>`;
+  };
+  app.innerHTML = haut + `
+  <p class="sub">En chinois, certains tons changent quand les mots se suivent. On appelle ça le 变调 (<i>biàndiào</i>), « le ton qui tourne ». Il y a six cas, et tu en entends déjà cinq sans le savoir.</p>
+  ${CHANGEMENTS.map((c) => `<section class="card mt chg-carte">
+    <h3>${esc(c.titre)}</h3>
+    <p class="chg-formule">${esc(c.formule)}</p>
+    <p>${esc(c.quoi)}</p>
+    <div class="chg-liste">${c.exemples.map(exemple).join('')}</div>
+    <p class="chg-note ${c.ecrit ? 'ecrit' : 'pas-ecrit'}">${c.ecrit ? '✍️ Ça s’écrit.' : '🗣️ Ça ne s’écrit pas.'} ${esc(c.note)}</p>
+  </section>`).join('')}
+
+  <section class="card mt">
+    <h3>Ce qu’il faut retenir</h3>
+    <p>Deux changements <b>s’écrivent</b> : ceux de 一 et de 不. Le pinyin du site les montre déjà — tu lis bú kèqi, yì tiān, yí ge.</p>
+    <p>Les autres <b>ne s’écrivent pas</b> : le troisième ton garde sa marque même quand il se dit autrement. C’est pour ça que nǐ hǎo est écrit nǐ hǎo partout, alors que personne ne le dit comme ça.</p>
+  </section>
+
+  <section class="card mt" id="exoTons">
+    <h3>À toi : comment ça se dit ?</h3>
+    <p class="sub">Le pinyin est donné tel qu’il s’écrit. À toi de dire comment on le prononce.</p>
+    ${EXO_TONS.map(([hz, ecrit, choix, , pourquoi], i) => `<div class="chg-q" data-q="${i}">
+      <p class="chg-mot">${HZ(hz, 'moyen', ecrit)} <span class="sub">écrit ${esc(ecrit)}</span></p>
+      <div class="choix">${choix.map((c, j) => `<button class="btn ghost" data-q="${i}" data-c="${j}">${esc(c)}</button>`).join('')}</div>
+      <p class="chg-pourquoi" hidden>${esc(pourquoi)}</p>
+    </div>`).join('')}
+    <p class="hist-verdict" id="exoVerdict"></p>
+  </section>`;
+
+  // Une réponse par mot ; les XP à la fin, si tout est juste du premier coup
+  const faites = {};
+  const verdict = $('#exoVerdict');
+  $$('#exoTons [data-c]').forEach((b) => (b.onclick = () => {
+    const i = Number(b.dataset.q);
+    if (i in faites) return;
+    const bon = Number(b.dataset.c) === EXO_TONS[i][3];
+    faites[i] = bon;
+    $$(`#exoTons [data-q="${i}"][data-c]`).forEach((x) => {
+      x.disabled = true;
+      x.classList.toggle('juste', Number(x.dataset.c) === EXO_TONS[i][3]);
+    });
+    b.classList.toggle('faux', !bon);
+    const q = b.closest('.chg-q');
+    q.querySelector('.chg-pourquoi').hidden = false;
+    speak(EXO_TONS[i][0]);
+    if (Object.keys(faites).length < EXO_TONS.length) return;
+    const tout = EXO_TONS.every((_, j) => faites[j]);
+    if (tout && !etat.fait) {
+      etat.fait = true; save(); addXP(8); confetti(); verifierBadges();
+      verdict.innerHTML = '✅ Tout juste — tu as le 变调 ! <b>+8 XP</b>';
+    } else {
+      verdict.textContent = tout ? '✅ Tout juste.' : '❌ Pas tout : relis la règle au-dessus, puis reviens.';
+    }
+    verdict.className = 'hist-verdict ' + (tout ? 'bon' : 'faux');
+  }));
 }
 routes.pinyin = pinyin;
 

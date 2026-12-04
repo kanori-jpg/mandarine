@@ -637,3 +637,27 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .doc-bulle.bulle-moi .hist-corps { background: var(--accent-soft); }
 .doc-tache { padding: 4px 0 2px; }
 .doc-q { font-weight: 600; margin: 10px 0 0; }
+
+/* ============ Les tons qui changent ============ */
+.chg-formule {
+  display: inline-block; margin: 0 0 8px; padding: 5px 11px; border-radius: 999px;
+  background: var(--bg2); font-weight: 700; font-size: .95rem;
+}
+.chg-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 9px; margin: 10px 0; }
+.chg-ex {
+  display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center;
+  padding: 10px 8px; background: var(--bg2); border: 1px solid var(--line);
+  border-radius: var(--radius); cursor: pointer; font: inherit; color: inherit;
+}
+.chg-ex:hover { border-color: var(--accent); }
+.chg-ex .hz { font-size: 1.4rem; }
+.chg-ex small { color: var(--muted); }
+.chg-py { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.chg-fleche { color: var(--muted); }
+.chg-note { margin: 6px 0 0; font-size: .92rem; border-left: 3px solid var(--line); padding-left: 10px; }
+.chg-note.ecrit { border-color: var(--green); }
+.chg-note.pas-ecrit { border-color: var(--gold); }
+.chg-q { padding: 6px 0; border-top: 1px solid var(--line); }
+.chg-q:first-of-type { border-top: 0; }
+.chg-mot { margin: 10px 0 0; }
+.chg-pourquoi { margin: 2px 0 8px; color: var(--muted); font-size: .9rem; }
