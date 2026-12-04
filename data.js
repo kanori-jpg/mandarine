@@ -248,6 +248,7 @@ const THEMES = [
       ['蔬菜', 'shūcài', 'légumes'],
       ['水果', 'shuǐguǒ', 'fruits'],
       ['苹果', 'píngguǒ', 'pomme'],
+      ['橘子', 'júzi', 'mandarine'],
       ['面包', 'miànbāo', 'pain'],
       ['汤', 'tāng', 'soupe'],
     ]
