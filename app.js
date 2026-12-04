@@ -77,7 +77,7 @@ const defaults = () => ({
   xp: 0, yuan: 0, days: {}, streak: 0, lastDay: null, cards: {}, badges: [], best: { chrono: 0, memoire: 0, tons: 0 },
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
-  sonsAvis: {}, sonsRefaitVu: {},
+  sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, histPy: false, histFr: false,
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
@@ -278,6 +278,7 @@ function noter(w, bon) {
 /* ============ L'en-tête et le menu ============ */
 const ACTIVITES = [
   { id: 'lecons', em: '📖', name: 'Les leçons', zh: '课文', desc: 'Dix dialogues, pas à pas', color: '#d94f45' },
+  { id: 'histoires', em: '📚', name: 'Les histoires', zh: '故事', desc: 'Lire des textes, mot à mot', color: '#8f6b3f' },
   { id: 'pinyin', em: '🎵', name: 'Pinyin et tons', zh: '拼音', desc: 'Lire et entendre les sons', color: '#e8a33d' },
   { id: 'caracteres', em: '字', name: 'Les caractères', zh: '汉字', desc: 'Traits, clés et ordre d’écriture', color: '#3f9b6d' },
   { id: 'grammaire', em: '🧩', name: 'Grammaire', zh: '语法', desc: 'Les règles, une par une', color: '#3c6fd1' },
@@ -295,7 +296,7 @@ const PALETTES = [
   ['pivoine', 'Pivoine', '🌸'],
 ];
 const infoPage = (id) => (id === '' ? { id: '', em: '🏠', name: 'Accueil', zh: '首页', desc: 'Le programme du jour' } : ACTIVITES.find((x) => x.id === id));
-const GROUPES_RAIL = [['', 'lecons'], ['pinyin', 'caracteres', 'grammaire'], ['cartes', 'dictionnaire', 'jeux'], ['decouvrir', 'progres']];
+const GROUPES_RAIL = [['', 'lecons', 'histoires'], ['pinyin', 'caracteres', 'grammaire'], ['cartes', 'dictionnaire', 'jeux'], ['decouvrir', 'progres']];
 $('#nav').innerHTML = GROUPES_RAIL.map((g) => g.map(infoPage).filter(Boolean).map((a) => `<a href="#/${a.id}" class="rail-lien" aria-label="${esc(a.name)}" data-nom="${esc(a.name)}" data-zh="${esc(a.zh)}" data-desc="${esc(a.desc)}"><span class="rail-ic">${a.em}<b class="rail-badge" data-badge="${a.id}"></b></span><span class="rail-txt"><span class="rail-nom">${esc(a.name)}</span><span class="rail-zh" lang="zh-CN">${esc(a.zh)}</span></span></a>`).join('')).join('<span class="rail-sep" aria-hidden="true"></span>');
 
 // La bulle d'aide à côté du menu
@@ -364,7 +365,7 @@ function route() {
   stopAudio();
   const [vue = '', ...args] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   (routes[vue] || accueil)(...args);
-  const actif = ['quiz', 'tons', 'memoire', 'chrono', 'clavier', 'jour'].includes(vue) ? 'jeux' : ['lecon'].includes(vue) ? 'lecons' : vue;
+  const actif = ['quiz', 'tons', 'memoire', 'chrono', 'clavier', 'jour'].includes(vue) ? 'jeux' : ['lecon'].includes(vue) ? 'lecons' : vue === 'tracer' ? 'caracteres' : vue === 'histoire' ? 'histoires' : vue;
   $$('#nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#/' + actif));
   header(); majRail();
 }
@@ -389,7 +390,7 @@ function accueil() {
   ];
   const faites = taches.filter((t) => t.ok).length;
   const GROUPES = [
-    ['Apprendre', ['lecons', 'pinyin', 'caracteres', 'grammaire']],
+    ['Apprendre', ['lecons', 'histoires', 'pinyin', 'caracteres', 'grammaire']],
     ['S’entraîner', ['cartes', 'jeux', 'dictionnaire']],
     ['Mon espace', ['decouvrir', 'progres']],
   ];
@@ -611,6 +612,7 @@ function ficheMot(w) {
         return `<button class="char-case" data-say="${esc(ch)}"><span class="hz grand${syl ? ' t' + syl.ton : ''}" lang="zh-CN">${esc(ch)}</span>${syl ? PY(syl.txt) : ''}</button>`;
       }).join('')}
     </div>
+    <div class="row centre">${chars.map((ch) => `<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(ch)}">✍️ Tracer <span lang="zh-CN">${esc(ch)}</span></a>`).join('')}</div>
     ${cles.length ? `<p class="sub">Clés repérées : ${cles.map((k) => `<b lang="zh-CN">${esc(k[0])}</b> (${esc(k[2])})`).join(' · ')}</p>` : ''}
   </section>
   ${dansLecons.length ? `<section class="card mt"><h3>On le rencontre dans</h3><div class="row">${dansLecons.map((l) => `<a class="btn ghost petit" href="#/lecon/${l.id}">${l.emoji} Leçon ${l.id} · ${esc(l.titre)}</a>`).join('')}</div></section>` : ''}

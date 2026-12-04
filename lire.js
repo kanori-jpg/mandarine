@@ -1,0 +1,225 @@
+'use strict';
+/* ============ Lire les histoires ============
+   La liste (#/histoires) et le lecteur (#/histoire/3). Le contenu est dans histoires.js.
+
+   Chaque phrase est découpée en mots : le site essaie d'abord le plus long mot connu
+   (quatre caractères, puis trois, puis deux, puis un) parmi le vocabulaire du site et les mots
+   nouveaux de l'histoire. Toucher un mot ouvre la barre du bas : pinyin, sens, son, tracé. */
+
+const dicoHistoire = (extra) => {
+  const m = new Map();
+  WORDS.forEach((w) => { if (!m.has(w.hz)) m.set(w.hz, { py: w.py, fr: w.fr }); });
+  // Les mots de tous les jours ne comblent que les trous : le vocabulaire du site passe avant
+  MOTS_COURANTS.forEach(([hz, py, fr]) => { if (!m.has(hz)) m.set(hz, { py, fr }); });
+  (extra || []).forEach(([hz, py, fr]) => m.set(hz, { py, fr, neuf: true }));
+  return m;
+};
+
+function decouper(texte, dico) {
+  const bouts = [];
+  let i = 0;
+  while (i < texte.length) {
+    if (!/[一-鿿]/.test(texte[i])) { bouts.push({ t: texte[i] }); i += 1; continue; }
+    let pris = null;
+    for (let n = Math.min(4, texte.length - i); n >= 1 && !pris; n -= 1) {
+      const bout = texte.slice(i, i + n);
+      if (dico.has(bout)) pris = Object.assign({ t: bout }, dico.get(bout));
+    }
+    if (!pris) pris = { t: texte[i] };
+    bouts.push(pris);
+    i += pris.t.length;
+  }
+  return bouts;
+}
+
+const phraseEnMots = (hz, dico) => decouper(hz, dico).map((m) => (/[一-鿿]/.test(m.t)
+  ? `<button class="mot${m.py ? '' : ' inconnu'}${m.neuf ? ' neuf' : ''}" data-mot="${esc(m.t)}" lang="zh-CN">${esc(m.t)}</button>`
+  : `<span class="ponct">${esc(m.t)}</span>`)).join('');
+
+const histoireDe = (id) => HISTOIRES.find((h) => String(h.id) === String(id));
+// Le dictionnaire de l'histoire ouverte : l'écouteur des mots est posé une seule fois
+let dicoCourant = null;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-mot]');
+  if (!b || !dicoCourant) return;
+  e.stopPropagation();
+  montrerMot(b.dataset.mot, dicoCourant);
+}, true);
+const NIVEAUX = { 1: 'Débutant', 2: 'Ça avance', 3: 'Plus costaud' };
+
+/* ============ La liste ============ */
+function histoires() {
+  const lues = HISTOIRES.filter((h) => (S.histoires[h.id] || {}).lu).length;
+  app.innerHTML = `
+  <h2>Les histoires <span lang="zh-CN" class="h2-zh">故事</span></h2>
+  <p class="sub">De petits textes à lire en entier. Touche n’importe quel mot pour son pinyin, son sens et son son — le pinyin et la traduction restent cachés tant que tu n’en as pas besoin.</p>
+  <section class="card">
+    <p class="sub">${lues} / ${HISTOIRES.length} histoire${lues > 1 ? 's' : ''} lue${lues > 1 ? 's' : ''} · +8 XP la première fois</p>
+    <div class="jauge"><i style="width:${Math.round((lues / HISTOIRES.length) * 100)}%"></i></div>
+  </section>
+  <div class="hist-liste mt">
+    ${HISTOIRES.map((h) => {
+      const etat = S.histoires[h.id] || {};
+      return `<a class="hist-case${etat.lu ? ' lue' : ''}" href="#/histoire/${h.id}">
+        <span class="hist-em">${h.emoji}</span>
+        <span class="hist-txt">
+          <b>${esc(h.titre)}</b>
+          <span class="hz" lang="zh-CN">${esc(h.zh)}</span> ${PY(h.py)}
+          <small>${esc(h.resume)}</small>
+          <small class="hist-meta">${NIVEAUX[h.niveau]} · ${h.texte.length} phrases${etat.lu ? ' · ✅ lue' : ''}</small>
+        </span>
+      </a>`;
+    }).join('')}
+  </div>`;
+}
+routes.histoires = histoires;
+
+/* ============ Le lecteur ============ */
+function histoire(id) {
+  const h = histoireDe(id);
+  if (!h) { location.hash = '#/histoires'; return; }
+  const dico = dicoHistoire(h.mots);
+  const etat = S.histoires[h.id] || (S.histoires[h.id] = {});
+  app.innerHTML = `
+  <a class="retour" href="#/histoires">← Les histoires</a>
+  <section class="card hist-tete">
+    <span class="hist-em gros">${h.emoji}</span>
+    <h2>${esc(h.titre)}</h2>
+    <p class="hz moyen" lang="zh-CN">${esc(h.zh)}</p>
+    ${PY(h.py)}
+    <p class="sub">${NIVEAUX[h.niveau]} · ${h.texte.length} phrases · ${h.mots.length} mots nouveaux</p>
+    <div class="row centre">
+      <button class="btn ghost petit${S.histPy ? ' on' : ''}" id="hPy">拼 Pinyin</button>
+      <button class="btn ghost petit${S.histFr ? ' on' : ''}" id="hFr">FR Traduction</button>
+      <button class="btn petit" id="hTout">▶ Tout écouter</button>
+    </div>
+  </section>
+
+  <section class="card mt hist-texte" id="hTexte">
+    ${h.texte.map((p, n) => `<div class="hist-ph" data-n="${n}">
+      <button class="say hist-say" data-say="${esc(p.hz)}" title="Écouter">🔊</button>
+      <div class="hist-corps">
+        <p class="hz hist-hz" lang="zh-CN">${phraseEnMots(p.hz, dico)}</p>
+        <p class="hist-py">${PY(p.py)}</p>
+        <p class="hist-fr">${esc(p.fr)}</p>
+      </div>
+    </div>`).join('')}
+  </section>
+
+  <section class="card mt">
+    <h3>Les mots nouveaux</h3>
+    <div class="dico">
+      ${h.mots.map(([hz, py, fr]) => `<button class="dico-case" data-mot="${esc(hz)}">${HZ(hz, '', py)}${PY(py)}<b>${esc(fr)}</b></button>`).join('')}
+    </div>
+    <div class="row centre mt"><button class="btn ghost petit" id="hCartes">➕ Tous dans mes cartes</button></div>
+  </section>
+
+  <section class="card mt" id="hQuestion">
+    <h3>Tu as bien suivi ?</h3>
+    <p>${esc(h.question.q)}</p>
+    <div class="choix">${h.question.choix.map((c, i) => `<button class="btn ghost" data-choix="${i}">${esc(c)}</button>`).join('')}</div>
+    <p class="hist-verdict" id="hVerdict"></p>
+  </section>
+
+  <div class="row centre mt">
+    ${h.id > 1 ? `<a class="btn ghost petit" href="#/histoire/${h.id - 1}">← ${esc(histoireDe(h.id - 1).titre)}</a>` : ''}
+    ${histoireDe(h.id + 1) ? `<a class="btn ghost petit" href="#/histoire/${h.id + 1}">${esc(histoireDe(h.id + 1).titre)} →</a>` : ''}
+  </div>
+  ${barreMot()}`;
+
+  const texte = $('#hTexte');
+  const majAffichage = () => {
+    texte.classList.toggle('sans-py', !S.histPy);
+    texte.classList.toggle('sans-fr', !S.histFr);
+    $('#hPy').classList.toggle('on', S.histPy);
+    $('#hFr').classList.toggle('on', S.histFr);
+  };
+  majAffichage();
+  $('#hPy').onclick = () => { S.histPy = !S.histPy; save(); majAffichage(); };
+  $('#hFr').onclick = () => { S.histFr = !S.histFr; save(); majAffichage(); };
+
+  // Toucher une phrase (ailleurs que sur un mot) montre sa traduction, juste elle
+  $$('.hist-ph').forEach((ph) => {
+    ph.addEventListener('click', (e) => {
+      if (e.target.closest('.mot, .say')) return;
+      ph.classList.toggle('ouverte');
+    });
+  });
+
+  dicoCourant = dico;
+
+  $('#hTout').onclick = () => lireTout(h, $('#hTout'));
+  $('#hCartes').onclick = () => {
+    const neufs = h.mots.filter((m) => !WORDS.some((w) => w.hz === m[0]));
+    neufs.forEach(ajouterMesMots);
+    toast(neufs.length ? `${neufs.length} mot${neufs.length > 1 ? 's' : ''} ajouté${neufs.length > 1 ? 's' : ''} à tes cartes.` : 'Ils y sont déjà tous.');
+    majRail();
+  };
+
+  const verdict = $('#hVerdict');
+  $$('[data-choix]').forEach((b) => (b.onclick = () => {
+    const bon = Number(b.dataset.choix) === h.question.bonne;
+    $$('[data-choix]').forEach((x) => { x.disabled = true; x.classList.toggle('juste', Number(x.dataset.choix) === h.question.bonne); });
+    b.classList.toggle('faux', !bon);
+    if (bon && !etat.lu) {
+      etat.lu = true; etat.date = dayKey(); save(); addXP(8); confetti(); verifierBadges();
+      verdict.innerHTML = '✅ C’est ça — histoire lue ! <b>+8 XP</b>';
+    } else {
+      verdict.textContent = bon ? '✅ C’est ça.' : '❌ Pas tout à fait — relis la phrase qui en parle.';
+    }
+    verdict.className = 'hist-verdict ' + (bon ? 'bon' : 'faux');
+  }));
+}
+routes.histoire = histoire;
+
+/* ============ Tout écouter, phrase après phrase ============ */
+let lectureEnCours = false;
+async function lireTout(h, bouton) {
+  if (lectureEnCours) { lectureEnCours = false; stopAudio(); return; }
+  lectureEnCours = true;
+  bouton.textContent = '⏸ Arrêter';
+  const phrases = $$('.hist-ph');
+  for (let i = 0; i < h.texte.length; i += 1) {
+    if (!lectureEnCours || !bouton.isConnected) break;
+    phrases.forEach((p, n) => p.classList.toggle('en-cours', n === i));
+    phrases[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    await speak(h.texte[i].hz);
+    if (!lectureEnCours) break;
+    await new Promise((f) => timers.push(setTimeout(f, 350)));
+  }
+  phrases.forEach((p) => p.classList.remove('en-cours'));
+  lectureEnCours = false;
+  if (bouton.isConnected) bouton.textContent = '▶ Tout écouter';
+}
+
+/* ============ La barre du mot touché ============ */
+const barreMot = () => `
+<div class="mot-bar" id="motBar" hidden>
+  <button class="mot-bar-x" id="motX" aria-label="Fermer">✕</button>
+  <div class="mot-bar-txt">
+    <span class="hz moyen" id="motHz" lang="zh-CN"></span>
+    <span id="motPy"></span>
+    <b id="motFr"></b>
+  </div>
+  <div class="row" id="motActions"></div>
+</div>`;
+
+function montrerMot(hz, dico) {
+  const barre = $('#motBar');
+  if (!barre) return;
+  const info = dico.get(hz) || {};
+  const connu = WORDS.find((w) => w.hz === hz);
+  $('#motHz').innerHTML = info.py ? HZ(hz, '', info.py) : esc(hz);
+  $('#motPy').innerHTML = info.py ? PY(info.py, 'gros') : '';
+  $('#motFr').textContent = info.fr || 'Pas dans le vocabulaire du site — écoute-le et regarde son tracé.';
+  $('#motActions').innerHTML = `
+    <button class="btn petit" data-say="${esc(hz)}">🔊 Écouter</button>
+    ${[...hz].length === 1 ? `<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(hz)}">✍️ Tracé</a>` : ''}
+    ${connu ? `<a class="btn ghost petit" href="#/dictionnaire/${encodeURIComponent(hz)}">📔 Sa fiche</a>`
+      : info.py ? `<button class="btn ghost petit" id="motCarte">➕ Mes cartes</button>` : ''}`;
+  const carte = $('#motCarte');
+  if (carte) carte.onclick = () => { if (ajouterMesMots([hz, info.py, info.fr])) { toast('Ajouté à tes cartes.'); majRail(); } };
+  $('#motX').onclick = () => { barre.hidden = true; };
+  barre.hidden = false;
+  speak(hz);
+}

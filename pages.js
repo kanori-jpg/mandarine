@@ -83,6 +83,12 @@ function caracteres(partie = 'traits', arg) {
     <section class="card">
       <h3>Pourquoi un ordre ?</h3>
       <p>L’ordre des traits donne au caractère son équilibre, et permet de le reconnaître quand il est écrit vite. C’est aussi lui qui compte les traits, et le nombre de traits sert à chercher dans un dictionnaire.</p>
+      <p class="sub">Touche un caractère pour le voir se dessiner trait par trait — puis l’écrire toi-même.</p>
+      <div class="row centre">
+        <input id="trCherche" lang="zh-CN" maxlength="1" size="3" placeholder="汉" aria-label="Un caractère à tracer">
+        <button class="btn petit" id="trAller">✍️ Voir son tracé</button>
+      </div>
+      <p class="sub">Au hasard : ${['你', '好', '我', '中', '国', '学'].map((c) => `<a href="#/tracer/${encodeURIComponent(c)}" class="hz" lang="zh-CN">${c}</a>`).join(' · ')}</p>
     </section>
     <div class="regles mt">
       ${ORDRE_TRAITS.map(([regle, ex, detail], i) => `
@@ -92,9 +98,17 @@ function caracteres(partie = 'traits', arg) {
             <h3>${esc(regle)}</h3>
             <p>${esc(detail)}</p>
           </div>
-          <span class="hz enorme" lang="zh-CN">${esc(ex)}</span>
+          <a class="hz enorme" lang="zh-CN" href="#/tracer/${encodeURIComponent(ex)}" title="Voir le tracé">${esc(ex)}</a>
         </section>`).join('')}
     </div>`;
+    const champ = $('#trCherche');
+    const aller = () => {
+      const c = (champ.value || '').trim().charAt(0);
+      if (!/[一-鿿]/.test(c)) { toast('Écris (ou colle) un caractère chinois.'); return; }
+      location.hash = `#/tracer/${encodeURIComponent(c)}`;
+    };
+    $('#trAller').onclick = aller;
+    champ.onkeydown = (e) => { if (e.key === 'Enter') aller(); };
     return;
   }
 
@@ -144,7 +158,7 @@ function caracteres(partie = 'traits', arg) {
           ${k[1] ? `<p class="sub">À gauche ou en haut d’un caractère : <span class="hz moyen" lang="zh-CN">${esc(k[1])}</span></p>` : ''}
           <h2>${esc(k[2])}</h2>
           <p>${esc(k[4])}</p>
-          <div class="row centre">${sayBtn(k[3][0], '🔊 ' + k[3][0])}</div>
+          <div class="row centre">${sayBtn(k[3][0], '🔊 ' + k[3][0])}<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(k[0])}">✍️ Son tracé</a></div>
           <p class="sub">Exemple : ${HZ(k[3][0], '', k[3][1])} ${PY(k[3][1])} — ${esc(k[3][2])}</p>
         </section>
         ${dedans.length ? `<section class="card mt"><h3>Mots du site où on la retrouve</h3><div class="dico">${dedans.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b></a>`).join('')}</div></section>` : ''}`;
@@ -492,6 +506,11 @@ function credits() {
     <h3>La langue</h3>
     <p>Le mandarin enseigné ici est celui de la Chine continentale : caractères simplifiés et transcription pinyin. Les formes traditionnelles sont indiquées quand elles diffèrent.</p>
     <p>Le vocabulaire suit de près les premiers niveaux du HSK, l’examen officiel de chinois.</p>
+  </section>
+  <section class="card mt">
+    <h3>Les tracés</h3>
+    <p>Le dessin trait par trait de chaque caractère vient de <b>Make Me a Hanzi</b>, qui l’a extrait des polices calligraphiques <b>Arphic</b> (<i>AR PL UMing</i> et <i>AR PL KaitiM</i>), distribuées sous licence publique Arphic et LGPL.</p>
+    <p class="sub">Seuls les caractères du site sont repris, redessinés dans un carré de 256 unités. Le détail est dans <code>LICENCES.md</code>.</p>
   </section>
   <section class="card mt">
     <h3>Les polices</h3>

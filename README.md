@@ -24,6 +24,7 @@ hors connexion fonctionnent.
 | Page | Ce qu’elle contient |
 | --- | --- |
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
+| **Les histoires** | 9 textes gradués à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Pinyin et tons** | les 5 tons, les 21 initiales, les 36 finales, les 8 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés, les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
@@ -40,13 +41,18 @@ index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
 style.css       tout le style, 5 thèmes de couleurs + mode nuit
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
+histoires.js    les 9 histoires et les mots de tous les jours (contenu seul)
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
+tracer.js       le tracé animé des caractères et l'écriture au doigt
+lire.js         la liste des histoires et le lecteur mot à mot
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
+traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
 audio/          les enregistrements (zh/*.mp3), sons.js la table, index.json le suivi
-outils/         scripts non publiés : sons.py (les voix), faire_icones.py
+outils/         scripts non publiés : sons.py (les voix), traces.py (les tracés), faire_icones.py
+LICENCES.md     d'où viennent les tracés et les voix
 ```
 
 ## Les conventions
@@ -93,9 +99,42 @@ la voix suivante (*Xiaoxiao*, *Yunxi*, *Xiaoyi*, *Yunjian*), l'ancien fichier es
 🚩 s'efface tout seul sur le site pour qu'on réécoute. Signalé depuis le téléphone, le 🚩 reste dans
 le navigateur : la page « Les sons » donne la commande à copier.
 
+## Le tracé des caractères
+
+Chaque caractère du site se dessine trait par trait : `#/tracer/你`, accessible depuis la fiche d'un
+mot (« ✍️ Tracer »), la fiche d'une clé, et l'onglet **L'ordre** des caractères. On peut revoir,
+ralentir, avancer trait par trait — puis **écrire le caractère soi-même** au doigt ou à la souris :
+le site compare le geste à la ligne médiane du trait et dit ce qui ne va pas (trop court, à
+l'envers, pas au bon endroit). Un caractère écrit en entier vaut +3 XP, une seule fois.
+
+Les dessins sont dans `traces.js`, fabriqué par **`outils/traces.py`** :
+
+```
+python outils/traces.py            # (re)fabrique traces.js pour les caractères du site
+python outils/traces.py --compter  # dit seulement combien il y en a
+```
+
+Le fichier source (30 Mo) est téléchargé une fois dans `outils/`, qui n'est pas publié. À chaque
+nouveau caractère dans `data.js`, `contenu.js` ou `histoires.js`, relancer l'outil. `traces.js`
+fait 1 Mo : il n'est pas chargé au démarrage mais arrive en arrière-plan (`<link rel="prefetch">`),
+et n'est lu qu'à la première fiche ouverte. Provenance et licence : voir `LICENCES.md`.
+
+## Les histoires
+
+Neuf textes courts, de « Ma journée » au chengyu 画蛇添足, classés en trois niveaux. Le lecteur
+découpe chaque phrase en mots — il prend le plus long mot connu, de quatre caractères à un — et
+toucher un mot ouvre la barre du bas : pinyin, sens, 🔊, ✍️ tracé, ➕ mes cartes. Le pinyin et la
+traduction sont cachés par défaut (deux boutons les montrent, et toucher une phrase ouvre la
+sienne seule). « ▶ Tout écouter » lit l'histoire phrase après phrase. La question de fin vaut
++8 XP la première fois.
+
+**Ajouter une histoire** : un objet de plus dans `HISTOIRES` (`histoires.js`), puis
+`python outils/sons.py` et `python outils/traces.py` pour les sons et les tracés des nouveaux mots.
+Les mots déjà dans le site n'ont pas à être répétés dans `mots` : seuls les mots nouveaux. Pour un
+mot outil qui revient partout, c'est `MOTS_COURANTS`, en haut du même fichier.
+
 ## Ce qui pourrait venir ensuite
 
 - De vraies voix humaines (Lingua Libre, Wikimedia) en plus de la synthèse.
-- Le tracé animé des caractères (ordre des traits).
-- Des histoires à lire, des articles, un feuilleton — comme dans Ivrit.
+- Des articles, un feuilleton — pour aller plus loin que les histoires.
 - Les clés : lister aussi les caractères qui les contiennent (il y faudrait une table des composants).
