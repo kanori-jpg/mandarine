@@ -3,7 +3,15 @@
 Le site d’apprentissage du chinois mandarin, bâti sur le même modèle qu’**Ivrit !** : du HTML, du CSS
 et du JavaScript écrits à la main, aucun cadre, aucune bibliothèque, tout tourne hors connexion.
 
-## Ouvrir le site
+## En ligne
+
+<https://kanori-jpg.github.io/mandarine> — dépôt `kanori-jpg/mandarine`, branche `main`.
+Le site est aussi une application installable : « Installer » dans le menu du navigateur.
+
+**Après chaque modification** : monter le `?v=` du fichier touché dans `index.html`, puis
+`git add -A && git commit && git push`. Sans ça, le téléphone continue de servir l'ancienne version.
+
+## Ouvrir le site en local
 
 Double-clic sur **`Lancer Zhongwen.bat`** : le serveur démarre et le navigateur s’ouvre sur
 <http://localhost:8098/>. Laisse la fenêtre noire ouverte tant que tu utilises le site.
@@ -66,4 +74,4 @@ Des enregistrements pourront être ajoutés plus tard dans `audio/` : il suffira
 - Des vrais enregistrements audio, et un outil pour les fabriquer.
 - Le tracé animé des caractères (ordre des traits).
 - Des histoires à lire, des articles, un feuilleton — comme dans Ivrit.
-- La mise en ligne sur GitHub Pages.
+- Les clés : lister aussi les caractères qui les contiennent (il y faudrait une table des composants).
