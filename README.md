@@ -23,14 +23,14 @@ hors connexion fonctionnent.
 
 | Page | Ce qu’elle contient |
 | --- | --- |
-| **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
+| **Les leçons** | 100 dialogues, du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
-| **Dictionnaire** | 287 mots et phrases, cherchables en français, en pinyin ou en caractères |
+| **Dictionnaire** | 889 mots et phrases, cherchables en français, en pinyin ou en caractères |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
 | **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |

@@ -289,7 +289,7 @@ function lecons() {
   const faites = Object.keys(S.lecons).length;
   app.innerHTML = `
   <h2>Les leçons <span lang="zh-CN" class="h2-zh">课文</span></h2>
-  <p class="sub">Dix dialogues du quotidien. Chacun apporte des mots, un point de grammaire et un petit test.</p>
+  <p class="sub">Cent dialogues du quotidien, du bonjour au « à la prochaine ». Chacun apporte des mots, un point de grammaire et un petit test.</p>
   <section class="card">
     <div class="row entre"><b>${faites} / ${LECONS.length} leçons terminées</b></div>
     <div class="jauge"><i style="width:${Math.round((faites / LECONS.length) * 100)}%"></i></div>

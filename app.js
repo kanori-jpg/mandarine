@@ -144,8 +144,10 @@ const BADGES = [
   { id: 'cartes20', em: '🃏', nom: 'Vingt mots sus', desc: '20 mots maîtrisés', ok: () => mastered() >= 20 },
   { id: 'cartes100', em: '📚', nom: 'Cent mots sus', desc: '100 mots maîtrisés', ok: () => mastered() >= 100 },
   { id: 'lecon1', em: '📖', nom: 'Première leçon', desc: 'Finir la leçon 1', ok: () => !!S.lecons[1] },
-  { id: 'lecons5', em: '🧭', nom: 'À mi-chemin', desc: 'Finir cinq leçons', ok: () => Object.keys(S.lecons).length >= 5 },
-  { id: 'lecons10', em: '🎓', nom: 'Toutes les leçons', desc: 'Finir les dix leçons', ok: () => Object.keys(S.lecons).length >= 10 },
+  { id: 'lecons5', em: '🧭', nom: 'Cinq leçons', desc: 'Finir cinq leçons', ok: () => Object.keys(S.lecons).length >= 5 },
+  { id: 'lecons10', em: '🎓', nom: 'Dix leçons', desc: 'Finir dix leçons', ok: () => Object.keys(S.lecons).length >= 10 },
+  { id: 'lecons50', em: '🏅', nom: 'À mi-chemin', desc: 'Finir cinquante leçons', ok: () => Object.keys(S.lecons).length >= 50 },
+  { id: 'lecons100', em: '🏆', nom: 'Toutes les leçons', desc: 'Finir les cent leçons', ok: () => Object.keys(S.lecons).length >= LECONS.length },
   { id: 'cles', em: '🗝️', nom: 'Trousseau', desc: 'Voir 20 clés', ok: () => (S.clesVues || []).length >= 20 },
   { id: 'pinyin', em: '🔤', nom: 'Pinyin en main', desc: 'Parcourir toutes les initiales', ok: () => (S.pinyinVu || []).length >= INITIALES.length },
   { id: 'chrono', em: '⏱️', nom: 'Vif d’esprit', desc: '15 bonnes réponses au chrono', ok: () => S.best.chrono >= 15 },
@@ -285,7 +287,7 @@ function noter(w, bon) {
 
 /* ============ L'en-tête et le menu ============ */
 const ACTIVITES = [
-  { id: 'lecons', em: '📖', name: 'Les leçons', zh: '课文', desc: 'Dix dialogues, pas à pas', color: '#d94f45' },
+  { id: 'lecons', em: '📖', name: 'Les leçons', zh: '课文', desc: 'Cent dialogues, pas à pas', color: '#d94f45' },
   { id: 'histoires', em: '📚', name: 'Les histoires', zh: '故事', desc: 'Lire des textes, mot à mot', color: '#8f6b3f' },
   { id: 'documents', em: '🧾', name: 'Dans la vraie vie', zh: '生活中文', desc: 'Lire ce qu’on lit vraiment', color: '#5a7d9a' },
   { id: 'pinyin', em: '🎵', name: 'Pinyin et tons', zh: '拼音', desc: 'Lire et entendre les sons', color: '#e8a33d' },
