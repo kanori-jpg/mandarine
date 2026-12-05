@@ -25,7 +25,7 @@ hors connexion fonctionnent.
 | --- | --- |
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
 | **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver, et une page « Chercher » où il faut trouver la ligne qui répond |
+| **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
@@ -45,11 +45,13 @@ data.js         tons, initiales, finales, traits, clés, vocabulaire par thème,
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
 documents.js    les 13 documents de « Dans la vraie vie » et leurs questions (contenu seul)
+annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
+ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
 tracer.js       le tracé animé des caractères et l'écriture au doigt
-lire.js         les histoires, le feuilleton, les documents : listes et lecture mot à mot
+lire.js         les histoires, le feuilleton, les documents, la page « Chercher »
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
@@ -258,6 +260,33 @@ Et surtout : une question dont deux lignes du document pourraient être la répo
 une question. Sur le ticket de caisse, 合计 et 实付 portent la même somme — demander « combien
 en tout ? » n'aurait pas eu de réponse unique, alors on demande comment elle a payé.
 
+### Écouter une annonce
+
+Un document se lit, une annonce s'entend. La page **À l'oreille** (`#/ecouter`, on y entre
+par la liste des documents) ne montre rien : le lieu où l'on se trouve, trois barres qui
+bougent pendant que le son passe, et une question. Le chinois — texte, pinyin, traduction,
+mots — n'apparaît qu'une fois la réponse donnée.
+
+On réécoute autant qu'on veut, et plus lentement si besoin : ce n'est pas une épreuve de
+vitesse. Mais on ne répond qu'une fois, parce qu'un haut-parleur de gare ne se répète pas
+pour vous. À la fin, la page compte les écoutes plutôt que les secondes — c'est ce nombre-là
+qui baisse avec les semaines, et il dit mieux que tout le reste où on en est.
+
+Les quatorze annonces sont dans `annonces.js` : `{ id, emoji, lieu, hz, py, fr, q, choix,
+bonne, mots, note }`. Elles sont écrites pour le site, dans la forme exacte de celles qu'on
+entend — formules d'usage comprises — et les numéros sont inventés. Une annonce comprise est
+marquée dans `S.annonces`, et elle ne ressort qu'une fois les autres passées.
+
+**Un piège à connaître** : après chaque écoute, le site montre une bulle « 🚩 Mal prononcé ? »
+qui contient le texte entendu. Sur cette page, elle donnait la réponse. `ecouter.js` lève donc
+`window.sansBulleSon` tant qu'on n'a pas répondu, et `signaler.js` le fait retomber au premier
+changement de page. Si tu ajoutes un exercice où le chinois doit rester caché, pense à cette
+bulle : c'est la seule chose du site qui parle sans qu'on le lui demande.
+
+**Ajouter une annonce** : un objet de plus dans `ANNONCES`, puis `python outils/sons.py` et
+`python outils/traces.py`, et la même vérification du découpage que pour les documents — un
+mot partagé avec un document monte dans `MOTS_COURANTS`, il ne se recopie pas.
+
 ## Les tons qui changent
 
 Un onglet de la page Pinyin (`#/pinyin/changements`), avec les six cas du 变调 : deux troisièmes
@@ -314,5 +343,5 @@ dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduct
 
 ## Ce qui pourrait venir ensuite
 
-- La même chose à l'oreille : une annonce qu'on entend sans la voir, comme au haut-parleur
-  d'une gare, et l'information à en retenir au passage.
+- Taper ce qu'on a entendu au lieu de choisir entre trois réponses. Trois réponses, on peut
+  les deviner ; un numéro de porte à écrire, non.

@@ -84,8 +84,13 @@ function signalerSon(hz, faux) {
 
 /* ============ La bulle après chaque écoute ============ */
 let bulleSon = null, minuteurBulle = null;
+// « À l'oreille » (ecouter.js) lève ce drapeau tant qu'on n'a pas répondu : la bulle montre
+// le texte entendu, et c'est justement ce qu'on cherche à reconnaître. Il retombe tout seul
+// dès qu'on change de page, pour qu'un oubli ne fasse pas disparaître le 🚩 ailleurs.
+window.sansBulleSon = false;
+addEventListener('hashchange', () => { window.sansBulleSon = false; });
 function montrerBulleSon(texte) {
-  if (!/[一-鿿]/.test(texte) || location.hash.startsWith('#/sons')) return;
+  if (!/[一-鿿]/.test(texte) || location.hash.startsWith('#/sons') || window.sansBulleSon) return;
   if (!(window.SONS || {})[texte] && !(window.VOIX || {})[texte] && !auDrapeau(texte)) return; // rien d'enregistré : rien à signaler
   if (!bulleSon) {
     bulleSon = document.createElement('div');

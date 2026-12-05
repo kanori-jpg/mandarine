@@ -16,6 +16,29 @@
    vocabulaire du site pour que chaque mot touché dans une histoire ait au moins une glose.
    Le vocabulaire du site reste prioritaire : ceci ne sert qu'à ce qui n'y est pas. */
 const MOTS_COURANTS = [
+  ['先', 'xiān', 'd’abord'], ['位', 'wèi', 'classificateur poli des personnes'],
+  // Ce que les annonces (annonces.js) et les documents se passent : sans eux le
+  // découpage casse les mots, et 旅客 se lirait 旅|客.
+  ['旅客', 'lǚkè', 'voyageur'],
+  ['列车', 'lièchē', 'train (de voyageurs)'],
+  ['次', 'cì', 'fois ; numéro (d’un train, d’un vol)'],
+  ['航班', 'hángbān', 'vol'],
+  ['登机', 'dēngjī', 'embarquer'],
+  ['登机口', 'dēngjīkǒu', 'porte d’embarquement'],
+  ['起飞', 'qǐfēi', 'décoller'],
+  ['开始', 'kāishǐ', 'commencer'],
+  ['站', 'zhàn', 'station, arrêt ; gare'],
+  ['提前', 'tíqián', 'à l’avance'],
+  ['注意', 'zhùyì', 'faire attention'],
+  ['您', 'nín', 'vous (poli)'],
+  ['先生', 'xiānsheng', 'monsieur'],
+  ['等', 'děng', 'attendre'],
+  ['快递', 'kuàidì', 'colis, livraison express'],
+  ['取件码', 'qǔjiànmǎ', 'code de retrait'],
+  ['度', 'dù', 'degré'],
+  ['西安', 'Xī’ān', 'Xi’an (ville)'],
+  ['成都', 'Chéngdū', 'Chengdu (ville)'],
+  ['王', 'Wáng', '(Wang, un nom de famille très courant)'],
   // Ce que plusieurs documents lisent à la fois : sans eux le découpage casse les mots,
   // et 上海 se lirait 上|海, 日期 se lirait 日|期.
   ['上海', 'Shànghǎi', 'Shanghai'], ['日', 'rì', 'jour (à l’écrit)'],
@@ -88,7 +111,7 @@ const HISTOIRES = [
       { hz: '十一点，我说：晚安。', py: 'Shíyī diǎn, wǒ shuō: wǎn’ān.', fr: 'À onze heures, je dis : bonne nuit.' },
     ],
     mots: [
-      ['每天', 'měitiān', 'tous les jours'], ['起床', 'qǐchuáng', 'se lever'], ['先', 'xiān', 'd’abord'],
+      ['每天', 'měitiān', 'tous les jours'], ['起床', 'qǐchuáng', 'se lever'],
       ['然后', 'ránhòu', 'ensuite'], ['上班', 'shàngbān', 'aller au travail'], ['常常', 'chángcháng', 'souvent'],
       ['忘', 'wàng', 'oublier'], ['一会儿', 'yíhuìr', 'un moment'], ['早饭', 'zǎofàn', 'petit-déjeuner'],
     ],
@@ -148,7 +171,7 @@ const HISTOIRES = [
       { hz: '菜很好吃，他们很高兴。', py: 'Cài hěn hǎochī, tāmen hěn gāoxìng.', fr: 'Les plats sont très bons, ils sont contents.' },
     ],
     mots: [
-      ['服务员', 'fúwùyuán', 'serveur, serveuse'], ['位', 'wèi', 'classificateur poli des personnes'],
+      ['服务员', 'fúwùyuán', 'serveur, serveuse'],
       ['碗', 'wǎn', 'bol'], ['牛肉', 'niúròu', 'bœuf'], ['肉', 'ròu', 'viande'],
       ['牛肉面', 'niúròumiàn', 'nouilles au bœuf'], ['青菜', 'qīngcài', 'légume vert'], ['好吃', 'hǎochī', 'bon (à manger)'], ['很好吃', 'hěn hǎochī', 'très bon'], ['高兴', 'gāoxìng', 'content'],
     ],

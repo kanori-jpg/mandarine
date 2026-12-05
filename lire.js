@@ -282,13 +282,22 @@ function documents() {
     <p class="sub">${faits} / ${DOCUMENTS.length} documents déchiffrés · +10 XP la première fois</p>
     <div class="jauge"><i style="width:${Math.round((faits / DOCUMENTS.length) * 100)}%"></i></div>
   </section>
-  <a class="hist-case che-appel mt" href="#/chercher">
+  <a class="hist-case appel-case mt" href="#/chercher">
     <span class="hist-em">🔍</span>
     <span class="hist-txt">
       <b>Chercher dans un document</b>
       <span class="hz" lang="zh-CN">找一找</span> ${PY('zhǎo yi zhǎo')}
       <small>Une question, un document entier en chinois, et la ligne qui répond à trouver. Ni pinyin ni traduction : on balaie, comme devant un panneau.</small>
       <small class="hist-meta">${TOUR} questions${S.best.chercher ? ` · 🏆 record ${mmss(S.best.chercher)}` : ''}</small>
+    </span>
+  </a>
+  <a class="hist-case appel-case" href="#/ecouter">
+    <span class="hist-em">🔊</span>
+    <span class="hist-txt">
+      <b>À l’oreille</b>
+      <span class="hz" lang="zh-CN">听一听</span> ${PY('tīng yi tīng')}
+      <small>Une annonce qui passe, et rien à lire : un haut-parleur de gare, une voix dans un magasin, quelqu’un au téléphone. Le chinois ne s’affiche qu’après.</small>
+      <small class="hist-meta">${ANNONCES.length} annonces${ANNONCES.filter(annonceComprise).length ? ` · ${ANNONCES.filter(annonceComprise).length} comprise${ANNONCES.filter(annonceComprise).length > 1 ? 's' : ''}` : ''}</small>
     </span>
   </a>
   <div class="hist-liste mt">

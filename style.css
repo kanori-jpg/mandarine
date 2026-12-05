@@ -667,7 +667,8 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
    dit ne se montre qu'une fois trouvee (ou donnee). La question reste collee en haut, juste
    sous la barre du site, dont lire.js mesure la hauteur a l'ouverture. */
 .che-grand { font-size: 2.6rem; margin: 0 0 4px; }
-.che-appel { border-style: dashed; border-color: var(--accent-soft); }
+/* Les deux entrees vers les exercices, au-dessus de la liste des documents. */
+.appel-case { border-style: dashed; border-color: var(--accent-soft); }
 .che-tete {
   position: sticky; z-index: 20; padding: 11px 14px 12px; margin-bottom: 12px;
   background: var(--card); border: 1px solid var(--line);
@@ -699,6 +700,23 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .che-bilan-l .hz { font-size: 1.3rem; margin: 2px 0 0; }
 .che-bilan-l p { margin: 2px 0; }
 .che-bilan-l a.sub { display: inline-block; margin-top: 4px; }
+
+/* ============ À l'oreille ============
+   Rien a voir tant qu'on n'a pas repondu : la scene ne montre que le lieu et trois barres
+   qui bougent pendant que le son passe. Le chinois arrive apres, dans un bloc ordinaire. */
+.ec-compte { color: var(--muted); font-size: .85rem; margin: 0 0 8px; }
+.ec-grand { font-size: 2.6rem; margin: 0 0 4px; }
+.ec-scene { padding-top: 20px; }
+.ec-lieu { font-size: 1.1rem; font-weight: 700; margin: 0; }
+.ec-em { font-size: 1.5rem; vertical-align: -3px; }
+.ec-ondes { display: flex; justify-content: center; align-items: center; gap: 7px; height: 48px; margin: 6px 0 10px; }
+.ec-ondes i { display: block; width: 7px; height: 10px; border-radius: 4px; background: var(--accent-soft); }
+.ec-ondes.en-cours i { background: var(--accent); animation: ec-onde .9s ease-in-out infinite; }
+.ec-ondes.en-cours i:nth-child(2) { animation-delay: .15s; }
+.ec-ondes.en-cours i:nth-child(3) { animation-delay: .3s; }
+@keyframes ec-onde { 0%, 100% { height: 10px; } 50% { height: 42px; } }
+.ec-boutons { flex-wrap: wrap; }
+.ec-texte .hist-ph { cursor: default; }
 
 /* ============ Les tons qui changent ============ */
 .chg-formule {
