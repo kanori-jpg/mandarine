@@ -77,7 +77,7 @@ const defaults = () => ({
   xp: 0, yuan: 0, days: {}, streak: 0, lastDay: null, cards: {}, badges: [], best: { chrono: 0, memoire: 0, tons: 0, chercher: 0 },
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
-  sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false,
+  sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
   voixHumaines: true, voixRefusees: {},
 });
 let S;
@@ -287,6 +287,7 @@ function noter(w, bon) {
 
 /* ============ L'en-tête et le menu ============ */
 const ACTIVITES = [
+  { id: 'parcours', em: '🧭', name: 'Mon parcours', zh: '我的路', desc: 'Quoi faire, dans l’ordre', color: '#c6843a' },
   { id: 'lecons', em: '📖', name: 'Les leçons', zh: '课文', desc: 'Cent dialogues, pas à pas', color: '#d94f45' },
   { id: 'histoires', em: '📚', name: 'Les histoires', zh: '故事', desc: 'Lire des textes, mot à mot', color: '#8f6b3f' },
   { id: 'documents', em: '🧾', name: 'Dans la vraie vie', zh: '生活中文', desc: 'Lire ce qu’on lit vraiment', color: '#5a7d9a' },
@@ -317,7 +318,7 @@ const PALETTES = [
   ['brume', 'Cercle de brume', '🏔️'],
 ];
 const infoPage = (id) => (id === '' ? { id: '', em: '🏠', name: 'Accueil', zh: '首页', desc: 'Le programme du jour' } : ACTIVITES.find((x) => x.id === id));
-const GROUPES_RAIL = [['', 'lecons', 'histoires', 'documents'], ['pinyin', 'caracteres', 'grammaire'], ['cartes', 'dictionnaire', 'jeux'], ['decouvrir', 'progres']];
+const GROUPES_RAIL = [['', 'parcours', 'lecons', 'histoires', 'documents'], ['pinyin', 'caracteres', 'grammaire'], ['cartes', 'dictionnaire', 'jeux'], ['decouvrir', 'progres']];
 $('#nav').innerHTML = GROUPES_RAIL.map((g) => g.map(infoPage).filter(Boolean).map((a) => `<a href="#/${a.id}" class="rail-lien" aria-label="${esc(a.name)}" data-nom="${esc(a.name)}" data-zh="${esc(a.zh)}" data-desc="${esc(a.desc)}"><span class="rail-ic">${a.em}<b class="rail-badge" data-badge="${a.id}"></b></span><span class="rail-txt"><span class="rail-nom">${esc(a.name)}</span><span class="rail-zh" lang="zh-CN">${esc(a.zh)}</span></span></a>`).join('')).join('<span class="rail-sep" aria-hidden="true"></span>');
 
 // La bulle d'aide à côté du menu
@@ -413,7 +414,7 @@ function accueil() {
   ];
   const faites = taches.filter((t) => t.ok).length;
   const GROUPES = [
-    ['Apprendre', ['lecons', 'histoires', 'documents', 'pinyin', 'caracteres', 'grammaire']],
+    ['Apprendre', ['parcours', 'lecons', 'histoires', 'documents', 'pinyin', 'caracteres', 'grammaire']],
     ['S’entraîner', ['cartes', 'jeux', 'dictionnaire']],
     ['Mon espace', ['decouvrir', 'progres']],
   ];

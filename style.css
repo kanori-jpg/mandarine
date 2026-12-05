@@ -839,3 +839,79 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .poeme-v:hover { background: var(--bg2); }
 .poeme-v .hz { letter-spacing: .12em; }
 .poeme-v small { color: var(--muted); }
+
+/* ============ Mon parcours ============
+   Une liste d'étapes, trois états : faite (on la voit encore, en pâle), courante
+   (la seule qui compte), fermée (visible mais pas cliquable — on veut savoir ce
+   qui vient, pas pouvoir y sauter). Le bandeau du bas suit l'étape en cours. */
+.pc-tete { text-align: center; position: relative; overflow: hidden; }
+.pc-tete-hz { display: block; font-size: 1.5rem; color: var(--accent); letter-spacing: .3em; margin-bottom: 6px; }
+.pc-total { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.pc-total small { color: var(--muted); white-space: nowrap; font-size: .82rem; }
+.pc-barre { flex: 1; display: block; height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.pc-barre.grande { height: 9px; border-radius: 9px; }
+.pc-barre i { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .3s; }
+
+.pc-suite {
+  display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 16px;
+  padding: 13px 15px; border-radius: var(--radius); background: var(--accent-soft);
+  border: 1px solid var(--line);
+}
+.pc-suite .pc-em { font-size: 1.7rem; }
+.pc-suite-txt { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.pc-suite-txt small { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pc-suite-txt b { font-size: 1.02rem; }
+.pc-suite-txt span { font-size: .84rem; color: var(--muted); }
+.pc-suite .btn { flex: none; }
+.pc-bravo { margin-top: 16px; font-size: 1.1rem; }
+
+.pc-palier { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.pc-palier summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 15px; cursor: pointer; }
+.pc-palier summary::-webkit-details-marker { display: none; }
+.pc-palier summary small { color: var(--muted); font-size: .82rem; }
+.pc-palier.fini summary { color: var(--muted); }
+.pc-liste { border-top: 1px solid var(--line); }
+
+.pc-etape { display: flex; align-items: center; gap: 11px; padding: 10px 15px; border-top: 1px solid var(--line); }
+.pc-etape:first-child { border-top: 0; }
+.pc-num { flex: none; width: 24px; text-align: center; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pc-etape .pc-em { flex: none; font-size: 1.25rem; width: 26px; text-align: center; }
+.pc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pc-txt small { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pc-txt b { font-weight: 600; font-size: .95rem; }
+.pc-txt .pc-barre { margin-top: 5px; max-width: 160px; }
+.pc-etat { flex: none; font-size: .78rem; color: var(--muted); }
+.pc-etape.fait { opacity: .55; }
+.pc-etape.fait .pc-num { color: var(--green); font-weight: 700; }
+.pc-etape.courante { background: var(--accent-soft); }
+.pc-etape.courante .pc-num { color: var(--accent); font-weight: 700; }
+.pc-etape.fermee { opacity: .42; cursor: default; }
+a.pc-etape:hover { background: var(--bg2); }
+.pc-opt-hz { font-size: 1.15rem; }
+
+.pc-ratees { text-align: left; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.pc-ratee { display: flex; flex-direction: column; gap: 1px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.pc-ratee small { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pc-ratee span:last-child { color: var(--accent); }
+.score { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin: 4px 0; }
+
+.pc-bandeau {
+  position: fixed; left: calc(var(--rail) + 14px); right: 14px; bottom: 14px; z-index: 60;
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.pc-bandeau.fait { border-color: var(--green); }
+.pc-b-em, .pc-b-ok { flex: none; font-size: 1.3rem; }
+.pc-b-ok { color: var(--green); font-weight: 800; }
+.pc-b-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pc-b-txt b { font-size: .93rem; }
+.pc-b-txt small { color: var(--muted); font-size: .8rem; }
+.pc-b-lien { flex: none; font-size: .85rem; color: var(--accent); }
+.pc-b-x { flex: none; color: var(--muted); font-size: 1rem; padding: 2px 4px; }
+body.avec-pc-bandeau { padding-bottom: 74px; }
+@media (max-width: 760px) {
+  .pc-bandeau { left: 8px; right: 8px; bottom: 8px; }
+  .pc-suite { flex-wrap: wrap; }
+  .pc-etat { display: none; }
+}

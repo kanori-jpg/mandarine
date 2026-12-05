@@ -40,6 +40,7 @@ hors connexion fonctionnent.
 
 ```
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
+parcours.js     le chemin dans l'ordre, ses paliers et leurs contrôles
 style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
@@ -340,6 +341,35 @@ pour lire du chinois, pas pour faire de la belle poésie française. Chaque vers
 Ils ne passent pas par le découpage en mots : la langue des Tang n'est pas celle du
 dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduction sont donc
 écrits à la main, vers par vers.
+
+### Mon parcours
+
+Le site a cent leçons, quatorze thèmes de cartes, vingt et un points de grammaire,
+quinze histoires, treize documents et quatorze annonces. Ça fait beaucoup de portes, et
+la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
+`parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
+183 en tout.
+
+Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
+le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les cent
+leçons : on ne fait jamais dix dialogues d'affilée. Ajouter une histoire ou un point de
+grammaire suffit à le replacer tout seul, il n'y a aucun ordre écrit à la main.
+
+**Rien de neuf n'est enregistré**, sauf les contrôles. L'état d'une étape se lit dans ce
+qui existe déjà : `S.lecons`, `S.cards`, `S.gramVues`, `S.histoires`, `S.docs`,
+`S.annonces`. Donc ce qui est fait ailleurs dans le site compte dans le parcours, et
+inversement — c'est ce qui empêche le parcours de devenir un deuxième site parallèle.
+Seul `S.paliers[n] = { best, reussi, date }` lui appartient.
+
+Tous les dix pas, un **contrôle de palier** : dix questions tirées de ce que le palier
+contenait (les mots de ses thèmes et de ses leçons, une phrase de chacun de ses points de
+grammaire, une réplique de ses lectures), sept justes pour passer. La première réussite
+vaut 20 元 et 30 XP.
+
+Et un **bandeau** en bas de l'écran suit l'étape en cours dès qu'on l'ouvre depuis le
+parcours : sans lui, on ouvre une leçon et on oublie qu'on était sur un chemin. Il se
+range tout seul quand on va ailleurs, et la croix le fait taire jusqu'à ce que l'étape
+change d'état.
 
 ### Les thèmes de couleurs
 
