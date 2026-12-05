@@ -342,6 +342,18 @@ Ils ne passent pas par le découpage en mots : la langue des Tang n'est pas cell
 dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduction sont donc
 écrits à la main, vers par vers.
 
+### La grammaire
+
+Trente et un points dans `GRAMMAIRE` (contenu.js), chacun `{ id, titre, resume, texte, ex, piege }`.
+Les vingt et un premiers couvrent le socle HSK 1-2. Les dix derniers — 过, 着, 把, 被, les
+compléments de résultat et de direction, 得, les couples (虽然…但是), 如果…就, 越来越 — ont été
+ajoutés parce qu'il y avait un trou : les dialogues des leçons employaient 过 vingt-six fois,
+着 dix fois et 把 neuf fois sans qu'aucune fiche ne les explique. On lisait des phrases qu'on
+n'avait pas les moyens de comprendre.
+
+Le `piege` n'est pas décoratif : c'est la faute que fait un francophone. Si tu ajoutes un
+point, écris-le, ou n'ajoute pas le point.
+
 ### Mon parcours
 
 Le site a cent leçons, quatorze thèmes de cartes, vingt et un points de grammaire,

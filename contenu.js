@@ -1556,6 +1556,66 @@ const GRAMMAIRE = [
     ex: [['第一', 'dì-yī', 'premier'], ['第三课', 'dì-sān kè', 'la troisième leçon'], ['第二个路口', 'dì-èr gè lùkǒu', 'le deuxième carrefour']],
     piege: 'Les jours de la semaine marchent ainsi : 星期一 (jour 1 = lundi), 星期二, et 星期天 pour dimanche.',
   },
+  {
+    id: 'particule-guo', titre: '过 : l’avoir déjà fait', resume: 'Après le verbe : c’est déjà arrivé au moins une fois.',
+    texte: '过 guo dit qu’on a déjà fait la chose dans sa vie, sans dire quand. Ce n’est pas 了 : 了 dit que c’est fait, 过 dit que c’est déjà arrivé. 我吃了 — j’ai mangé (tout à l’heure) ; 我吃过 — j’en ai déjà mangé un jour.',
+    ex: [['我去过中国。', 'Wǒ qù guo Zhōngguó.', 'Je suis déjà allé en Chine.'], ['你吃过饺子吗？', 'Nǐ chī guo jiǎozi ma?', 'As-tu déjà mangé des raviolis ?'], ['我没看过这个电影。', 'Wǒ méi kàn guo zhège diànyǐng.', 'Je n’ai jamais vu ce film.']],
+    piege: 'La négation est 没…过, et 过 reste : 我没去过. Avec 了, au contraire, 了 disparaît.',
+  },
+  {
+    id: 'particule-zhe', titre: '着 : et ça reste comme ça', resume: 'Après le verbe : l’état dure.',
+    texte: '着 zhe dit qu’une chose reste dans cet état. Avec deux verbes, le premier porte 着 et dit la manière, le second dit l’action : 站着说话, parler debout.',
+    ex: [['门开着。', 'Mén kāi zhe.', 'La porte est ouverte (et elle le reste).'], ['他站着说话。', 'Tā zhàn zhe shuōhuà.', 'Il parle debout.'], ['她穿着一件红毛衣。', 'Tā chuān zhe yí jiàn hóng máoyī.', 'Elle porte un pull rouge.']],
+    piege: '着 n’est pas 在. 在 dit qu’on est en train de faire : 他在穿衣服, il s’habille. 着 dit que ça reste : 他穿着衣服, il est habillé.',
+  },
+  {
+    id: 'ba', titre: '把 : ce qu’on fait à la chose', resume: 'L’objet passe devant le verbe, et on dit ce qu’il devient.',
+    texte: '把 bǎ avance l’objet avant le verbe. On ne s’en sert pas pour dire qu’on fait quelque chose, mais pour dire ce que la chose devient. Le verbe ne reste donc jamais tout seul : il lui faut une suite — 了, 好, 完, 在…, 给….',
+    ex: [['我把门关了。', 'Wǒ bǎ mén guān le.', 'J’ai fermé la porte.'], ['请把书放在桌子上。', 'Qǐng bǎ shū fàng zài zhuōzi shang.', 'Pose le livre sur la table, s’il te plaît.'], ['他把钱包忘在家里了。', 'Tā bǎ qiánbāo wàng zài jiā li le.', 'Il a oublié son portefeuille à la maison.']],
+    piege: '把 demande un objet précis, que les deux connaissent. On ne dit pas 我把一本书看了 : un livre quelconque n’a rien à faire là.',
+  },
+  {
+    id: 'bei', titre: '被 : se le faire faire', resume: 'Le passif — et on s’en sert peu.',
+    texte: '被 bèi met la phrase au passif : 被 + (celui qui agit) + verbe. Le chinois l’emploie bien moins que le français, et surtout quand ce qui arrive est fâcheux. Pour une bonne nouvelle, on garde l’actif.',
+    ex: [['我的车被偷了。', 'Wǒ de chē bèi tōu le.', 'On m’a volé ma voiture.'], ['杯子被他打碎了。', 'Bēizi bèi tā dǎsuì le.', 'Il a cassé le verre.'], ['他被老板批评了。', 'Tā bèi lǎobǎn pīpíng le.', 'Il s’est fait reprendre par son patron.']],
+    piege: 'Comme avec 把, le verbe a besoin d’une suite : 被偷了, 被打碎了. 被偷 tout seul reste en l’air.',
+  },
+  {
+    id: 'resultat', titre: 'Dire comment ça a fini', resume: 'Un second verbe collé au premier dit le résultat.',
+    texte: 'Le chinois colle au verbe un petit mot qui dit comment l’action s’est terminée : 完 wán jusqu’au bout, 到 dào atteint, 好 hǎo prêt, 见 jiàn perçu, 懂 dǒng compris, 错 cuò de travers. 看 c’est regarder ; 看见 c’est voir ; 看完 c’est avoir fini de lire.',
+    ex: [['我看完了。', 'Wǒ kàn wán le.', 'J’ai fini de lire.'], ['我听懂了。', 'Wǒ tīng dǒng le.', 'J’ai compris (à l’oreille).'], ['你说错了。', 'Nǐ shuō cuò le.', 'Tu t’es trompé.']],
+    piege: 'La négation est 没, jamais 不 : 我没看完, je n’ai pas fini. 我不看完 ne veut rien dire.',
+  },
+  {
+    id: 'direction', titre: 'Venir ou aller : 来 et 去', resume: '来 vers moi, 去 loin de moi, collés au verbe.',
+    texte: '来 lái et 去 qù se collent au verbe pour dire dans quel sens ça va, vu d’où l’on est. Et ils se combinent : 出来 sortir vers moi, 进去 entrer là-bas, 回来 revenir, 下来 descendre vers moi.',
+    ex: [['他进来了。', 'Tā jìn lái le.', 'Il est entré (ici).'], ['请出去。', 'Qǐng chū qù.', 'Sors, s’il te plaît.'], ['我明天回来。', 'Wǒ míngtiān huí lái.', 'Je rentre demain.']],
+    piege: 'Le lieu se glisse au milieu, il ne se met pas à la fin : 回家来, et non 回来家.',
+  },
+  {
+    id: 'de-degre', titre: '得 : comment on le fait', resume: 'Verbe + 得 + adjectif : la façon de faire.',
+    texte: 'Pour dire comment on fait une chose, on pose 得 de après le verbe, puis l’adjectif : 他跑得快, il court vite. S’il y a un objet, on répète le verbe : 她说中文说得很好.',
+    ex: [['他说得很好。', 'Tā shuō de hěn hǎo.', 'Il parle très bien.'], ['你来得太早了。', 'Nǐ lái de tài zǎo le.', 'Tu es arrivé trop tôt.'], ['她说中文说得很流利。', 'Tā shuō Zhōngwén shuō de hěn liúlì.', 'Elle parle chinois couramment.']],
+    piege: 'Trois mots se prononcent de : 的 pour dire à qui (我的书), 得 pour dire comment (跑得快), 地 devant le verbe pour dire de quelle manière (慢慢地走).',
+  },
+  {
+    id: 'couples', titre: 'Les mots qui vont par deux', resume: 'Le chinois garde les deux moitiés, là où le français en choisit une.',
+    texte: 'Là où l’on dit « bien que » ou « mais », le chinois dit les deux : 虽然…但是. De même 因为…所以 (parce que… donc), 不但…而且 (non seulement… mais encore), 一边…一边 (en même temps). Garder les deux n’est pas une lourdeur, c’est la règle.',
+    ex: [['虽然很贵，但是我买了。', 'Suīrán hěn guì, dànshì wǒ mǎi le.', 'C’est cher, mais je l’ai acheté.'], ['因为下雨，所以我没去。', 'Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.', 'Il pleuvait, donc je n’y suis pas allé.'], ['他一边走一边打电话。', 'Tā yìbiān zǒu yìbiān dǎ diànhuà.', 'Il marche en téléphonant.']],
+    piege: 'À l’oral on en laisse souvent tomber une — 虽然很贵，我买了 s’entend très bien. Mais à l’écrit, on met les deux.',
+  },
+  {
+    id: 'condition', titre: '如果…就 : si jamais', resume: '如果 ouvre, 就 reprend — et rien ne se conjugue.',
+    texte: '如果 rúguǒ, ou 要是 yàoshi plus parlé, ouvre la condition ; 就 jiù reprend dans la seconde moitié. Il n’y a pas de conditionnel en chinois : les verbes ne changent pas, ce sont ces deux mots qui portent le « si ».',
+    ex: [['如果下雨，我就不去。', 'Rúguǒ xià yǔ, wǒ jiù bú qù.', 'S’il pleut, je n’y vais pas.'], ['要是你有空，给我打电话。', 'Yàoshi nǐ yǒu kòng, gěi wǒ dǎ diànhuà.', 'Si tu as le temps, appelle-moi.'], ['你要是累了，就休息吧。', 'Nǐ yàoshi lèi le, jiù xiūxi ba.', 'Si tu es fatigué, repose-toi.']],
+    piege: '就 se place après le sujet, jamais en tête de phrase : 我就不去, et non 就我不去.',
+  },
+  {
+    id: 'de-plus-en-plus', titre: '越来越 : de plus en plus', resume: '越来越 + adjectif, et 越…越… pour deux choses qui montent ensemble.',
+    texte: '越来越 yuèláiyuè devant un adjectif dit que ça augmente avec le temps. Et 越…越… relie deux montées : plus l’un, plus l’autre.',
+    ex: [['天气越来越冷了。', 'Tiānqì yuèláiyuè lěng le.', 'Il fait de plus en plus froid.'], ['他的中文越来越好。', 'Tā de Zhōngwén yuèláiyuè hǎo.', 'Son chinois est de plus en plus bon.'], ['他越说越快。', 'Tā yuè shuō yuè kuài.', 'Plus il parle, plus il va vite.']],
+    piege: 'Le 很 disparaît : on dit 越来越冷, jamais 越来越很冷.',
+  },
 ];
 
 // Phrases et expressions utiles : [hanzi, pinyin, français]
