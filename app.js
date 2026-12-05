@@ -303,6 +303,16 @@ const PALETTES = [
   ['jade', 'Jade', '🟢'],
   ['nuit', 'Nuit de Shanghai', '🌃'],
   ['pivoine', 'Pivoine', '🌸'],
+  // Les sept des maquettes. « Feux sur l'eau » et « Cerisier en fleurs »
+  // s'appelaient « Nuit de lanternes » et « Lanternes » : deux Lanternes dans
+  // la même liste, on ne saurait plus laquelle on choisit.
+  ['glycine', 'Nuit de glycine', '💜'],
+  ['glycinejour', 'Jour de glycine', '💐'],
+  ['prunier', 'Lune de prunier', '🌕'],
+  ['feux', 'Feux sur l’eau', '🎑'],
+  ['neige', 'Carnet de neige', '❄️'],
+  ['cerisier', 'Cerisier en fleurs', '🌺'],
+  ['brume', 'Cercle de brume', '🏔️'],
 ];
 const infoPage = (id) => (id === '' ? { id: '', em: '🏠', name: 'Accueil', zh: '首页', desc: 'Le programme du jour' } : ACTIVITES.find((x) => x.id === id));
 const GROUPES_RAIL = [['', 'lecons', 'histoires', 'documents'], ['pinyin', 'caracteres', 'grammaire'], ['cartes', 'dictionnaire', 'jeux'], ['decouvrir', 'progres']];

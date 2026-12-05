@@ -40,7 +40,7 @@ hors connexion fonctionnent.
 
 ```
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
-style.css       tout le style, 5 thèmes de couleurs + mode nuit, le décor à l'encre
+style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
@@ -340,6 +340,22 @@ pour lire du chinois, pas pour faire de la belle poésie française. Chaque vers
 Ils ne passent pas par le découpage en mots : la langue des Tang n'est pas celle du
 dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduction sont donc
 écrits à la main, vers par vers.
+
+### Les thèmes de couleurs
+
+Un thème, ici, n'est pas une image : c'est une ligne de variables dans `style.css`,
+sous `html[data-theme="..."]`, et une entrée dans `PALETTES` (app.js). Rien d'autre.
+Les cinq premiers (encre, lanterne, jade, nuit, pivoine) sont d'origine ; les sept
+suivants — glycine, glycinejour, prunier, feux, neige, cerisier, brume — viennent des
+maquettes de `maquettes.html`, une page à part qui montre dix-sept affiches transposées
+en écrans d'accueil. Elle n'est pas reliée au site : c'est un carnet, pas une page.
+
+**Le piège des thèmes sombres** : leur accent est une couleur *claire*, donc le blanc
+écrit dessus devient illisible — le bouton principal tombait à un contraste de 1,7.
+D'où `--sur-accent`, la couleur du texte posé sur l'accent : blanc par défaut, sombre
+dans les quatre thèmes de nuit. Si tu ajoutes un thème sombre, c'est la variable à ne
+pas oublier, et le fond `--bg2` doit rester plus sombre que `--card`, sinon les cartes
+disparaîssent dans la page.
 
 ## Ce qui pourrait venir ensuite
 

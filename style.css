@@ -24,6 +24,9 @@
   --encre: #2f3640;
   --voile: rgba(255, 253, 247, .88);
   --lavis: rgba(146, 132, 104, .10);
+  /* Ce qu'on ecrit PAR-DESSUS l'accent. Blanc tant que l'accent est sombre ;
+     les themes sombres ont un accent clair, et doivent donc l'assombrir. */
+  --sur-accent: #fff;
   --serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
   /* Les tons, toujours les mêmes couleurs */
   --t1: #d4322a;
@@ -36,6 +39,18 @@ html[data-theme="lanterne"] { --bg: #fcf1e9; --bg2: #f6e3d6; --card: #fffaf6; --
 html[data-theme="jade"] { --bg: #eff5f0; --bg2: #e0ebe3; --card: #fbfefc; --line: #d2e2d7; --accent: #2f8f6a; --accent-soft: #e3f2ea; --accent-fonce: #1f6a4d; --gold: #c9a63f; --encre: #26423a; --voile: rgba(251, 254, 252, .88); --lavis: rgba(80, 130, 105, .10); }
 html[data-theme="nuit"] { --bg: #171c28; --bg2: #121620; --ink: #e9ecf3; --muted: #9aa3b5; --card: #1f2634; --line: #2c3545; --accent: #e8734d; --accent-soft: #33261f; --accent-fonce: #c05435; --gold: #d9b24c; --shadow: 0 10px 30px rgba(0, 0, 0, .35); --encre: #9fb4d6; --voile: rgba(31, 38, 52, .86); --lavis: rgba(120, 150, 200, .10); }
 html[data-theme="pivoine"] { --bg: #fbf0f4; --bg2: #f5e0ea; --card: #fffafc; --line: #eed3e0; --accent: #b5538f; --accent-soft: #fae7f2; --accent-fonce: #8a3a6c; --gold: #d49a4f; --encre: #4a2c3e; --voile: rgba(255, 250, 252, .88); --lavis: rgba(160, 100, 140, .10); }
+/* ---- Les sept thèmes tirés des maquettes (maquettes.html) ----------------
+   Chacun est une affiche réduite à ce qui compte : un fond, une carte, un trait
+   et un accent. L'accent est toujours la couleur qui dit où cliquer — jamais la
+   plus jolie du lot, la plus lisible. Les thèmes sombres redéfinissent aussi
+   --ink, --muted et --shadow, sans quoi le texte reste noir sur noir. */
+html[data-theme="glycine"] { --sur-accent: #1d1529; --bg: #120d1c; --bg2: #0b0812; --ink: #f1ecf8; --muted: #9a8fb0; --card: #1e1629; --line: #2f2441; --accent: #b89ad8; --accent-soft: #2a1f3b; --accent-fonce: #8e6fb5; --gold: #ded2b8; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #b3a0cc; --voile: rgba(30, 22, 41, .86); --lavis: rgba(160, 135, 200, .10); }
+html[data-theme="glycinejour"] { --bg: #f3f0fa; --bg2: #e7e0f3; --card: #ffffff; --line: #ded3ef; --accent: #7d5fae; --accent-soft: #efe8fa; --accent-fonce: #5d4486; --gold: #b08a4a; --encre: #4a3d66; --voile: rgba(255, 255, 255, .88); --lavis: rgba(130, 105, 185, .10); }
+html[data-theme="prunier"] { --sur-accent: #0c2538; --bg: #0e2c48; --bg2: #092035; --ink: #eaf4fb; --muted: #93b3cb; --card: #164059; --line: #23536f; --accent: #8fd0f0; --accent-soft: #123b52; --accent-fonce: #5aa8d0; --gold: #e8d9a8; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #bfe3f7; --voile: rgba(22, 64, 89, .86); --lavis: rgba(140, 200, 240, .10); }
+html[data-theme="feux"] { --sur-accent: #2e2208; --bg: #241d2f; --bg2: #1a1524; --ink: #fdf3e3; --muted: #ad9eb6; --card: #332a42; --line: #443958; --accent: #f0c070; --accent-soft: #3a2e22; --accent-fonce: #cf9f4c; --gold: #f0c070; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #c9b0d8; --voile: rgba(51, 42, 66, .86); --lavis: rgba(200, 160, 230, .10); }
+html[data-theme="neige"] { --bg: #e6ecf7; --bg2: #d4dded; --card: #fbfdff; --line: #cbd8ea; --accent: #3f6596; --accent-soft: #e2eaf7; --accent-fonce: #2c4a73; --gold: #b89a4e; --encre: #2c3a58; --voile: rgba(251, 253, 255, .88); --lavis: rgba(90, 120, 170, .10); }
+html[data-theme="cerisier"] { --bg: #fdeef1; --bg2: #f9dde3; --card: #fffafb; --line: #f2d2da; --accent: #c53a52; --accent-soft: #fde4e9; --accent-fonce: #97283c; --gold: #d09a4e; --encre: #4a2730; --voile: rgba(255, 250, 251, .88); --lavis: rgba(190, 110, 135, .10); }
+html[data-theme="brume"] { --sur-accent: #2a1c3c; --bg: #342548; --bg2: #271b38; --ink: #efe4f8; --muted: #a995c0; --card: #432f5d; --line: #564073; --accent: #cbaae2; --accent-soft: #3b2a52; --accent-fonce: #a583c4; --gold: #e0c9a0; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #cbaae2; --voile: rgba(67, 47, 93, .86); --lavis: rgba(180, 150, 220, .10); }
 html[data-nuit="oui"] { --bg: #14171f; --bg2: #0f1218; --ink: #e8ebf1; --muted: #98a0ae; --card: #1c2029; --line: #2a303b; --accent-soft: #2a2420; --shadow: 0 10px 30px rgba(0, 0, 0, .4); --encre: #8fa4c4; --voile: rgba(28, 32, 41, .86); --lavis: rgba(110, 140, 190, .09); }
 html[data-nuit="oui"] .ban-encre { opacity: .25; }
 
@@ -95,7 +110,7 @@ code { background: var(--bg2); padding: 1px 5px; border-radius: 5px; font-size: 
 .rail-ruban { display: flex; flex-direction: column; align-items: center; height: 100%; width: 100%; }
 /* Le logo est un sceau : carré, rouge cinabre, avec son liseré blanc */
 .rail-logo {
-  width: 52px; height: 52px; flex: none; border-radius: 7px; background: var(--accent); color: #fff;
+  width: 52px; height: 52px; flex: none; border-radius: 7px; background: var(--accent); color: var(--sur-accent);
   display: grid; place-items: center; font-size: 1.85rem; font-family: 'Noto Serif SC', serif; font-weight: 700;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .4), 0 3px 10px rgba(80, 30, 20, .22);
   margin-bottom: 14px;
@@ -122,9 +137,11 @@ code { background: var(--bg2); padding: 1px 5px; border-radius: 5px; font-size: 
   display: grid; place-items: center;
 }
 .rail-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 1.2rem; }
-.rail-niveau { position: absolute; bottom: -4px; right: -4px; background: var(--accent); color: #fff; font-size: .62rem; border-radius: 999px; padding: 1px 5px; }
+.rail-niveau { position: absolute; bottom: -4px; right: -4px; background: var(--accent); color: var(--sur-accent); font-size: .62rem; border-radius: 999px; padding: 1px 5px; }
 .rail-themes[hidden], .rail-bulle[hidden], [hidden] { display: none !important; }
-.rail-themes { position: fixed; left: calc(var(--rail) + 8px); bottom: 70px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 8px; display: flex; flex-direction: column; gap: 2px; z-index: 50; }
+/* Douze thèmes plus le mode nuit : la boîte dépasse l'écran si on la laisse
+   grandir, d'où la hauteur maximale et le défilement. */
+.rail-themes { position: fixed; left: calc(var(--rail) + 8px); bottom: 70px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 8px; display: flex; flex-direction: column; gap: 2px; z-index: 50; max-height: min(70vh, 560px); overflow-y: auto; }
 .rail-themes button { text-align: left; padding: 8px 14px; border-radius: 9px; font-size: .9rem; font-weight: 600; white-space: nowrap; }
 .rail-themes button:hover { background: var(--bg2); }
 .rail-themes button.on { background: var(--accent-soft); color: var(--accent); }
@@ -172,7 +189,7 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .mauvais { color: var(--red); font-weight: 800; }
 
 .btn {
-  background: var(--accent); color: #fff; padding: 11px 20px; border-radius: 12px; font-weight: 800;
+  background: var(--accent); color: var(--sur-accent); padding: 11px 20px; border-radius: 12px; font-weight: 800;
   box-shadow: 0 3px 0 var(--accent-fonce); transition: transform .08s; display: inline-block;
 }
 .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-fonce); }
@@ -211,7 +228,7 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 
 .onglets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .onglets a { padding: 8px 15px; border-radius: 999px; font-weight: 800; background: var(--card); border: 1px solid var(--line); font-size: .9rem; }
-.onglets a.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.onglets a.on { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
 
 /* ============ L'accueil ============ */
 .banniere {
@@ -281,7 +298,7 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .ordre-case h3 { margin: 0 0 2px; }
 .ordre-case p { margin: 0; color: var(--muted); }
 .ordre-case > div { flex: 1; }
-.ordre-n { background: var(--accent); color: #fff; width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 900; }
+.ordre-n { background: var(--accent); color: var(--sur-accent); width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 900; }
 .cles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; }
 .cle-case { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 10px 6px; text-align: center; position: relative; transition: transform .12s; }
 .cle-case:hover { transform: translateY(-3px); border-color: var(--accent); }
@@ -407,7 +424,7 @@ html[data-nuit="oui"] .opt.faux { background: #2d1e1c; }
 html[data-nuit="oui"] .ton-btn.juste { background: #1b2a22; }
 html[data-nuit="oui"] .ton-btn.faux { background: #2d1e1c; }
 .memo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 0 auto; }
-.memo-case { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 var(--accent-fonce); }
+.memo-case { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--accent); color: var(--sur-accent); display: grid; place-items: center; box-shadow: 0 3px 0 var(--accent-fonce); }
 .memo-dos { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; opacity: .8; }
 .memo-face { display: none; padding: 6px; font-size: .9rem; }
 .memo-case.vue { background: var(--card); color: var(--ink); border: 2px solid var(--gold); box-shadow: none; }
@@ -461,7 +478,7 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
 .bulle-son .hz { font-size: 1.15rem; }
 .bulle-son-btn { background: var(--bg2); border-radius: 999px; padding: 6px 13px; font-weight: 800; font-size: .82rem; white-space: nowrap; }
 .bulle-son-btn:hover { background: var(--accent-soft); color: var(--accent); }
-.bulle-son-btn.on { background: var(--accent); color: #fff; }
+.bulle-son-btn.on { background: var(--accent); color: var(--sur-accent); }
 .sons-liste { display: flex; flex-direction: column; gap: 7px; }
 .son-ligne { display: flex; align-items: center; gap: 12px; background: var(--bg2); border-radius: 12px; padding: 8px 13px; }
 .son-ecoute { background: var(--card); border-radius: 999px; padding: 6px 12px; }
@@ -542,7 +559,7 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
 .ordre-case .hz.enorme:hover { color: var(--accent); }
 
 /* ============ Les histoires (lire.js) ============ */
-.btn.on { background: var(--accent); color: #fff; box-shadow: 0 3px 0 var(--accent-fonce); }
+.btn.on { background: var(--accent); color: var(--sur-accent); box-shadow: 0 3px 0 var(--accent-fonce); }
 .hist-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
 .hist-case {
   display: flex; gap: 14px; align-items: flex-start; padding: 16px;
@@ -637,7 +654,7 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .ep-case.lue { border-left: 5px solid var(--green); }
 .ep-n {
   flex: 0 0 auto; width: 26px; height: 26px; border-radius: 999px;
-  background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem;
+  background: var(--accent); color: var(--sur-accent); font-weight: 700; font-size: .85rem;
   display: grid; place-items: center;
 }
 .ep-case.lue .ep-n { background: var(--green); }
