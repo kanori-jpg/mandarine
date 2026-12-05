@@ -30,7 +30,7 @@ hors connexion fonctionnent.
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
-| **Dictionnaire** | 889 mots et phrases, cherchables en français, en pinyin ou en caractères |
+| **Dictionnaire** | 1173 mots et phrases, cherchables en français, en pinyin ou en caractères |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
 | **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |
@@ -356,11 +356,11 @@ point, écris-le, ou n'ajoute pas le point.
 
 ### Mon parcours
 
-Le site a cent leçons, quatorze thèmes de cartes, vingt et un points de grammaire,
+Le site a cent leçons, vingt-quatre thèmes de cartes, trente et un points de grammaire,
 quinze histoires, treize documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-183 en tout.
+205 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les cent
@@ -382,6 +382,24 @@ Et un **bandeau** en bas de l'écran suit l'étape en cours dès qu'on l'ouvre d
 parcours : sans lui, on ouvre une leçon et on oublie qu'on était sur un chemin. Il se
 range tout seul quand on va ailleurs, et la croix le fait taire jusqu'à ce que l'étape
 change d'état.
+
+### Le vocabulaire
+
+Les quatorze premiers thèmes de `data.js` sont des thèmes de choses : la table, la ville,
+le corps, les vêtements. Ils suffisent tant qu'on nomme ce qu'on voit. Les dix derniers
+(`niveau: 4`) servent à autre chose — dire ce qu'on pense, ce qu'on ressent, ce qu'on
+reproche, ce qu'on a l'intention de faire : **Penser et dire son avis**, **Ce qu'on
+ressent**, **Le travail et l'argent**, **Le temps qui passe**, **Raisonner**, **Mesurer
+et comparer**, **Le caractère des gens**, **La société et le monde**, **Faire, manier,
+ranger**, **Dire et raconter**. Ce sont eux qui font passer de « je sais nommer » à « je
+sais expliquer », et c'est ce que HSK 4 demande.
+
+Ils ont été écrits en écartant d'abord tout ce que le site disait déjà : les mots
+candidats ont été filtrés contre les 1462 entrées chinoises de `data.js`, `contenu.js`,
+`histoires.js`, `documents.js` et `annonces.js` réunis. Soixante-dix-neuf ont été jetés
+pour cette raison. **Si tu ajoutes un thème, fais pareil** — un doublon ne se voit pas
+dans le fichier, mais il donne deux cartes pour le même mot, qui se révisent chacune de
+leur côté et comptent deux fois dans « mots maîtrisés ».
 
 ### Les thèmes de couleurs
 
