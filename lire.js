@@ -279,7 +279,7 @@ function documents() {
   <h2>Dans la vraie vie <span lang="zh-CN" class="h2-zh">生活中文</span></h2>
   <p class="sub">Les textes de tous les jours, dans leur forme exacte : une recette, un billet de train, une carte de restaurant, un avis de colis. Ils ne sont pas écrits pour être faciles — on n’y comprend jamais tout, et ce n’est pas le but. Il s’agit d’y trouver ce qu’on cherche.</p>
   <section class="card">
-    <p class="sub">${faits} / ${DOCUMENTS.length} document${faits > 1 ? 's' : ''} déchiffré${faits > 1 ? 's' : ''} · +10 XP la première fois</p>
+    <p class="sub">${faits} / ${DOCUMENTS.length} documents déchiffrés · +10 XP la première fois</p>
     <div class="jauge"><i style="width:${Math.round((faits / DOCUMENTS.length) * 100)}%"></i></div>
   </section>
   <div class="hist-liste mt">
