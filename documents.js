@@ -465,7 +465,7 @@ const DOCUMENTS = [
       ['欢迎', 'huānyíng', 'bienvenue'], ['幸福', 'xìngfú', 'bonheur'],
     ],
     cherche: [
-      { q: 'Comment a-t-elle payé ?', hz: '实付：68.50元（微信）' },
+      { q: 'Quel jour, et à quelle heure, ces courses ont-elles été faites ?', hz: '日期：3月12日 19:42' },
       { q: 'Combien a coûté le lait ?', hz: '牛奶 两瓶 9.90' },
       { q: 'Jusqu’à quand peut-on rapporter un article ?', hz: '小票请保留，七天内可退换。' },
     ],
