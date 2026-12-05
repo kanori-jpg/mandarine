@@ -9,7 +9,13 @@
    Un document : { id, emoji, genre, titre, zh, py, ou,
                    blocs: [ { k, hz, py, fr } … ],
                    mots: [ [hz, py, fr] … ],
-                   taches: [ { q, choix: [], bonne } … ] }
+                   taches: [ { q, choix: [], bonne } … ],
+                   cherche: [ { q, hz } … ] }
+
+   taches et cherche posent les mêmes sortes de questions, mais pas de la même façon :
+   taches donne trois réponses à choisir, cherche n'en donne aucune — il faut retrouver la
+   ligne du document qui répond, hz désignant cette ligne par son texte exact. C'est pour ça
+   qu'un même document peut servir aux deux sans se répéter.
 
    Les sortes de blocs (k) :
      titre   la ligne de tête du document
@@ -55,6 +61,11 @@ const DOCUMENTS = [
       ['盛出来', 'chéng chūlái', 'retirer (de la poêle)'], ['切', 'qiē', 'couper'],
       ['块', 'kuài', 'morceau'], ['关火', 'guān huǒ', 'éteindre le feu'],
     ],
+    cherche: [
+      { q: 'Combien d’œufs faut-il ?', hz: '鸡蛋三个' },
+      { q: 'Pour combien de personnes est la recette ?', hz: '两人份，十分钟。' },
+      { q: 'Quel est le tout dernier geste ?', hz: '放葱，关火。' },
+    ],
     taches: [
       { q: 'Combien de temps en tout ?', choix: ['十分钟 — dix minutes', '三十秒 — trente secondes', '两分钟 — deux minutes'], bonne: 0 },
       { q: 'Qu’est-ce qu’on met dans les œufs avant de les cuire ?', choix: ['一点盐 — un peu de sel', '糖 — du sucre', '葱 — de la ciboule'], bonne: 0 },
@@ -84,6 +95,11 @@ const DOCUMENTS = [
       ['提前', 'tíqián', 'à l’avance'], ['站', 'zhàn', 'gare, station'], ['南', 'nán', 'sud'],
       ['上海', 'Shànghǎi', 'Shanghai'], ['虹桥', 'Hóngqiáo', 'Hongqiao (le quartier de la gare, à Shanghai)'],
       ['车', 'chē', 'voiture (d’un train) ; véhicule'],
+    ],
+    cherche: [
+      { q: 'À quelle heure part le train, et de quelle gare ?', hz: '出发：北京南 07:00' },
+      { q: 'Quelle est ta place ?', hz: '座位：08车 12F' },
+      { q: 'Par où passe-t-on le contrôle des billets ?', hz: '检票口：B12' },
     ],
     taches: [
       { q: 'À quelle heure part le train ?', choix: ['07:00 — sept heures', '11:29 — onze heures vingt-neuf', '12:00 — midi'], bonne: 0 },
@@ -120,6 +136,11 @@ const DOCUMENTS = [
       ['番茄炒蛋', 'fānqié chǎo dàn', 'œufs brouillés aux tomates'],
       ['牛肉面', 'niúròu miàn', 'nouilles au bœuf'],
     ],
+    cherche: [
+      { q: 'Combien coûte un bol de riz ?', hz: '米饭 3元一碗' },
+      { q: 'Quel plat est piquant ?', hz: '麻婆豆腐 28元（辣）' },
+      { q: 'Qu’est-ce qui est gratuit ?', hz: '茶 免费' },
+    ],
     taches: [
       { q: 'Quel plat n’a pas de viande ?', choix: ['清炒时蔬 — les légumes de saison', '宫保鸡丁 — le poulet kung pao', '牛肉面 — les nouilles au bœuf'], bonne: 0 },
       { q: 'Lequel est piquant ?', choix: ['麻婆豆腐 — le tofu mapo', '番茄炒蛋 — les œufs aux tomates', '米饭 — le riz'], bonne: 0 },
@@ -149,6 +170,11 @@ const DOCUMENTS = [
       ['量', 'liàng', 'quantité'], ['正常', 'zhèngcháng', 'normal'], ['少', 'shǎo', 'peu de'],
       ['去', 'qù', 'enlever ; aller'], ['热饮', 'rè yǐn', 'boisson chaude'], ['糖', 'táng', 'sucre'],
     ],
+    cherche: [
+      { q: 'Combien coûte un grand gobelet ?', hz: '中杯 16元，大杯 19元' },
+      { q: 'Combien coûtent les perles en plus ?', hz: '加珍珠 +3元' },
+      { q: 'Sur quelle ligne demande-t-on moitié moins de sucre ?', hz: '全糖、七分糖、半糖、三分糖、无糖' },
+    ],
     taches: [
       { q: 'Comment demander moitié sucre ?', choix: ['半糖', '无糖', '全糖'], bonne: 0 },
       { q: '« 去冰 », qu’est-ce que ça veut dire ?', choix: ['sans glace', 'peu de glace', 'une boisson chaude'], bonne: 0 },
@@ -177,6 +203,11 @@ const DOCUMENTS = [
       ['可以', 'kěyǐ', 'ça marche ; pouvoir'], ['见', 'jiàn', 'se retrouver, voir'],
       ['呢', 'ne', 'particule : et… ?'], ['啊', 'a', 'particule : ton adouci'],
     ],
+    cherche: [
+      { q: 'Où et à quelle heure se retrouvent-elles ?', hz: '电影院门口，九点二十。' },
+      { q: 'Quelle séance propose-t-elle en premier ?', hz: '七点的那场。' },
+      { q: 'Pourquoi cette première séance ne va pas ?', hz: '我七点下班，来不及。' },
+    ],
     taches: [
       { q: 'À quelle heure est la séance, finalement ?', choix: ['九点半 — neuf heures et demie', '七点 — sept heures', '九点二十 — neuf heures vingt'], bonne: 0 },
       { q: 'Où se retrouvent-elles ?', choix: ['电影院门口 — devant le cinéma', '在家 — à la maison', '在车站 — à la gare'], bonne: 0 },
@@ -202,6 +233,11 @@ const DOCUMENTS = [
       ['级', 'jí', 'niveau, force'], ['空气', 'kōngqì', 'l’air'], ['质量', 'zhìliàng', 'qualité'],
       ['良', 'liáng', 'correct, passable'], ['小雨', 'xiǎo yǔ', 'petite pluie'],
       ['记得', 'jìde', 'ne pas oublier de'], ['带', 'dài', 'emporter'], ['伞', 'sǎn', 'parapluie'],
+    ],
+    cherche: [
+      { q: 'Quelles températures aujourd’hui ?', hz: '多云转晴，12度到22度' },
+      { q: 'Faut-il prendre un parapluie demain ?', hz: '明天：小雨，10度到16度，记得带伞。' },
+      { q: 'Comment est l’air aujourd’hui ?', hz: '空气质量：良' },
     ],
     taches: [
       { q: 'Quel temps fera-t-il demain ?', choix: ['小雨 — une petite pluie', '晴 — du soleil', '多云 — nuageux'], bonne: 0 },
@@ -233,6 +269,11 @@ const DOCUMENTS = [
       ['地铁', 'dìtiě', 'métro'], ['号线', 'hào xiàn', 'ligne (de métro)'],
       ['看房', 'kàn fáng', 'visiter un logement'], ['打电话', 'dǎ diànhuà', 'téléphoner'],
     ],
+    cherche: [
+      { q: 'Combien coûte le loyer par mois ?', hz: '租金：6500元一个月' },
+      { q: 'Y a-t-il un ascenseur ?', hz: '楼层：6楼，有电梯' },
+      { q: 'Quelle surface fait l’appartement ?', hz: '面积：85平米' },
+    ],
     taches: [
       { q: 'Combien de chambres ?', choix: ['两室 — deux', '一室 — une', '三室 — trois'], bonne: 0 },
       { q: 'Combien coûte le loyer ?', choix: ['6500元一个月 — 6 500 yuans par mois', '85元 — 85 yuans', '10元 — 10 yuans'], bonne: 0 },
@@ -263,6 +304,11 @@ const DOCUMENTS = [
       ['取', 'qǔ', 'retirer, aller chercher'],
       ['小时', 'xiǎoshí', 'heure (durée)'], ['幸福', 'xìngfú', 'bonheur'],
     ],
+    cherche: [
+      { q: 'Quel est le code pour retirer le colis ?', hz: '取件码：8-2-3047' },
+      { q: 'Jusqu’à quand peut-on venir le chercher ?', hz: '请在三天内取件。' },
+      { q: 'Où est le casier, et à quelles heures ?', hz: '快递柜在小区东门，二十四小时都可以取。' },
+    ],
     taches: [
       { q: 'Où faut-il aller chercher le colis ?', choix: ['小区东门 — à la porte est de la résidence', '在家 — chez soi', '在车站 — à la gare'], bonne: 0 },
       { q: 'Dans quel délai ?', choix: ['三天内 — sous trois jours', '一天内 — sous un jour', '三个星期 — trois semaines'], bonne: 0 },
@@ -292,6 +338,11 @@ const DOCUMENTS = [
       ['关闭', 'guānbì', 'fermer'], ['虹桥', 'Hóngqiáo', 'Hongqiao (un aéroport de Shanghai)'],
       ['广州', 'Guǎngzhōu', 'Canton'], ['西安', 'Xī’ān', 'Xi’an'], ['成都', 'Chéngdū', 'Chengdu'],
       ['中', 'zhōng', 'en train de (à la fin d’un mot)'],
+    ],
+    cherche: [
+      { q: 'Quel vol est annulé ?', hz: 'HU7606 成都 16:05 取消' },
+      { q: 'Quel vol embarque en ce moment ?', hz: 'CA1831 上海虹桥 14:25 C12 登机中' },
+      { q: 'Quand la porte d’embarquement ferme-t-elle ?', hz: '登机口起飞前二十分钟关闭。' },
     ],
     taches: [
       { q: 'Quel vol n’aura pas lieu ?', choix: ['HU7606 成都 — Chengdu, 取消', 'MU5102 广州 — Canton, 延误', 'CZ3908 西安 — Xi’an, 准时'], bonne: 0 },
@@ -329,6 +380,11 @@ const DOCUMENTS = [
       ['早餐', 'zǎocān', 'petit déjeuner'], ['出示', 'chūshì', 'présenter (un papier)'],
       ['法国', 'Fǎguó', 'la France'], ['三百', 'sānbǎi', 'trois cents'],
     ],
+    cherche: [
+      { q: 'Quel jour repart-elle ?', hz: '退房日期：3月15日' },
+      { q: 'Combien faut-il laisser en caution ?', hz: '押金三百元，退房时退还。' },
+      { q: 'Où et quand est le petit déjeuner ?', hz: '早餐在二楼，七点到十点。' },
+    ],
     taches: [
       { q: 'Jusqu’à quelle heure peut-on garder la chambre ?', choix: ['中午十二点 — midi', '七点 — sept heures', '十点 — dix heures'], bonne: 0 },
       { q: 'Combien laisse-t-on en arrivant ?', choix: ['三百元 — trois cents yuans', '十二元 — douze yuans', 'rien du tout'], bonne: 0 },
@@ -364,6 +420,11 @@ const DOCUMENTS = [
       ['有效期', 'yǒuxiàoqī', 'durée de validité'], ['注意', 'zhùyì', 'attention'],
       ['服药', 'fú yào', 'prendre un médicament'], ['期间', 'qījiān', 'pendant'],
       ['酒', 'jiǔ', 'alcool'], ['医生', 'yīshēng', 'médecin'],
+    ],
+    cherche: [
+      { q: 'Combien de sachets par jour, et comment les prendre ?', hz: '用法用量：一次一袋，一日三次，开水冲服' },
+      { q: 'Qu’est-ce qu’il ne faut pas faire pendant le traitement ?', hz: '注意：服药期间不要喝酒。' },
+      { q: 'Où faut-il ranger la boîte ?', hz: '保存：放在阴凉干燥处' },
     ],
     taches: [
       { q: 'Combien de sachets dans la journée ?', choix: ['三 — trois, un à chaque fois', '一 — un seul', '六 — six, deux à chaque fois'], bonne: 0 },
@@ -402,6 +463,11 @@ const DOCUMENTS = [
       ['惠顾', 'huìgù', 'votre visite (formule de politesse)'],
       ['光临', 'guānglín', 'venir, honorer de sa visite'], ['下次', 'xiàcì', 'la prochaine fois'],
       ['欢迎', 'huānyíng', 'bienvenue'], ['幸福', 'xìngfú', 'bonheur'],
+    ],
+    cherche: [
+      { q: 'Comment a-t-elle payé ?', hz: '实付：68.50元（微信）' },
+      { q: 'Combien a coûté le lait ?', hz: '牛奶 两瓶 9.90' },
+      { q: 'Jusqu’à quand peut-on rapporter un article ?', hz: '小票请保留，七天内可退换。' },
     ],
     taches: [
       { q: 'Combien a-t-on payé en tout ?', choix: ['68.50元', '39.00元', '12.80元'], bonne: 0 },
@@ -442,6 +508,11 @@ const DOCUMENTS = [
       ['奔跑', 'bēnpǎo', 'courir'], ['电梯', 'diàntī', 'ascenseur, escalator'],
       ['紧握', 'jǐn wò', 'tenir fermement'], ['扶手', 'fúshǒu', 'la rampe, la main courante'],
       ['站稳', 'zhàn wěn', 'se tenir d’aplomb'], ['中', 'zhōng', 'en train de (à la fin d’un mot)'],
+    ],
+    cherche: [
+      { q: 'Le sol vient d’être lavé : quel panneau te prévient ?', hz: '小心地滑' },
+      { q: 'En cas d’urgence, quel panneau cherches-tu ?', hz: '安全出口' },
+      { q: 'Dans le métro, que demande-t-on avant de monter ?', hz: '地铁里：先下后上，请勿奔跑。' },
     ],
     taches: [
       { q: 'La porte ne s’ouvre pas. Il est écrit 拉 : on fait quoi ?', choix: ['on tire', 'on pousse', 'on sonne'], bonne: 0 },

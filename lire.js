@@ -282,6 +282,15 @@ function documents() {
     <p class="sub">${faits} / ${DOCUMENTS.length} documents déchiffrés · +10 XP la première fois</p>
     <div class="jauge"><i style="width:${Math.round((faits / DOCUMENTS.length) * 100)}%"></i></div>
   </section>
+  <a class="hist-case che-appel mt" href="#/chercher">
+    <span class="hist-em">🔍</span>
+    <span class="hist-txt">
+      <b>Chercher dans un document</b>
+      <span class="hz" lang="zh-CN">找一找</span> ${PY('zhǎo yi zhǎo')}
+      <small>Une question, un document entier en chinois, et la ligne qui répond à trouver. Ni pinyin ni traduction : on balaie, comme devant un panneau.</small>
+      <small class="hist-meta">${TOUR} questions${S.best.chercher ? ` · 🏆 record ${mmss(S.best.chercher)}` : ''}</small>
+    </span>
+  </a>
   <div class="hist-liste mt">
     ${DOCUMENTS.map((d) => `<a class="hist-case${docFait(d) ? ' lue' : ''}" href="#/document/${d.id}">
       <span class="hist-em">${d.emoji}</span>
@@ -410,3 +419,171 @@ function document_(id) {
   }));
 }
 routes.document = document_;
+
+/* ============ Chercher dans un document ============
+   Les tâches, à la fin de chaque document, donnent trois réponses à choisir. Ici, aucune : une
+   question en français, le document entier en chinois — sans pinyin, sans traduction — et il
+   faut toucher la ligne qui répond. C'est ce que fait l'œil devant un panneau ou un écran
+   d'aéroport : il ne lit pas tout, il balaie jusqu'à tomber sur ce qu'il cherche. Le temps
+   court, mais rien n'oblige à se presser : il ne sert qu'à garder un record. */
+
+const CHERCHABLES = DOCUMENTS.filter((d) => (d.cherche || []).length);
+const TOUR = 6; // le nombre de questions dans une manche
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+let manche = null, pas = 0, depart = 0, trouvees = 0, ratees = 0, repondu = false, cheTic = null;
+
+// Chaque question vient d'un document différent : on ne cherche jamais deux fois dans la même
+// feuille de papier, sinon la deuxième fois on la connaît déjà par cœur.
+const tirerManche = () => pick(CHERCHABLES, TOUR).map((d) => {
+  const c = d.cherche[(Math.random() * d.cherche.length) | 0];
+  return { doc: d, q: c.q, hz: c.hz };
+});
+
+function chercher() {
+  manche = null;
+  app.innerHTML = `
+  <a class="retour" href="#/documents">← Dans la vraie vie</a>
+  <h2>Chercher <span lang="zh-CN" class="h2-zh">找一找</span></h2>
+  <p class="sub">Comprendre un document en entier, c’est un exercice. Y trouver une information, c’en est un autre — et c’est celui qu’on fait vraiment, tous les jours, devant un panneau qu’on ne lit qu’à moitié.</p>
+  <section class="card centre">
+    <p class="che-grand">🔍</p>
+    <p>${TOUR} questions, ${TOUR} documents. À chaque fois une question en français, le document en chinois, et une ligne à toucher : celle qui répond.</p>
+    <p class="sub">Ni pinyin ni traduction avant de l’avoir trouvée. Une fausse piste ne coûte rien que le temps qu’elle prend.</p>
+    ${S.best.chercher ? `<p><span class="pastille">record : ${mmss(S.best.chercher)}</span></p>` : ''}
+    <div class="row centre mt"><button class="btn" id="cheGo">▶ Commencer</button></div>
+  </section>`;
+  $('#cheGo').onclick = lancerManche;
+}
+routes.chercher = chercher;
+
+function lancerManche() {
+  manche = tirerManche();
+  pas = 0; trouvees = 0; ratees = 0; depart = Date.now();
+  if (cheTic) clearInterval(cheTic);
+  // le chrono se remet à jour tout seul, et s'arrête avec la page
+  cheTic = setInterval(() => {
+    const e = $('#cheChrono');
+    if (e) e.textContent = mmss(Math.round((Date.now() - depart) / 1000));
+  }, 500);
+  timers.push(cheTic);
+  poserQuestion();
+}
+
+// Une ligne à balayer : le chinois seul, dans la forme du document. Son pinyin et sa
+// traduction sont là, mais cachés, et n'apparaissent qu'une fois la ligne trouvée.
+const ligneCherchee = (b, i) => {
+  const hz = b.k === 'champ'
+    ? `<span class="doc-etiq">${esc(b.hz.split('：')[0])}</span><span class="doc-val">${esc(b.hz.split('：').slice(1).join('：'))}</span>`
+    : esc(b.hz);
+  return `<button type="button" class="che-ligne doc-bloc doc-${b.k}${b.qui ? ' bulle-' + b.qui : ''}" data-i="${i}">
+    <span class="hist-corps">
+      <span class="hz hist-hz" lang="zh-CN">${hz}</span>
+      <span class="che-dit">${PY(b.py)}<small>${esc(b.fr)}</small></span>
+    </span>
+  </button>`;
+};
+
+// Le site a des barres collées en haut : le rail sur un téléphone, la ligne des points.
+// L'en-tête de la recherche se pose juste dessous — et se repose si la fenêtre change de
+// taille, sinon il passerait dessous au premier défilement.
+function collerTete() {
+  const tete = $('.che-tete');
+  if (!tete) return;
+  const r = tete.getBoundingClientRect();
+  const haut = $$('.rail, .top').reduce((m, e) => {
+    if (getComputedStyle(e).position !== 'sticky') return m;
+    const b = e.getBoundingClientRect();
+    // seule compte une barre qui passe au-dessus de l'en-tête, pas la colonne de gauche
+    return b.right > r.left + 8 && b.left < r.right - 8 ? Math.max(m, e.offsetHeight) : m;
+  }, 0);
+  tete.style.top = `${haut}px`;
+}
+addEventListener('resize', collerTete);
+
+function poserQuestion() {
+  const t = manche[pas];
+  const lignes = blocsLus(t.doc);
+  repondu = false;
+  app.innerHTML = `
+  <div class="che-tete">
+    <p class="che-compte"><span>Question ${pas + 1} sur ${manche.length}</span><b id="cheChrono">${mmss(Math.round((Date.now() - depart) / 1000))}</b></p>
+    <p class="che-q">${esc(t.q)}</p>
+    <p class="che-ou">${t.doc.emoji} ${esc(t.doc.genre)} · touche la ligne qui répond</p>
+  </div>
+  <section class="card doc-feuille che-feuille">
+    ${lignes.map(ligneCherchee).join('')}
+  </section>
+  <div class="row centre mt" id="cheBas">
+    <button class="btn ghost petit" id="chePasse">Je ne trouve pas</button>
+  </div>
+  <p class="hist-verdict centre" id="cheVerdict"></p>`;
+  collerTete();
+
+  // Trouvée ou donnée, la bonne ligne se découvre : pinyin, traduction, et on l'entend
+  const finir = (bon) => {
+    repondu = true;
+    const juste = $$('.che-ligne').find((b) => lignes[Number(b.dataset.i)].hz === t.hz);
+    juste.classList.add(bon ? 'juste' : 'montree');
+    if (bon) { trouvees += 1; speak(t.hz); } else { juste.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    const verdict = $('#cheVerdict');
+    verdict.textContent = bon ? '✅ C’est bien cette ligne.' : '👀 C’était celle-ci.';
+    verdict.className = 'hist-verdict centre ' + (bon ? 'bon' : 'faux');
+    const dernier = pas + 1 >= manche.length;
+    $('#cheBas').innerHTML = `<button class="btn" id="cheSuite">${dernier ? 'Voir le résultat' : 'Question suivante →'}</button>`;
+    $('#cheSuite').onclick = () => { pas += 1; if (dernier) finManche(); else poserQuestion(); };
+  };
+
+  $$('.che-ligne').forEach((b) => (b.onclick = () => {
+    if (repondu) return;
+    if (lignes[Number(b.dataset.i)].hz === t.hz) { finir(true); return; }
+    if (b.classList.contains('rate')) return;
+    b.classList.add('rate');
+    ratees += 1;
+  }));
+  $('#chePasse').onclick = () => { if (!repondu) finir(false); };
+}
+
+function finManche() {
+  if (cheTic) { clearInterval(cheTic); cheTic = null; }
+  const secs = Math.round((Date.now() - depart) / 1000);
+  const toutes = trouvees === manche.length;
+  // deux XP par ligne trouvée, six de plus si la manche est sans faute
+  const xp = trouvees * 2 + (toutes && !ratees ? 6 : 0);
+  if (xp) addXP(xp);
+  // le record est un temps, et seulement pour une manche entière : une fausse piste se paie
+  // déjà en secondes, inutile de la compter deux fois
+  const record = toutes && (!S.best.chercher || secs < S.best.chercher);
+  if (record) S.best.chercher = secs;
+  save();
+  if (toutes) { confetti(); verifierBadges(); }
+  app.innerHTML = `
+  <a class="retour" href="#/documents">← Dans la vraie vie</a>
+  <section class="card centre">
+    <p class="che-grand">${toutes ? '🎯' : '🔍'}</p>
+    <h2>${trouvees} ligne${trouvees > 1 ? 's' : ''} sur ${manche.length}</h2>
+    <p class="sub">en ${mmss(secs)}${ratees ? ` · ${ratees} fausse${ratees > 1 ? 's' : ''} piste${ratees > 1 ? 's' : ''}` : ' · sans une fausse piste'}</p>
+    ${xp ? `<p><b>+${xp} XP</b></p>` : ''}
+    ${record ? '<p><span class="pastille">🏆 nouveau record</span></p>' : S.best.chercher ? `<p class="sub">record : ${mmss(S.best.chercher)}</p>` : ''}
+    <div class="row centre mt">
+      <button class="btn" id="cheEncore">↻ Encore</button>
+      <a class="btn ghost" href="#/documents">Les documents</a>
+    </div>
+  </section>
+  <section class="card mt">
+    <h3>Ce qu’il fallait trouver</h3>
+    <div class="che-bilan">
+      ${manche.map((t) => {
+        const b = t.doc.blocs.find((x) => x.hz === t.hz) || { py: '', fr: '' };
+        return `<div class="che-bilan-l">
+          <p class="doc-q">${esc(t.q)}</p>
+          <p class="hz" lang="zh-CN">${esc(t.hz)}</p>
+          ${PY(b.py)}
+          <p>${esc(b.fr)}</p>
+          <a class="sub" href="#/document/${t.doc.id}">${t.doc.emoji} ${esc(t.doc.titre)} →</a>
+        </div>`;
+      }).join('')}
+    </div>
+  </section>`;
+  $('#cheEncore').onclick = lancerManche;
+}

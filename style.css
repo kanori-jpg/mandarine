@@ -662,6 +662,44 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .doc-tache { padding: 4px 0 2px; }
 .doc-q { font-weight: 600; margin: 10px 0 0; }
 
+/* ============ Chercher dans un document ============
+   Le document se lit ici sans pinyin ni traduction : chaque ligne est un bouton, et ce qu'elle
+   dit ne se montre qu'une fois trouvee (ou donnee). La question reste collee en haut, juste
+   sous la barre du site, dont lire.js mesure la hauteur a l'ouverture. */
+.che-grand { font-size: 2.6rem; margin: 0 0 4px; }
+.che-appel { border-style: dashed; border-color: var(--accent-soft); }
+.che-tete {
+  position: sticky; z-index: 20; padding: 11px 14px 12px; margin-bottom: 12px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.che-compte { display: flex; justify-content: space-between; gap: 10px; margin: 0; color: var(--muted); font-size: .85rem; }
+.che-q { font-size: 1.15rem; font-weight: 700; margin: 3px 0 2px; }
+.che-ou { margin: 0; color: var(--muted); font-size: .85rem; }
+.che-ligne {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: none; border: 0; border-radius: 12px; cursor: pointer;
+}
+.che-ligne:hover { background: var(--bg2); }
+.che-ligne .hist-hz { margin: 0; }
+.che-ligne .hist-corps { display: inline-block; }
+.che-ligne.doc-bulle { max-width: 100%; }
+/* Dans un fil de messages, les miens restent a droite, comme dans le document. */
+.che-ligne.bulle-moi { text-align: right; }
+.che-dit { display: none; }
+.che-dit small { display: block; color: var(--muted); }
+.che-ligne.juste, .che-ligne.montree { background: var(--accent-soft); }
+.che-ligne.juste { box-shadow: inset 0 0 0 2px var(--green); }
+.che-ligne.montree { box-shadow: inset 0 0 0 2px var(--red); }
+.che-ligne.juste .che-dit, .che-ligne.montree .che-dit { display: block; }
+/* Une fausse piste s'eteint : la ligne reste lisible, mais elle sort de la recherche. */
+.che-ligne.rate { opacity: .35; cursor: default; animation: che-non .3s; }
+@keyframes che-non { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.che-bilan-l { padding: 11px 0; border-top: 1px solid var(--line); }
+.che-bilan-l .hz { font-size: 1.3rem; margin: 2px 0 0; }
+.che-bilan-l p { margin: 2px 0; }
+.che-bilan-l a.sub { display: inline-block; margin-top: 4px; }
+
 /* ============ Les tons qui changent ============ */
 .chg-formule {
   display: inline-block; margin: 0 0 8px; padding: 5px 11px; border-radius: 999px;

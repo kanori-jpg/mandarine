@@ -74,7 +74,7 @@ const themeName = (id) => (!id || id === 'tout' ? 'Tous les thèmes' : (THEMES.f
 /* ============ Sauvegarde ============ */
 const KEY = 'zhongwen-ludique-v1';
 const defaults = () => ({
-  xp: 0, yuan: 0, days: {}, streak: 0, lastDay: null, cards: {}, badges: [], best: { chrono: 0, memoire: 0, tons: 0 },
+  xp: 0, yuan: 0, days: {}, streak: 0, lastDay: null, cards: {}, badges: [], best: { chrono: 0, memoire: 0, tons: 0, chercher: 0 },
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
   sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, docs: {}, tonsChanges: {}, histPy: false, histFr: false,

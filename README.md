@@ -25,7 +25,7 @@ hors connexion fonctionnent.
 | --- | --- |
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
 | **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver |
+| **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver, et une page « Chercher » où il faut trouver la ligne qui répond |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
@@ -44,7 +44,7 @@ style.css       tout le style, 5 thèmes de couleurs + mode nuit, le décor à l
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
-documents.js    les 8 documents de « Dans la vraie vie » (contenu seul)
+documents.js    les 13 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
@@ -230,6 +230,34 @@ restés sans pinyin. Un mot absent du dictionnaire ne disparaît pas, il se cass
 plusieurs documents partagent va dans `MOTS_COURANTS` (`histoires.js`)**, pas recopié dans
 chacun ; seul ce qui est propre au document reste dans son `mots`.
 
+### Chercher la ligne qui répond
+
+Les trois questions de la fin d'un document donnent trois réponses à choisir : on les lit, et
+la bonne se devine parfois sans regarder le document. La page **Chercher** (`#/chercher`, on y
+entre par la liste des documents) n'en donne aucune. Une question en français, un document
+entier en chinois — **sans pinyin, sans traduction** — et une ligne à toucher : celle qui
+répond. Six questions, six documents différents, un chrono qui tourne.
+
+C'est volontairement l'inverse d'une lecture. On ne comprend pas le document, on le balaie,
+exactement comme l'œil devant un panneau ou un écran de départs : il ne lit pas tout, il
+cherche une forme et s'arrête dessus. La ligne trouvée se découvre alors — son pinyin, sa
+traduction, et on l'entend. Une fausse piste s'éteint sans rien coûter d'autre que les
+secondes qu'elle prend ; « Je ne trouve pas » montre la réponse et passe à la suite. Deux XP
+par ligne trouvée, six de plus pour une manche sans faute, et le record est un temps.
+
+Les questions vivent dans le document lui-même : `cherche: [ { q, hz } … ]`, où `hz` est le
+**texte chinois exact** de la ligne visée. Rien ne relie les deux à part cette chaîne, donc
+après avoir ajouté des questions il faut vérifier, dans la console du site, que chacune tombe
+sur une ligne et une seule :
+
+```js
+DOCUMENTS.every((d) => d.cherche.every((c) => d.blocs.filter((b) => b.hz === c.hz).length === 1))
+```
+
+Et surtout : une question dont deux lignes du document pourraient être la réponse n'est pas
+une question. Sur le ticket de caisse, 合计 et 实付 portent la même somme — demander « combien
+en tout ? » n'aurait pas eu de réponse unique, alors on demande comment elle a payé.
+
 ## Les tons qui changent
 
 Un onglet de la page Pinyin (`#/pinyin/changements`), avec les six cas du 变调 : deux troisièmes
@@ -286,5 +314,5 @@ dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduct
 
 ## Ce qui pourrait venir ensuite
 
-- Une page « chercher dans un document » : une question, et le document entier à balayer pour
-  trouver la ligne qui répond — ce que fait l'œil devant un panneau, en vrai.
+- La même chose à l'oreille : une annonce qu'on entend sans la voir, comme au haut-parleur
+  d'une gare, et l'information à en retenir au passage.
