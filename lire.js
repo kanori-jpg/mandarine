@@ -431,7 +431,7 @@ const CHERCHABLES = DOCUMENTS.filter((d) => (d.cherche || []).length);
 const TOUR = 6; // le nombre de questions dans une manche
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-let manche = null, pas = 0, depart = 0, trouvees = 0, ratees = 0, repondu = false, cheTic = null;
+let cheManche = null, chePas = 0, cheDebut = 0, cheTrouvees = 0, cheRatees = 0, cheRepondu = false, cheTic = null;
 
 // Chaque question vient d'un document différent : on ne cherche jamais deux fois dans la même
 // feuille de papier, sinon la deuxième fois on la connaît déjà par cœur.
@@ -441,7 +441,7 @@ const tirerManche = () => pick(CHERCHABLES, TOUR).map((d) => {
 });
 
 function chercher() {
-  manche = null;
+  cheManche = null;
   app.innerHTML = `
   <a class="retour" href="#/documents">← Dans la vraie vie</a>
   <h2>Chercher <span lang="zh-CN" class="h2-zh">找一找</span></h2>
@@ -458,13 +458,13 @@ function chercher() {
 routes.chercher = chercher;
 
 function lancerManche() {
-  manche = tirerManche();
-  pas = 0; trouvees = 0; ratees = 0; depart = Date.now();
+  cheManche = tirerManche();
+  chePas = 0; cheTrouvees = 0; cheRatees = 0; cheDebut = Date.now();
   if (cheTic) clearInterval(cheTic);
   // le chrono se remet à jour tout seul, et s'arrête avec la page
   cheTic = setInterval(() => {
     const e = $('#cheChrono');
-    if (e) e.textContent = mmss(Math.round((Date.now() - depart) / 1000));
+    if (e) e.textContent = mmss(Math.round((Date.now() - cheDebut) / 1000));
   }, 500);
   timers.push(cheTic);
   poserQuestion();
@@ -502,12 +502,12 @@ function collerTete() {
 addEventListener('resize', collerTete);
 
 function poserQuestion() {
-  const t = manche[pas];
+  const t = cheManche[chePas];
   const lignes = blocsLus(t.doc);
-  repondu = false;
+  cheRepondu = false;
   app.innerHTML = `
   <div class="che-tete">
-    <p class="che-compte"><span>Question ${pas + 1} sur ${manche.length}</span><b id="cheChrono">${mmss(Math.round((Date.now() - depart) / 1000))}</b></p>
+    <p class="che-compte"><span>Question ${chePas + 1} sur ${cheManche.length}</span><b id="cheChrono">${mmss(Math.round((Date.now() - cheDebut) / 1000))}</b></p>
     <p class="che-q">${esc(t.q)}</p>
     <p class="che-ou">${t.doc.emoji} ${esc(t.doc.genre)} · touche la ligne qui répond</p>
   </div>
@@ -522,34 +522,34 @@ function poserQuestion() {
 
   // Trouvée ou donnée, la bonne ligne se découvre : pinyin, traduction, et on l'entend
   const finir = (bon) => {
-    repondu = true;
+    cheRepondu = true;
     const juste = $$('.che-ligne').find((b) => lignes[Number(b.dataset.i)].hz === t.hz);
     juste.classList.add(bon ? 'juste' : 'montree');
-    if (bon) { trouvees += 1; speak(t.hz); } else { juste.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (bon) { cheTrouvees += 1; speak(t.hz); } else { juste.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     const verdict = $('#cheVerdict');
     verdict.textContent = bon ? '✅ C’est bien cette ligne.' : '👀 C’était celle-ci.';
     verdict.className = 'hist-verdict centre ' + (bon ? 'bon' : 'faux');
-    const dernier = pas + 1 >= manche.length;
+    const dernier = chePas + 1 >= cheManche.length;
     $('#cheBas').innerHTML = `<button class="btn" id="cheSuite">${dernier ? 'Voir le résultat' : 'Question suivante →'}</button>`;
-    $('#cheSuite').onclick = () => { pas += 1; if (dernier) finManche(); else poserQuestion(); };
+    $('#cheSuite').onclick = () => { chePas += 1; if (dernier) finManche(); else poserQuestion(); };
   };
 
   $$('.che-ligne').forEach((b) => (b.onclick = () => {
-    if (repondu) return;
+    if (cheRepondu) return;
     if (lignes[Number(b.dataset.i)].hz === t.hz) { finir(true); return; }
     if (b.classList.contains('rate')) return;
     b.classList.add('rate');
-    ratees += 1;
+    cheRatees += 1;
   }));
-  $('#chePasse').onclick = () => { if (!repondu) finir(false); };
+  $('#chePasse').onclick = () => { if (!cheRepondu) finir(false); };
 }
 
 function finManche() {
   if (cheTic) { clearInterval(cheTic); cheTic = null; }
-  const secs = Math.round((Date.now() - depart) / 1000);
-  const toutes = trouvees === manche.length;
+  const secs = Math.round((Date.now() - cheDebut) / 1000);
+  const toutes = cheTrouvees === cheManche.length;
   // deux XP par ligne trouvée, six de plus si la manche est sans faute
-  const xp = trouvees * 2 + (toutes && !ratees ? 6 : 0);
+  const xp = cheTrouvees * 2 + (toutes && !cheRatees ? 6 : 0);
   if (xp) addXP(xp);
   // le record est un temps, et seulement pour une manche entière : une fausse piste se paie
   // déjà en secondes, inutile de la compter deux fois
@@ -561,8 +561,8 @@ function finManche() {
   <a class="retour" href="#/documents">← Dans la vraie vie</a>
   <section class="card centre">
     <p class="che-grand">${toutes ? '🎯' : '🔍'}</p>
-    <h2>${trouvees} ligne${trouvees > 1 ? 's' : ''} sur ${manche.length}</h2>
-    <p class="sub">en ${mmss(secs)}${ratees ? ` · ${ratees} fausse${ratees > 1 ? 's' : ''} piste${ratees > 1 ? 's' : ''}` : ' · sans une fausse piste'}</p>
+    <h2>${cheTrouvees} ligne${cheTrouvees > 1 ? 's' : ''} sur ${cheManche.length}</h2>
+    <p class="sub">en ${mmss(secs)}${cheRatees ? ` · ${cheRatees} fausse${cheRatees > 1 ? 's' : ''} piste${cheRatees > 1 ? 's' : ''}` : ' · sans une fausse piste'}</p>
     ${xp ? `<p><b>+${xp} XP</b></p>` : ''}
     ${record ? '<p><span class="pastille">🏆 nouveau record</span></p>' : S.best.chercher ? `<p class="sub">record : ${mmss(S.best.chercher)}</p>` : ''}
     <div class="row centre mt">
@@ -573,7 +573,7 @@ function finManche() {
   <section class="card mt">
     <h3>Ce qu’il fallait trouver</h3>
     <div class="che-bilan">
-      ${manche.map((t) => {
+      ${cheManche.map((t) => {
         const b = t.doc.blocs.find((x) => x.hz === t.hz) || { py: '', fr: '' };
         return `<div class="che-bilan-l">
           <p class="doc-q">${esc(t.q)}</p>
