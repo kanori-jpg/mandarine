@@ -25,7 +25,7 @@ hors connexion fonctionnent.
 | --- | --- |
 | **Les leçons** | 10 dialogues, du bonjour au voyage à Pékin, avec mots nouveaux, point de grammaire et test |
 | **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Dans la vraie vie** | 8 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis — avec, pour chacun, trois informations à y retrouver |
+| **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
@@ -198,10 +198,13 @@ les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « hui
 
 ## Dans la vraie vie
 
-Huit documents du quotidien : une recette, un billet de train, la carte d'un restaurant, le
-panneau d'un marchand de thé au lait, un fil de messages, un bulletin météo, une petite annonce
-de location, un avis de colis. Ce ne sont pas des textes gradués — ils sont denses, pleins de
-chiffres, d'abréviations et de mots qu'on ne connaît pas, exactement comme dehors.
+Treize documents du quotidien. Les huit premiers se laissent encore lire : une recette, un
+billet de train, la carte d'un restaurant, le panneau d'un marchand de thé au lait, un fil de
+messages, un bulletin météo, une petite annonce de location, un avis de colis. Les cinq autres
+sont **plus secs** — un tableau des départs d'aéroport, une fiche d'hôtel à remplir, une notice
+de médicament, un ticket de caisse, une planche de panneaux et de consignes. Ce ne sont pas des
+textes gradués : ils sont denses, pleins de chiffres, d'abréviations et de mots qu'on ne connaît
+pas, exactement comme dehors.
 
 La lecture n'a donc pas le même but que dans les histoires : à la fin de chaque document, trois
 questions demandent d'y **retrouver une information** (à quelle heure part le train, quel plat
@@ -218,7 +221,14 @@ fil de messages. La quatrième, `note`, est une remarque du site en français : 
 chinois, pas de son, et ne compte pas dans les lignes à écouter.
 
 **Ajouter un document** : un objet de plus dans `DOCUMENTS` (`documents.js`), puis
-`python outils/sons.py` et `python outils/traces.py`.
+`python outils/sons.py` et `python outils/traces.py` — les deux montent leur `?v=` tout seuls.
+
+**Puis vérifier le découpage**, toujours : ouvrir le site et passer son propre `decouper()` sur
+chaque ligne des nouveaux documents (console du navigateur), en listant les morceaux chinois
+restés sans pinyin. Un mot absent du dictionnaire ne disparaît pas, il se casse en caractères :
+上海 se lisait 上|海 et 日期 se lisait 日|期 avant qu'ils ne soient ajoutés. **Un mot que
+plusieurs documents partagent va dans `MOTS_COURANTS` (`histoires.js`)**, pas recopié dans
+chacun ; seul ce qui est propre au document reste dans son `mots`.
 
 ## Les tons qui changent
 
@@ -276,4 +286,5 @@ dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduct
 
 ## Ce qui pourrait venir ensuite
 
-- D'autres documents, plus secs : un formulaire à remplir, un panneau d'aéroport, une notice.
+- Une page « chercher dans un document » : une question, et le document entier à balayer pour
+  trouver la ligne qui répond — ce que fait l'œil devant un panneau, en vrai.

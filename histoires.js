@@ -16,6 +16,11 @@
    vocabulaire du site pour que chaque mot touché dans une histoire ait au moins une glose.
    Le vocabulaire du site reste prioritaire : ceci ne sert qu'à ce qui n'y est pas. */
 const MOTS_COURANTS = [
+  // Ce que plusieurs documents lisent à la fois : sans eux le découpage casse les mots,
+  // et 上海 se lirait 上|海, 日期 se lirait 日|期.
+  ['上海', 'Shànghǎi', 'Shanghai'], ['日', 'rì', 'jour (à l’écrit)'],
+  ['日期', 'rìqī', 'date'], ['号', 'hào', 'numéro'], ['内', 'nèi', 'dans (un délai)'],
+  ['放', 'fàng', 'mettre, poser'], ['下', 'xià', 'descendre ; en bas'],
   ['小明', 'Xiǎo Míng', 'Xiao Ming (prénom)'], ['丽丽', 'Lìli', 'Lili (prénom)'],
   ['了', 'le', 'particule : c’est fait'], ['着', 'zhe', 'particule : ça dure'],
   ['得', 'de', 'particule : relie au degré'], ['地', 'de', 'particule : fait l’adverbe'],
