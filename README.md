@@ -429,6 +429,37 @@ travaillés sur les quatorze derniers** (`S.days`) : l'historique des mots appri
 jour n'est pas gardé, donc la page ne prétend pas le connaître. Elle met les deux
 chiffres côte à côte et laisse conclure.
 
+### S'entraîner, une épreuve à la fois
+
+Le blanc ne corrige rien avant la fin : c'est un examen. `#/entrainement` fait le
+contraire — dix questions d'une seule épreuve, la réponse tout de suite, la phrase
+chinoise sous les yeux, et pas de chronomètre. C'est là qu'on apprend ; le blanc, lui,
+mesure.
+
+Les questions viennent du même générateur que le blanc (`hskBlancQuestions`), filtrées
+sur la section voulue. Une seule fournée n'en donne pas dix d'une même épreuve, donc on
+en tire jusqu'à huit et on garde ce qui va, sans jamais reposer la même question
+(clé `corrige|type`). Le niveau est celui qu'on vise (`S.hskCible`), sinon le HSK 3.
+Une bonne réponse vaut 3 XP, et chaque question qui porte sur un mot le note dans les
+cartes — l'entraînement nourrit la révision, contrairement au blanc qui ne fait que
+renvoyer les ratés en boîte 0.
+
+C'est là que mènent désormais les conseils de `HSK_OU` : quand l'historique dit que
+« 听力 tient le moins », le lien va droit à dix questions d'écoute.
+
+### Deux sortes d'écoute de plus
+
+L'épreuve 听力 cyclait sur trois sortes de questions ; elle en a maintenant cinq aux
+niveaux 3 et 4, quatre en dessous :
+
+- **Un échange.** Deux répliques A→B tirées d'un dialogue de leçon, jouées à la suite
+  (`speak(a).then(() => speak(b))`), et il faut reconnaître ce que répond la deuxième
+  personne. Les leurres sont les réponses d'autres échanges : rien ne se devine au ton.
+  On ne prend que les paires dont les deux lignes font 24 caractères ou moins.
+- **Une annonce.** Un message de `annonces.js` joué sans rien montrer d'autre que le lieu
+  et la question. Réservé au HSK 3 et au-delà : les annonces sont denses, ne s'adressent
+  à personne, et c'est là que l'épreuve en met vraiment.
+
 ### Les copies d'avant
 
 Chaque blanc rendu se range dans `S.hskCopies` — date, niveau, note par épreuve, total —

@@ -187,7 +187,10 @@ function hsk() {
     <p class="sub">Les trois épreuves d’affilée, chronométrées, l’écoute qui ne passe qu’une fois
     et une note sur ${HSK_NIVEAUX[2].sur} avec la barre de reçu à ${HSK_NIVEAUX[2].recu}. Raccourci,
     mais tenu comme là-bas.</p>
-    <a class="btn" href="#/blanc">Passer un blanc</a>
+    <div class="row centre">
+      <a class="btn" href="#/blanc">Passer un blanc</a>
+      <a class="btn ghost" href="#/entrainement">S’entraîner, une épreuve à la fois</a>
+    </div>
   </section>`;
   hskBrancherCible();
 }
@@ -438,12 +441,22 @@ function hskMatiere(niv) {
     ...LECONS.filter((l) => l.id <= lim).flatMap((l) => l.dialogue.map(([, hz, py, fr]) => ({ hz, py, fr }))),
     ...HISTOIRES.filter((h) => (h.niveau || 1) <= niv).flatMap((h) => h.texte.map((p) => ({ ...p }))),
   ].filter((p) => p.hz.length >= 5 && p.hz.length <= 22);
+  // Des échanges de deux répliques : la question-réponse est la brique de l'épreuve
+  // d'écoute. On ne prend que les paires A→B d'une même leçon.
+  const echanges = [];
+  LECONS.filter((l) => l.id <= lim).forEach((l) => {
+    for (let k = 0; k + 1 < l.dialogue.length; k += 2) {
+      const [, hzA, pyA, frA] = l.dialogue[k];
+      const [, hzB, pyB, frB] = l.dialogue[k + 1];
+      if (hzA.length <= 24 && hzB.length <= 24) echanges.push({ hzA, pyA, frA, hzB, pyB, frB });
+    }
+  });
   // Des suites de trois phrases qui se tiennent : seules les histoires en donnent
   const suites = [];
   HISTOIRES.filter((h) => (h.niveau || 1) <= niv && h.texte.length >= 4).forEach((h) => {
     for (let k = 0; k + 3 <= h.texte.length; k += 3) suites.push(h.texte.slice(k, k + 3));
   });
-  return { mots, phrases, suites };
+  return { mots, phrases, suites, echanges };
 }
 
 // Une phrase dont on peut retirer un mot : il faut que le découpage en trouve un d'au
@@ -461,7 +474,7 @@ function hskATrou(phrases, mots, dico) {
 }
 
 function hskBlancQuestions(niv) {
-  const { mots, phrases, suites } = hskMatiere(niv);
+  const { mots, phrases, suites, echanges } = hskMatiere(niv);
   const dico = dicoHistoire();
   const ordres = hskPhrases().filter((p) => p.bouts.length <= (niv <= 2 ? 6 : 8));
   const q = [];
@@ -472,8 +485,30 @@ function hskBlancQuestions(niv) {
   const nEcoute = parts[0][2];
   const pEc = shuffle(phrases).slice(0, nEcoute);
   const mEc = shuffle(mots).slice(0, nEcoute);
+  const eEc = shuffle(echanges);
+  // Les annonces sont denses et ne s'adressent à personne : on ne les sert qu'à partir
+  // du HSK 3, là où l'épreuve en met vraiment.
+  const aEc = niv >= 3 ? shuffle(ANNONCES) : [];
+  // Cinq sortes aux niveaux 3 et 4, trois en dessous — faute d'annonces à y mettre.
+  const sortes = aEc.length ? 5 : 4;
   for (let k = 0; k < nEcoute; k++) {
-    const genre = k % 3;
+    const genre = k % sortes;
+    if (genre === 3 && eEc.length) {
+      const e = eEc[k % eEc.length];
+      q.push({ sec: 0, kind: 'choix', type: '听力 · un échange', consigne: 'Écoute l’échange, puis choisis ce que répond la deuxième personne.',
+        say: e.hzA, say2: e.hzB, auto: true, muet: true,
+        opts: shuffle([e.frB, ...pick(echanges.map((x) => x.frB).filter((f) => f !== e.frB), 3)]), bonne: e.frB,
+        corrige: `${e.hzA} / ${e.hzB} — ${e.frB}` });
+      continue;
+    }
+    if (genre === 4 && aEc.length) {
+      const an = aEc[k % aEc.length];
+      q.push({ sec: 0, kind: 'choix', type: '听力 · une annonce', consigne: `${an.lieu}. Écoute, puis réponds.`,
+        say: an.hz, auto: true, muet: true, ecrit: an.q,
+        opts: shuffle([...an.choix]), bonne: an.choix[an.bonne],
+        corrige: `${an.hz} — ${an.fr}` });
+      continue;
+    }
     if (genre === 0) {
       const p = pEc[k];
       q.push({ sec: 0, kind: 'choix', type: '听力 · comprendre une phrase', consigne: 'Écoute, puis choisis ce qui a été dit.',
@@ -721,7 +756,7 @@ function hskBlanc(niv) {
         ${p.opts.map((o, n) => `<button class="opt" data-o="${esc(o)}"><b>${n + 1}</b><span class="${p.chinois ? 'hz moyen' : ''}" ${p.chinois ? 'lang="zh-CN"' : ''}>${esc(o)}</span></button>`).join('')}
       </div>
     </section>`;
-    if (p.auto) later(() => speak(p.say), 400);
+    if (p.auto) later(() => (p.say2 ? speak(p.say).then(() => speak(p.say2)) : speak(p.say)), 400);
     $$('.opt').forEach((b) => (b.onclick = () => {
       noterQ(p, b.dataset.o === p.bonne, b.dataset.o);
       suivant();
@@ -761,9 +796,9 @@ routes.blanc = hskBlanc;
 // Où aller travailler quand une épreuve coince. Ce sont les pages du site qui font le
 // plus pour chacune — pas un lien de politesse.
 const HSK_OU = {
-  '听力': ['À l’oreille', '#/ecouter', 'des annonces qu’on entend sans rien voir : c’est l’exercice le plus proche de l’épreuve'],
-  '阅读': ['Dans la vraie vie', '#/documents', 'des textes denses où l’on cherche une information, sans tout comprendre'],
-  '书写': ['Remettre dans l’ordre', '#/ordre', 'dix phrases à reconstruire, l’exercice exact de la première partie de l’écrit'],
+  '听力': ['s’entraîner à l’écoute', '#/entrainement/ecoute', 'dix questions d’écoute seulement, corrigées au fur et à mesure'],
+  '阅读': ['s’entraîner à la lecture', '#/entrainement/lecture', 'dix questions de lecture seulement, corrigées au fur et à mesure'],
+  '书写': ['s’entraîner à l’écrit', '#/entrainement/ecrit', 'dix questions d’écrit seulement, corrigées au fur et à mesure'],
 };
 
 function hskBlocCopies() {
@@ -843,3 +878,153 @@ function hskRappel() {
     <span class="hsk-r-fleche">→</span>
   </a>`;
 }
+
+
+/* ====== L'entraînement par épreuve ====== */
+// Le blanc ne corrige rien avant la fin : c'est un examen. L'entraînement fait le
+// contraire — dix questions d'une seule épreuve, la réponse tout de suite, et la phrase
+// chinoise sous les yeux. C'est là qu'on apprend ; le blanc, lui, mesure.
+const HSK_EPREUVES = {
+  ecoute: { sec: 0, nom: '听力', fr: 'L’écoute', desc: 'Un mot, une phrase, un échange, une annonce — et rien d’écrit.' },
+  lecture: { sec: 1, nom: '阅读', fr: 'La lecture', desc: 'Le mot qui manque, le sens d’une phrase, trois phrases à remettre dans l’ordre.' },
+  ecrit: { sec: 2, nom: '书写', fr: 'L’écrit', desc: 'Remettre les mots dans l’ordre, retrouver le caractère qui manque.' },
+};
+
+function hskEntrainement(quoi) {
+  const e = HSK_EPREUVES[quoi];
+  if (!e) {
+    app.innerHTML = `
+    <a class="retour" href="#/hsk">← L’examen HSK</a>
+    <h2>S’entraîner, une épreuve à la fois</h2>
+    <p class="sub">Dix questions d’une seule épreuve, corrigées au fur et à mesure. Pas de
+    chronomètre : ici on apprend, c’est le blanc qui mesure.</p>
+    <div class="grille mt">
+      ${Object.entries(HSK_EPREUVES).map(([cle, x]) => `
+        <a class="tuile" href="#/entrainement/${cle}" style="--c:#a8452f">
+          <span class="tuile-em" lang="zh-CN">${x.nom}</span>
+          <span><b>${esc(x.fr)}</b><small>${esc(x.desc)}</small></span>
+        </a>`).join('')}
+    </div>`;
+    return;
+  }
+
+  // Le niveau : celui que tu vises, sinon celui que le site permet de tenir.
+  const niv = (S.hskCible && S.hskCible.niv) || 3;
+  // Une seule fournée ne donne pas dix questions d'une même épreuve : on en tire
+  // plusieurs et on garde ce qui va, sans jamais poser deux fois la même.
+  const vues = new Set();
+  const pose = [];
+  for (let n = 0; n < 8 && pose.length < 10; n++) {
+    hskBlancQuestions(niv).filter((q) => q.sec === e.sec).forEach((q) => {
+      const cle = q.corrige + '|' + q.type;
+      if (pose.length < 10 && !vues.has(cle)) { vues.add(cle); pose.push(q); }
+    });
+  }
+  if (!pose.length) { toast('Pas de questions pour cette épreuve à ce niveau.'); location.hash = '#/entrainement'; return; }
+
+  let i = 0, bons = 0;
+
+  const afficher = () => {
+    if (i >= pose.length) {
+      addXP(bons * 3);
+      S.stats.q += pose.length; S.stats.ok += bons; save();
+      if (bons >= pose.length - 1) confetti();
+      app.innerHTML = `<section class="card center">
+        <p class="grand-em">${bons === pose.length ? '🏮' : bons >= pose.length * 0.7 ? '🌸' : '🌱'}</p>
+        <h2>${bons} / ${pose.length}</h2>
+        <p class="sub">${esc(e.fr)} — ${bons >= pose.length * 0.7
+          ? 'au-dessus de la barre de reçu, qui est à 60 %.'
+          : 'en dessous des 60 % qu’il faut à l’examen. Refais-en une série.'}</p>
+        <div class="row centre">
+          <button class="btn" id="encore">Encore dix</button>
+          <a class="btn ghost" href="#/entrainement">Une autre épreuve</a>
+        </div>
+      </section>`;
+      $('#encore').onclick = () => hskEntrainement(quoi);
+      return;
+    }
+
+    const p = pose[i];
+    const entete = `
+    <div class="hsk-barre">
+      <a class="retour" href="#/entrainement">← Les épreuves</a>
+      <span class="pastille" lang="zh-CN">${e.nom} <b>HSK ${niv}</b></span>
+      <span class="pastille">${i + 1} / ${pose.length} · ${bons} ✓</span>
+    </div>
+    <div class="jauge fine"><i style="width:${Math.round((i / pose.length) * 100)}%"></i></div>`;
+
+    const corriger = (juste, donne) => {
+      if (juste) bons++;
+      $('#suite').hidden = false;
+      $('#suite').innerHTML = `
+        <p class="${juste ? 'bon' : 'mauvais'}">${juste ? '✓ Juste !' : '✗ Pas tout à fait.'}</p>
+        <p class="center">${esc(p.corrige)}</p>
+        ${p.say || p.hz ? `<div class="row centre">${sayBtn(p.say || p.hz, '🔊 Réécouter')}</div>` : ''}
+        <button class="btn" id="suivant">${i + 1 >= pose.length ? 'Voir le résultat' : 'Suivant'}</button>`;
+      $('#suivant').onclick = () => { i++; afficher(); };
+      onKey((ev) => { if (ev.key === 'Enter') { ev.preventDefault(); $('#suivant')?.click(); } });
+    };
+
+    if (p.kind === 'ordre') {
+      let melange = shuffle(p.bouts.map((t, n) => ({ t, n })));
+      if (melange.every((m, n) => m.n === n)) melange = melange.reverse();
+      const choisis = [];
+      app.innerHTML = `${entete}
+      <section class="card">
+        <small class="carte-genre">${esc(p.type)}</small>
+        <p class="sub">${esc(p.consigne)}</p>
+        ${p.indice ? `<p class="carte-q">${esc(p.indice)}</p>` : ''}
+        <div class="ordre-ligne${p.phrases ? ' phrases' : ''}" id="ordreLigne"></div>
+        <div class="ordre-bouts${p.phrases ? ' phrases' : ''}" id="ordreBouts"></div>
+        <button class="btn" id="ordreOk" disabled>Vérifier</button>
+        <div class="quiz-suite" id="suite" hidden></div>
+      </section>`;
+      const dessiner = () => {
+        $('#ordreLigne').innerHTML = choisis.length
+          ? choisis.map((c, n) => `<button class="ordre-bout pris" data-pris="${n}" lang="zh-CN">${esc(c.t)}</button>`).join('')
+          : `<span class="sub">Touche ${p.phrases ? 'les phrases' : 'les mots'} dans l’ordre.</span>`;
+        $('#ordreBouts').innerHTML = melange.map((m, n) => `<button class="ordre-bout" data-bout="${n}" ${choisis.includes(m) ? 'hidden' : ''} lang="zh-CN">${esc(m.t)}</button>`).join('');
+        $('#ordreOk').disabled = choisis.length !== p.bouts.length;
+        $$('[data-bout]').forEach((b) => (b.onclick = () => { choisis.push(melange[+b.dataset.bout]); dessiner(); }));
+        $$('[data-pris]').forEach((b) => (b.onclick = () => { choisis.splice(+b.dataset.pris, 1); dessiner(); }));
+      };
+      dessiner();
+      $('#ordreOk').onclick = () => {
+        const donne = choisis.map((c) => c.t).join('');
+        $$('.ordre-bout').forEach((b) => (b.disabled = true));
+        $('#ordreOk').hidden = true;
+        corriger(donne === p.bonne, donne);
+      };
+      return;
+    }
+
+    app.innerHTML = `${entete}
+    <section class="card quiz">
+      <small class="carte-genre">${esc(p.type)}</small>
+      <p class="sub">${esc(p.consigne)}</p>
+      ${p.muet ? '<p class="hsk-haut-parleur">🔊</p>' : ''}
+      ${p.hz ? `<div class="center">${HZ(p.hz, 'moyen')}</div>` : ''}
+      ${p.sous ? `<p class="sub center">${esc(p.sous)}</p>` : ''}
+      ${p.ecrit ? `<p class="carte-q">${esc(p.ecrit)}</p>` : ''}
+      <div class="opts">
+        ${p.opts.map((o, n) => `<button class="opt" data-o="${esc(o)}"><b>${n + 1}</b><span class="${p.chinois ? 'hz moyen' : ''}" ${p.chinois ? 'lang="zh-CN"' : ''}>${esc(o)}</span></button>`).join('')}
+      </div>
+      <div class="quiz-suite" id="suite" hidden></div>
+    </section>`;
+    if (p.auto) later(() => (p.say2 ? speak(p.say).then(() => speak(p.say2)) : speak(p.say)), 400);
+    $$('.opt').forEach((b) => (b.onclick = () => {
+      const juste = b.dataset.o === p.bonne;
+      $$('.opt').forEach((x) => {
+        x.disabled = true;
+        if (x.dataset.o === p.bonne) x.classList.add('juste');
+        else if (x === b) x.classList.add('faux');
+      });
+      if (p.mot) noter(p.mot, juste);
+      corriger(juste, b.dataset.o);
+    }));
+    onKey((ev) => { const n = +ev.key; if (n >= 1 && n <= p.opts.length) $$('.opt')[n - 1]?.click(); });
+  };
+
+  afficher();
+}
+routes.entrainement = hskEntrainement;
