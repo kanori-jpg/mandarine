@@ -26,6 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
+| **Le roman** | *Plein sud* 一路向南 : un seul récit en 24 chapitres et 284 phrases, du niveau des premières histoires au vrai chinois. Un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
@@ -48,6 +49,7 @@ style.css       tout le style, 12 thèmes (couleurs + couleurs de décor) + mode
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 65 histoires, les 7 feuilletons et les mots de tous les jours (contenu seul)
+roman.js        le roman : ses 4 parties et ses 24 chapitres (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
@@ -55,7 +57,7 @@ app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
 tracer.js       le tracé animé des caractères et l'écriture au doigt
-lire.js         les histoires, le feuilleton, les documents, la page « Chercher »
+lire.js         les histoires, les feuilletons, le roman, les documents, « Chercher »
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
@@ -265,6 +267,78 @@ HISTOIRES.forEach((h) => { const d = dicoHistoire(h.mots);
 
 Les mots sans glose s'affichent déjà en gris pâle dans la page, mais cette liste montre en plus
 les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « huit, douze ».
+
+## Le roman
+
+**《一路向南》 — *Plein sud*.** Vingt-quatre chapitres, 284 phrases, un seul récit. Février :
+le grand-père de Chen Mo meurt à Harbin et laisse une boîte en bois fermée à clé, une adresse
+à Chengdu et quatre caractères, 亲自送到 — à remettre en mains propres. Dedans, un manuel de
+CP emprunté en 1958 et jamais rendu. Deux mille six cents kilomètres de trains pour le
+rapporter à une institutrice de quatre-vingt-quatorze ans qui ne voit plus.
+
+Ce n'est pas un huitième feuilleton. Un épisode se lit en dix phrases et se suffit ; un roman
+se lit sur des semaines, et il lui fallait sa page : `#/roman` la liste, `#/roman/7` le
+chapitre. Les quatre parties (`ROMAN.parties`) coupent les vingt-quatre en morceaux lisibles,
+et comme la grammaire avec ses familles, un chapitre qu'aucune partie ne couvre tombe sous
+« La suite » plutôt que de disparaître.
+
+| partie | chapitres | niveau | où l'on est |
+| --- | --- | --- | --- |
+| Le Nord 北方 | 1 à 4 | 1 | Harbin, la boîte, le billet |
+| Le train 火车 | 5 à 10 | 2 | Pékin, la nuit, ce qu'il y a dans la boîte |
+| La descente 南下 | 11 à 17 | 3 | Jinan, Nankin, Wuhan, et 1958 |
+| Chengdu 成都 | 18 à 24 | 4 | l'adresse rasée, le comité de quartier, les six étages |
+
+**Le dictionnaire grossit au lieu de repartir de zéro.** C'est la vraie différence avec les
+feuilletons. Là-bas, un mot glosé à l'épisode 1 et repris à l'épisode 4 se cassait en
+caractères : il fallait le recopier dans `MOTS_COURANTS`. Ici, le chapitre *n* est lu avec ses
+propres mots **plus ceux de tous les chapitres d'avant** :
+
+```js
+const dicoChapitre = (c) => dicoHistoire(
+  c.mots,
+  ROMAN.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
+);
+```
+
+Le second argument de `dicoHistoire` est nouveau : c'est un *fond*, qui comble les trous comme
+`MOTS_COURANTS` sans marquer les mots comme neufs. Seuls les mots du chapitre courant sont
+signalés et listés sous « Les mots nouveaux » ; les autres restent cliquables dans le texte,
+discrètement. Rien à recopier, donc — en échange, une règle : **un mot se glose au chapitre où
+il paraît pour la première fois, jamais plus tard**, sinon il s'affiche en gris pâle dans les
+chapitres d'avant.
+
+Deuxième effet, utile : comme les mots du chapitre passent **par-dessus** le fond mais que le
+fond ne passe pas par-dessus le vocabulaire du site, un chapitre peut redonner un caractère
+que le site connaît déjà, dans sa lecture à lui, sans rien changer ailleurs. C'est ce qui
+permet 行 *háng* « ligne de texte » au chapitre 10 alors que le site enseigne 行 *xíng*
+« ça convient », 还 *huán* « rendre » là où le site a 还 *hái* « encore », 空 *kōng* « se
+vider » là où le site a 空 *kòng* « temps libre ». Six gloses du roman sont dans ce cas, et
+elles ne valent que dans leur chapitre.
+
+**Relire le roman** : `outils/` n'a pas de script pour ça, mais la console suffit.
+
+```js
+ROMAN.chapitres.forEach((c) => { const d = dicoChapitre(c);
+  c.texte.forEach((p) => console.log(c.n, decouper(p.hz, d).map((m) => m.t).join('|'))); });
+```
+
+Trois choses à y chercher : un caractère seul là où il devrait y avoir un mot (il est déjà en
+gris pâle dans la page), un nombre coupé en deux — 六十八 rendu 六十|八 se lit « soixante,
+huit », et c'est pour ça que les nombres composés du roman sont allés dans `MOTS_COURANTS` —
+et un mot glosé trop tard. Les trois ont été passés chapitre par chapitre : il reste zéro mot
+sans glose et zéro nombre coupé sur les 284 phrases.
+
+**Dans le parcours.** Les vingt-quatre chapitres sont semés le long des leçons comme les
+histoires et les documents, dans leur ordre à eux : le chapitre 1 tombe au centième du chemin
+et le 24 à la fin, et vingt-quatre des quarante contrôles de palier peuvent tirer une de leurs
+phrases. Le parcours compte 439 étapes au lieu de 413.
+
+**Le signet.** `S.romanOu` retient le dernier chapitre ouvert, `S.roman` ce qui est lu
+(+8 XP la première fois, comme une histoire). Le bouton de la page renvoie au dernier chapitre
+ouvert s'il n'est pas fini, sinon au premier pas encore lu — et il dit où il mène, ce qui
+n'est pas un détail : un bouton qui annonce « Commencer le chapitre 1 » et ouvre le 9 est
+pire que pas de bouton.
 
 ## Dans la vraie vie
 
@@ -604,25 +678,25 @@ passent par `outils/sons.py` comme le reste, et chaque exemple neuf fabrique un 
 ### Mon parcours
 
 Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, cent points de
-grammaire, soixante-cinq histoires (plus les quarante-deux épisodes des sept feuilletons),
-dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
+grammaire, les vingt-quatre chapitres du roman, soixante-cinq histoires (plus les
+quarante-deux épisodes des sept feuilletons), dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-413 en tout.
+439 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les
 leçons : on ne fait jamais dix dialogues d'affilée. Ajouter une histoire ou un point de
 grammaire suffit à le replacer tout seul, il n'y a aucun ordre écrit à la main.
 
-**Les lectures s'étalent par proportion, pas index par index.** Histoires, documents et
-écoutes forment une seule file avant d'être semés. Tant que les trois listes avaient à
+**Les lectures s'étalent par proportion, pas index par index.** Histoires, chapitres du
+roman, documents et écoutes forment une seule file avant d'être semés. Tant que les trois listes avaient à
 peu près la même longueur, les mêler un par un suffisait ; avec soixante et onze
 histoires pour dix-sept documents, le dernier document tombait aux deux cinquièmes du
 chemin et toute la fin n'était plus que des histoires. Chaque liste reçoit donc un rang
 entre 0 et 1 — `(k + 0.5) / liste.length` — et la file est triée là-dessus : les
-documents vont maintenant de 3 % à 97 % du parcours, et les trois paliers d'écoute
-tombent au sixième, à la moitié et aux cinq sixièmes. **C'est à revoir chaque fois qu'une
+documents vont maintenant de 3 % à 97 % du parcours, les chapitres du roman de 1 % à 98 %,
+et les trois paliers d'écoute tombent au sixième, à la moitié et aux cinq sixièmes. **C'est à revoir chaque fois qu'une
 des trois listes grossit beaucoup plus vite que les autres** : la façon de mesurer est
 d'ouvrir le site et de demander la position de chaque type.
 
@@ -630,12 +704,12 @@ d'ouvrir le site et de demander la position de chaque type.
 const e = etapesParcours();
 const ou = (t) => e.map((x, i) => (x.type === t ? Math.round((i / e.length) * 100) : null))
   .filter((x) => x !== null);
-console.log(ou('document'), ou('ecoute'));
+console.log(ou('document'), ou('chapitre'), ou('ecoute'));
 ```
 
 **Rien de neuf n'est enregistré**, sauf les contrôles. L'état d'une étape se lit dans ce
-qui existe déjà : `S.lecons`, `S.cards`, `S.gramVues`, `S.histoires`, `S.docs`,
-`S.annonces`. Donc ce qui est fait ailleurs dans le site compte dans le parcours, et
+qui existe déjà : `S.lecons`, `S.cards`, `S.gramVues`, `S.histoires`, `S.roman`,
+`S.docs`, `S.annonces`. Donc ce qui est fait ailleurs dans le site compte dans le parcours, et
 inversement — c'est ce qui empêche le parcours de devenir un deuxième site parallèle.
 Seul `S.paliers[n] = { best, reussi, date }` lui appartient.
 

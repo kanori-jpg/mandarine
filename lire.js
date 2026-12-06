@@ -6,11 +6,14 @@
    (quatre caractères, puis trois, puis deux, puis un) parmi le vocabulaire du site et les mots
    nouveaux de l'histoire. Toucher un mot ouvre la barre du bas : pinyin, sens, son, tracé. */
 
-const dicoHistoire = (extra) => {
+const dicoHistoire = (extra, fond) => {
   const m = new Map();
   WORDS.forEach((w) => { if (!m.has(w.hz)) m.set(w.hz, { py: w.py, fr: w.fr }); });
   // Les mots de tous les jours ne comblent que les trous : le vocabulaire du site passe avant
   MOTS_COURANTS.forEach(([hz, py, fr]) => { if (!m.has(hz)) m.set(hz, { py, fr }); });
+  // Le fond : des mots déjà présentés ailleurs (les chapitres d'avant, pour le roman). Ils
+  // comblent les trous comme les mots courants, sans être signalés comme nouveaux.
+  (fond || []).forEach(([hz, py, fr]) => { if (!m.has(hz)) m.set(hz, { py, fr }); });
   (extra || []).forEach(([hz, py, fr]) => m.set(hz, { py, fr, neuf: true }));
   return m;
 };
@@ -271,6 +274,178 @@ function montrerMot(hz, dico) {
   barre.hidden = false;
   speak(hz);
 }
+
+/* ============ Le roman ============
+   Vingt-quatre chapitres d'un seul récit. Le lecteur est celui des histoires — découpage en
+   mots, barre du mot touché, tout écouter — mais la page est à lui : les chapitres se lisent
+   dans l'ordre, un signet ramène où l'on s'est arrêté, et le dictionnaire grossit de chapitre
+   en chapitre au lieu de repartir de zéro. */
+
+const chapitreDe = (n) => ROMAN.chapitres.find((c) => String(c.n) === String(n));
+const chapLu = (c) => !!(S.roman[c.n] || {}).lu;
+// Le dictionnaire d'un chapitre : ses mots nouveaux par-dessus, et en fond ceux de tous les
+// chapitres d'avant. Un mot présenté au chapitre 3 reste lisible au chapitre 19.
+const dicoChapitre = (c) => dicoHistoire(
+  c.mots,
+  ROMAN.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
+);
+
+/* Les chapitres coupés en parties. Un chapitre qu'aucune partie ne couvre n'est pas perdu :
+   il finit sous « La suite », pour qu'un chapitre ajouté sans toucher aux bornes se voie. */
+function partiesRoman() {
+  const parts = ROMAN.parties
+    .map(([titre, zh, de, a]) => [titre, zh, ROMAN.chapitres.filter((c) => c.n >= de && c.n <= a)])
+    .filter(([, , cs]) => cs.length);
+  const dedans = new Set(parts.reduce((t, [, , cs]) => t.concat(cs.map((c) => c.n)), []));
+  const reste = ROMAN.chapitres.filter((c) => !dedans.has(c.n));
+  if (reste.length) parts.push(['La suite', '后面', reste]);
+  return parts;
+}
+
+/* ============ La page du roman ============ */
+function listeRoman() {
+  const lus = ROMAN.chapitres.filter(chapLu).length;
+  const total = ROMAN.chapitres.length;
+  const phrases = ROMAN.chapitres.reduce((t, c) => t + c.texte.length, 0);
+  // Le signet : le dernier chapitre ouvert s'il n'est pas fini, sinon le premier pas encore lu
+  const ouvert = chapitreDe(S.romanOu);
+  const signet = (ouvert && !chapLu(ouvert) && ouvert) || ROMAN.chapitres.find((c) => !chapLu(c)) || ROMAN.chapitres[total - 1];
+  app.innerHTML = `
+  <h2>Le roman <span lang="zh-CN" class="h2-zh">长篇</span></h2>
+  <p class="sub">Un seul récit, ${total} chapitres, ${phrases} phrases. Il commence au niveau des toutes premières histoires et finit en vrai chinois : les chapitres se lisent dans l’ordre, et chaque mot présenté reste expliqué jusqu’au bout du livre.</p>
+  <section class="card roman-tete">
+    <h3>${esc(ROMAN.titre)}</h3>
+    <p class="hz moyen" lang="zh-CN">${esc(ROMAN.zh)}</p>
+    ${PY(ROMAN.py)}
+    <p class="roman-resume">${esc(ROMAN.resume)}</p>
+    <p class="sub">${lus} / ${total} chapitre${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} · +8 XP la première fois</p>
+    <div class="jauge"><i style="width:${Math.round((lus / total) * 100)}%"></i></div>
+    <div class="row centre mt"><a class="btn" href="#/roman/${signet.n}">${signet.n === 1 && !lus ? '▶ Commencer le chapitre 1' : `▶ Reprendre au chapitre ${signet.n}`}</a></div>
+  </section>
+  ${partiesRoman().map(([titre, zh, cs]) => {
+    const faits = cs.filter(chapLu).length;
+    return `<h3 class="mt">${esc(titre)} <span lang="zh-CN" class="h2-zh">${esc(zh)}</span></h3>
+    <p class="sub">Chapitres ${cs[0].n} à ${cs[cs.length - 1].n} · ${faits} / ${cs.length} lus · ${NIVEAUX[cs[0].niveau]}</p>
+    <ol class="ep-liste">
+      ${cs.map((c) => `<li><a class="ep-case${chapLu(c) ? ' lue' : ''}" href="#/roman/${c.n}">
+        <span class="ep-n">${c.n}</span>
+        <span class="hist-txt">
+          <b>${esc(c.titre)}</b>
+          <span class="hz" lang="zh-CN">${esc(c.zh)}</span> ${PY(c.py)}
+          <small>${esc(c.resume)}</small>
+          <small class="hist-meta">${NIVEAUX[c.niveau]} · ${c.texte.length} phrases${chapLu(c) ? ' · ✅ lu' : ''}</small>
+        </span>
+      </a></li>`).join('')}
+    </ol>`;
+  }).join('')}`;
+}
+
+/* ============ Le lecteur d'un chapitre ============ */
+function chapitreRoman(n) {
+  const c = chapitreDe(n);
+  if (!c) { location.hash = '#/roman'; return; }
+  const dico = dicoChapitre(c);
+  const etat = S.roman[c.n] || (S.roman[c.n] = {});
+  // Le signet suit la lecture : rouvrir le roman ramène ici
+  S.romanOu = c.n; save();
+  const partie = partiesRoman().find(([, , cs]) => cs.includes(c));
+  const avant = chapitreDe(c.n - 1);
+  const apres = chapitreDe(c.n + 1);
+  const vus = ROMAN.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t + x.mots.length, 0);
+  app.innerHTML = `
+  <a class="retour" href="#/roman">← Le roman</a>
+  <section class="card hist-tete">
+    <p class="ep-band">📖 ${esc(ROMAN.titre)} · chapitre ${c.n} sur ${ROMAN.chapitres.length}${partie ? ` · ${esc(partie[0])}` : ''}</p>
+    <h2>${esc(c.titre)}</h2>
+    <p class="hz moyen" lang="zh-CN">${esc(c.zh)}</p>
+    ${PY(c.py)}
+    <p class="sub">${NIVEAUX[c.niveau]} · ${c.texte.length} phrases · ${c.mots.length} mots nouveaux${vus ? ` · ${vus} déjà présentés` : ''}</p>
+    <div class="row centre">
+      <button class="btn ghost petit${S.histPy ? ' on' : ''}" id="hPy">拼 Pinyin</button>
+      <button class="btn ghost petit${S.histFr ? ' on' : ''}" id="hFr">FR Traduction</button>
+      <button class="btn petit" id="hTout">▶ Tout écouter</button>
+    </div>
+  </section>
+
+  <section class="card mt hist-texte" id="hTexte">
+    ${c.texte.map((ph, i) => `<div class="hist-ph" data-n="${i}">
+      <button class="say hist-say" data-say="${esc(ph.hz)}" title="Écouter">🔊</button>
+      <div class="hist-corps">
+        <p class="hz hist-hz" lang="zh-CN">${phraseEnMots(ph.hz, dico)}</p>
+        <p class="hist-py">${PY(ph.py)}</p>
+        <p class="hist-fr">${esc(ph.fr)}</p>
+      </div>
+    </div>`).join('')}
+  </section>
+
+  <section class="card mt">
+    <h3>Les mots nouveaux</h3>
+    <p class="sub">Ceux de ce chapitre. Les mots des chapitres d’avant restent cliquables dans le texte.</p>
+    <div class="dico">
+      ${c.mots.map(([hz, py, fr]) => `<button class="dico-case" data-mot="${esc(hz)}">${HZ(hz, '', py)}${PY(py)}<b>${esc(fr)}</b></button>`).join('')}
+    </div>
+    <div class="row centre mt"><button class="btn ghost petit" id="hCartes">➕ Tous dans mes cartes</button></div>
+  </section>
+
+  <section class="card mt" id="hQuestion">
+    <h3>Tu as bien suivi ?</h3>
+    <p>${esc(c.question.q)}</p>
+    <div class="choix">${c.question.choix.map((x, i) => `<button class="btn ghost" data-choix="${i}">${esc(x)}</button>`).join('')}</div>
+    <p class="hist-verdict" id="hVerdict"></p>
+  </section>
+
+  <div class="row centre mt">
+    ${avant ? `<a class="btn ghost petit" href="#/roman/${avant.n}">← Chapitre ${avant.n}</a>` : ''}
+    ${apres ? `<a class="btn petit" href="#/roman/${apres.n}">Chapitre ${apres.n} : ${esc(apres.titre)} →</a>` : '<a class="btn petit" href="#/roman">Fin du roman · retour à la liste</a>'}
+  </div>
+  ${barreMot()}`;
+
+  const texte = $('#hTexte');
+  const majAffichage = () => {
+    texte.classList.toggle('sans-py', !S.histPy);
+    texte.classList.toggle('sans-fr', !S.histFr);
+    $('#hPy').classList.toggle('on', S.histPy);
+    $('#hFr').classList.toggle('on', S.histFr);
+  };
+  majAffichage();
+  $('#hPy').onclick = () => { S.histPy = !S.histPy; save(); majAffichage(); };
+  $('#hFr').onclick = () => { S.histFr = !S.histFr; save(); majAffichage(); };
+
+  $$('.hist-ph').forEach((ph) => {
+    ph.addEventListener('click', (e) => {
+      if (e.target.closest('.mot, .say')) return;
+      ph.classList.toggle('ouverte');
+    });
+  });
+
+  dicoCourant = dico;
+
+  $('#hTout').onclick = () => lireTout(c, $('#hTout'));
+  $('#hCartes').onclick = () => {
+    const neufs = c.mots.filter((m) => !WORDS.some((w) => w.hz === m[0]));
+    neufs.forEach(ajouterMesMots);
+    toast(neufs.length ? `${neufs.length} mot${neufs.length > 1 ? 's' : ''} ajouté${neufs.length > 1 ? 's' : ''} à tes cartes.` : 'Ils y sont déjà tous.');
+    majRail();
+  };
+
+  const verdict = $('#hVerdict');
+  $$('[data-choix]').forEach((b) => (b.onclick = () => {
+    const bon = Number(b.dataset.choix) === c.question.bonne;
+    $$('[data-choix]').forEach((x) => { x.disabled = true; x.classList.toggle('juste', Number(x.dataset.choix) === c.question.bonne); });
+    b.classList.toggle('faux', !bon);
+    if (bon && !etat.lu) {
+      etat.lu = true; etat.date = dayKey(); save(); addXP(8); confetti(); verifierBadges();
+      verdict.innerHTML = `✅ C’est ça — chapitre ${c.n} lu ! <b>+8 XP</b>`;
+    } else {
+      verdict.textContent = bon ? '✅ C’est ça.' : '❌ Pas tout à fait — relis la phrase qui en parle.';
+    }
+    verdict.className = 'hist-verdict ' + (bon ? 'bon' : 'faux');
+  }));
+}
+
+// Une seule route pour les deux pages : #/roman la liste, #/roman/7 le chapitre. Le rail n'a
+// donc rien à traduire — la vue s'appelle « roman » dans les deux cas.
+routes.roman = (n) => (n === undefined ? listeRoman() : chapitreRoman(n));
 
 /* ============ Dans la vraie vie : les documents ============
    Même machinerie que les histoires (découpage en mots, barre du mot touché, tout écouter),

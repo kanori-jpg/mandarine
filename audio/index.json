@@ -69,14 +69,39 @@
   "f": "zh/7036eadf884b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“一九六零年他十二岁，一个人上了火车。”": {
+  "essai": 0,
+  "f": "zh/a69d3cb96862.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“一张都没有？”": {
+  "essai": 0,
+  "f": "zh/f633980bbb5e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“万一他哪天想起来了呢。”": {
   "essai": 0,
   "f": "zh/332f8af0027a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“上面写着：出生地，四川成都。”": {
+  "essai": 0,
+  "f": "zh/505993808bbd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“不好不坏。”他说。": {
   "essai": 0,
   "f": "zh/1d811bccbd73.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“不是。”我说。“是一本书。”": {
+  "essai": 0,
+  "f": "zh/51f3182327f3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“不知道。”": {
+  "essai": 0,
+  "f": "zh/2195ee672eb1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“不说，不等于忘了。”": {
@@ -87,6 +112,26 @@
  "“东西太多了。”她说。": {
   "essai": 0,
   "f": "zh/f252d064334b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“也不知道。”": {
+  "essai": 0,
+  "f": "zh/fcc72e701234.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“书是谁的？”她问。": {
+  "essai": 0,
+  "f": "zh/9bae6e33416e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“今天他来了。书你拿回去，念完它。”": {
+  "essai": 0,
+  "f": "zh/da50845ed5c9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“今天到的。”": {
+  "essai": 0,
+  "f": "zh/a9601b3b72b5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“今天怎么样？”她问。": {
@@ -104,9 +149,29 @@
   "f": "zh/36b5e8f2e4ac.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“他只学到这儿。”": {
+  "essai": 0,
+  "f": "zh/9e99d64a5faf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“他说了一辈子。”妈妈说。": {
+  "essai": 0,
+  "f": "zh/4b4454cc6d49.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“他说过他是东北人。”我说。": {
+  "essai": 0,
+  "f": "zh/b7737acaded2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“他说这里的面像他妈妈做的。”": {
   "essai": 0,
   "f": "zh/d52872bc0f64.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“以前这里有个小学吗？”": {
+  "essai": 0,
+  "f": "zh/e28ca4221c15.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“你们这边太阳好。”他说，好像这就够了。": {
@@ -124,6 +189,16 @@
   "f": "zh/186733762cec.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“你爷爷从来没说过成都。”": {
+  "essai": 0,
+  "f": "zh/dcae5ea17a04.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“你爷爷欠我的不是一本书。书我早忘了。”": {
+  "essai": 0,
+  "f": "zh/397abdbec8e0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“儿子不知道，你也别担心。”": {
   "essai": 0,
   "f": "zh/d51c7c71c4c9.mp3",
@@ -132,6 +207,11 @@
  "“十一点还在上班的人，总该有人回一句。”": {
   "essai": 0,
   "f": "zh/4b3fbede4206.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“去成都。”我说。“南京只是路过。”": {
+  "essai": 0,
+  "f": "zh/81689f91bd1a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“又加班？”林姐问。": {
@@ -154,9 +234,19 @@
   "f": "zh/b716613aa6aa.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“可是我记得。”": {
+  "essai": 0,
+  "f": "zh/d1d8223d3e8a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“后来他去了南方，再也没回来。”": {
   "essai": 0,
   "f": "zh/cf3b3c0a5c8e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“后面的事，他从来不说。”": {
+  "essai": 0,
+  "f": "zh/99e4192494bf.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“天花板修好了吗？”老人问。“早就好了。”陈先生说。": {
@@ -164,9 +254,24 @@
   "f": "zh/5ddea1186a3f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“她还在。”": {
+  "essai": 0,
+  "f": "zh/65bf939180ce.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“妈，这个月我回不去了，对不起。”": {
   "essai": 0,
   "f": "zh/a5e662af2064.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“学校还在吗？”": {
+  "essai": 0,
+  "f": "zh/476e2b8168b2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“寄过去不行吗？”": {
+  "essai": 0,
+  "f": "zh/371fd7ba36b5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“屋顶是大家的，不是他一个人的。”": {
@@ -174,9 +279,24 @@
   "f": "zh/102ba2ce647e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“工作？”“不是。”": {
+  "essai": 0,
+  "f": "zh/dc4476a6f815.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“您好，”我说，“您住几楼？”": {
   "essai": 0,
   "f": "zh/1502fb5e038d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“成都。”": {
+  "essai": 0,
+  "f": "zh/6aa2fe88ed84.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“成都远啊。做生意？”": {
+  "essai": 0,
+  "f": "zh/b450d47936b0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“我从第一句就知道。”她回。": {
@@ -187,6 +307,16 @@
  "“我儿子从来不说对不起。”": {
   "essai": 0,
   "f": "zh/9d6b0612190d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“我写的字。”她说。“我二十一岁写的。”": {
+  "essai": 0,
+  "f": "zh/6d2fa1787205.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“我找到你爷爷的户口本了。”": {
+  "essai": 0,
+  "f": "zh/267f1c4ac251.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“我每天六点起来浇水，是为了有件事做。”": {
@@ -204,6 +334,16 @@
   "f": "zh/5eca0f6781f4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“我送回去的时候，那家人都不记得了。”": {
+  "essai": 0,
+  "f": "zh/da7684fb39ee.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“旅游？”“也不是。”": {
+  "essai": 0,
+  "f": "zh/307a5a8fe8d8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“晚上在外面的人，总得有个地方坐下。”": {
   "essai": 0,
   "f": "zh/c909b8fc2d0a.mp3",
@@ -212,6 +352,11 @@
  "“有些事，知道了也改变不了什么。”她说。": {
   "essai": 0,
   "f": "zh/dcad7ef85cf9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“有啊，红光小学。我儿子就在那儿念的。”": {
+  "essai": 0,
+  "f": "zh/9ad129c7d376.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“正因为是她的，才轮不到我们说。”妈妈回答。": {
@@ -229,6 +374,11 @@
   "f": "zh/238fca215e97.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“看火车。”我说。": {
+  "essai": 0,
+  "f": "zh/c1707cec88ca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“种菜？在我家上面种菜？”他的声音大起来了。": {
   "essai": 0,
   "f": "zh/cbf2fe9da6de.mp3",
@@ -237,6 +387,11 @@
  "“第三次的时候，我教练当着所有人说我笨。”": {
   "essai": 0,
   "f": "zh/434e643d89ce.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“红光小学二零零三年并校了。老师的名单在这儿。”": {
+  "essai": 0,
+  "f": "zh/33c6f546c13f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“老王今年八十二岁了。”": {
@@ -249,6 +404,11 @@
   "f": "zh/14213b8cd91b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“要多久？”“看你运气。”": {
+  "essai": 0,
+  "f": "zh/1c11219f3aaa.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“豆豆怕一个人在家。”": {
   "essai": 0,
   "f": "zh/e98d47c1aa80.mp3",
@@ -257,6 +417,21 @@
  "“豆豆是五楼老王的猫。”": {
   "essai": 0,
   "f": "zh/cde717412eb2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“过年，你自己看。”": {
+  "essai": 0,
+  "f": "zh/e6dd9dfcb5c6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“这是什么时候写的？”她问。": {
+  "essai": 0,
+  "f": "zh/30cf616301a3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“进来吧。她在窗边。”": {
+  "essai": 0,
+  "f": "zh/7b2ff9d28778.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "“那些年，谁也不敢多问。”": {
@@ -284,6 +459,11 @@
   "f": "zh/8f1ed9382d74.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "“那我去一趟。”我说。": {
+  "essai": 0,
+  "f": "zh/633b9f569b06.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "“那时候我想，要是有一家店开着就好了。”": {
   "essai": 0,
   "f": "zh/be45290501f4.mp3",
@@ -297,6 +477,11 @@
  "“骂人不能让人学会开车。”他说。": {
   "essai": 0,
   "f": "zh/eca5bd1a380d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "“骨灰盒？”她小声问。": {
+  "essai": 0,
+  "f": "zh/3d29133878e2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一": {
@@ -349,9 +534,19 @@
   "f": "zh/8e8c8ce02cbb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "一个十岁的孩子借了书，还没看完就走了。": {
+  "essai": 0,
+  "f": "zh/1cbf18e8f288.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "一个同学给我一把伞。": {
   "essai": 0,
   "f": "zh/e4b33e3e6d79.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一个女人问我：“你也去南京吗？”": {
+  "essai": 0,
+  "f": "zh/1a3c9377563a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一个小时吧，别迟到。": {
@@ -379,9 +574,19 @@
   "f": "zh/cc9626edec63.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "一个木盒子": {
+  "essai": 0,
+  "f": "zh/9848270d4e0d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "一个电话": {
   "essai": 0,
   "f": "zh/27033dbd4ea0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一个电话号码": {
+  "essai": 0,
+  "f": "zh/3f6ad9b28f50.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一个老人坐在门口，手里拿着蒲扇。": {
@@ -404,6 +609,16 @@
   "f": "zh/1134351784f3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "一九五八": {
+  "essai": 0,
+  "f": "zh/165cdaed2994.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一九五八年，他十岁。": {
+  "essai": 0,
+  "f": "zh/98678646fe9b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "一九八七": {
   "essai": 0,
   "f": "zh/ecf9f398c1fa.mp3",
@@ -417,6 +632,16 @@
  "一九六三": {
   "essai": 0,
   "f": "zh/7519f40f1a69.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一九六零": {
+  "essai": 0,
+  "f": "zh/f01831fe9b60.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一九六零年，爷爷也过了这条江。": {
+  "essai": 0,
+  "f": "zh/7fe01455c93c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一些": {
@@ -467,6 +692,11 @@
  "一双鞋": {
   "essai": 0,
   "f": "zh/4dd8defffe57.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一口气": {
+  "essai": 0,
+  "f": "zh/6f79f365edd2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一句话走过三个人，意思就反过来了。": {
@@ -539,6 +769,11 @@
   "f": "zh/96f86af269e1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "一张床，一个桌子，几件衣服。": {
+  "essai": 0,
+  "f": "zh/7c03d11a8ff4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "一张月饼的照片": {
   "essai": 0,
   "f": "zh/879b985c7324.mp3",
@@ -557,6 +792,11 @@
  "一本书": {
   "essai": 0,
   "f": "zh/5e7184b72c5d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一本小学一年级的课本。": {
+  "essai": 0,
+  "f": "zh/e71f366af9d1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一条路": {
@@ -634,6 +874,11 @@
   "f": "zh/4d1d39014d04.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "一碗面": {
+  "essai": 0,
+  "f": "zh/7795e2d22a76.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "一群老头儿，几十年的朋友了。": {
   "essai": 0,
   "f": "zh/07630c0f582b.mp3",
@@ -657,6 +902,11 @@
  "一路": {
   "essai": 0,
   "f": "zh/0da9ad3d8bdc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "一路向南": {
+  "essai": 0,
+  "f": "zh/d06dc2dcd810.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "一辆车": {
@@ -687,6 +937,11 @@
  "七十三": {
   "essai": 0,
   "f": "zh/ef3d175d4efe.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "七十八": {
+  "essai": 0,
+  "f": "zh/8e8d81f679f8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "七号不见了": {
@@ -799,6 +1054,11 @@
   "f": "zh/2869a5cbd911.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "三十六": {
+  "essai": 0,
+  "f": "zh/62774e84a6c4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "三十六号，两位，您的桌子好了，请到前台。": {
   "essai": 0,
   "f": "zh/eaa79683e4cb.mp3",
@@ -822,6 +1082,11 @@
  "三天里，他们什么也没要求，只是看着我。": {
   "essai": 0,
   "f": "zh/14d2c0ce7fa5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "三层有人在炒菜，味道很香，辣的。": {
+  "essai": 0,
+  "f": "zh/04d114e53d2b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "三岁了，上幼儿园。": {
@@ -974,6 +1239,11 @@
   "f": "zh/b14f40fdff0e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "上车十分钟，他就认识了半个车厢的人。": {
+  "essai": 0,
+  "f": "zh/20ef63846bf7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "上车吧。走高速吗？": {
   "essai": 0,
   "f": "zh/763aabf363f0.mp3",
@@ -987,6 +1257,11 @@
  "上面": {
   "essai": 0,
   "f": "zh/ea8f9dc2e695.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "上面写着一个地址。": {
+  "essai": 0,
+  "f": "zh/5bccaa14a2aa.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "上面写着四个字：“今天加油”。": {
@@ -1027,6 +1302,11 @@
  "下一站，人民广场，可以换乘一号线和八号线。": {
   "essai": 0,
   "f": "zh/0a18b05bdb12.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "下一趟车是晚上十一点的。": {
+  "essai": 0,
+  "f": "zh/f6c7a770647f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "下午": {
@@ -1179,6 +1459,11 @@
   "f": "zh/b5bc848b3c2f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "下面还有一句：借给陈国平，看完还我。": {
+  "essai": 0,
+  "f": "zh/7fc325f8bdcc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "不": {
   "essai": 0,
   "f": "zh/8fa7401e9077.mp3",
@@ -1327,6 +1612,11 @@
  "不是所有的帮忙，都在帮人。": {
   "essai": 0,
   "f": "zh/cd4b3755d952.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "不是爷爷的字，是别人的，很好看。": {
+  "essai": 0,
+  "f": "zh/9eac775bd17b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "不是等，是先把东西做好。": {
@@ -1594,9 +1884,19 @@
   "f": "zh/6ec5e9b045ca.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "两千": {
+  "essai": 0,
+  "f": "zh/1fb520d5982f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "两千五。手续费大概二十。": {
   "essai": 0,
   "f": "zh/c146fc5e454b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "两千六百": {
+  "essai": 0,
+  "f": "zh/150e7b2c726f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "两年了，还是常常听不懂。": {
@@ -1729,6 +2029,11 @@
   "f": "zh/797b62335334.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "中午，妈妈给我打电话。": {
+  "essai": 0,
+  "f": "zh/96326880c703.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "中午，有人给我一个杯子。": {
   "essai": 0,
   "f": "zh/93f07d262f8d.mp3",
@@ -1757,6 +2062,11 @@
  "中山路": {
   "essai": 0,
   "f": "zh/d46c672cd98a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "中年": {
+  "essai": 0,
+  "f": "zh/367e2623c781.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "中文": {
@@ -1792,6 +2102,11 @@
  "中秋那天，我没有寄东西，我买了一张火车票。": {
   "essai": 0,
   "f": "zh/e3c391168d66.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "中铺": {
+  "essai": 0,
+  "f": "zh/72d64fa97756.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "中间": {
@@ -1999,6 +2314,11 @@
   "f": "zh/5171f50d0a49.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "九十四": {
+  "essai": 0,
+  "f": "zh/5404be6ffe91.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "也": {
   "essai": 0,
   "f": "zh/db73d8577b4b.mp3",
@@ -2059,9 +2379,19 @@
   "f": "zh/fe04274ceff3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "书一直在抽屉里，锁着。": {
+  "essai": 0,
+  "f": "zh/8551343b6080.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "书从地上堆到天花板，只留一条路。": {
   "essai": 0,
   "f": "zh/67c0a17d2260.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "书在我包里，用一件衣服裹着。": {
+  "essai": 0,
+  "f": "zh/094b50f4e90e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "书在桌子上。": {
@@ -2089,9 +2419,19 @@
   "f": "zh/af5badc5f752.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "书跟着他上了船，上了火车，到了零下三十度的地方。": {
+  "essai": 0,
+  "f": "zh/6c34383e4870.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "买": {
   "essai": 0,
   "f": "zh/b6c5a7139fda.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "买一张票": {
+  "essai": 0,
+  "f": "zh/22825a3c0acd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "买东西": {
@@ -2149,6 +2489,11 @@
   "f": "zh/64545f0c2fba.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "二十一": {
+  "essai": 0,
+  "f": "zh/3a9e35653017.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "二十三": {
   "essai": 0,
   "f": "zh/e781926ff0a8.mp3",
@@ -2162,6 +2507,11 @@
  "二十八": {
   "essai": 0,
   "f": "zh/3875fa149702.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "二十六": {
+  "essai": 0,
+  "f": "zh/3e45e4c5f679.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "二十分钟后，门铃响了。": {
@@ -2184,6 +2534,21 @@
   "f": "zh/34b493386812.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "二月的哈尔滨，早上零下二十度。": {
+  "essai": 0,
+  "f": "zh/5a6fbc435275.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "二月，我爷爷走了。": {
+  "essai": 0,
+  "f": "zh/8859299d9040.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "二百": {
+  "essai": 0,
+  "f": "zh/f76cbfa20182.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "二维码": {
   "essai": 0,
   "f": "zh/2d0366384fca.mp3",
@@ -2192,6 +2557,11 @@
  "二零二六年十一月二十九号": {
   "essai": 0,
   "f": "zh/dfd93b76e404.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "二零零三": {
+  "essai": 0,
+  "f": "zh/daabd812a524.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "于": {
@@ -2242,6 +2612,11 @@
  "五十": {
   "essai": 0,
   "f": "zh/1d82a145aeaf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "五十年代只有六个人，第四个是方秀英。": {
+  "essai": 0,
+  "f": "zh/b84af672753c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "五号到七号，两个晚上。": {
@@ -2379,6 +2754,11 @@
   "f": "zh/f7e0e8307078.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "亲自": {
+  "essai": 0,
+  "f": "zh/2c76c81ad6a4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "人": {
   "essai": 0,
   "f": "zh/4912771a4216.mp3",
@@ -2392,6 +2772,11 @@
  "人多也不一定是真的。": {
   "essai": 0,
   "f": "zh/25c8bcc3ad88.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "人家": {
+  "essai": 0,
+  "f": "zh/9f735a718dfb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "人很直接，想什么说什么。": {
@@ -2674,6 +3059,16 @@
   "f": "zh/3737498c0ecb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "从济南到南京，车上空了很多。": {
+  "essai": 0,
+  "f": "zh/574bce618aeb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "从第九课开始，纸是干净的，没有人用过。": {
+  "essai": 0,
+  "f": "zh/0bca2ec2b95b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "从这儿到那儿很近。": {
   "essai": 0,
   "f": "zh/e4938191d855.mp3",
@@ -2694,6 +3089,16 @@
   "f": "zh/f1ba7ff27d41.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "仓": {
+  "essai": 0,
+  "f": "zh/ed606dbfe964.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "仓库": {
+  "essai": 0,
+  "f": "zh/55914e1c50df.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "他": {
   "essai": 0,
   "f": "zh/e31b569a0f1d.mp3",
@@ -2707,6 +3112,11 @@
  "他一直在电脑上写东西，没抬过头。": {
   "essai": 0,
   "f": "zh/39066cae6d62.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他一直看着大屏幕，嘴里说着话。": {
+  "essai": 0,
+  "f": "zh/2df6bb1c937d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他一看见我就跑了。": {
@@ -2729,6 +3139,11 @@
   "f": "zh/470bde77c0f5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "他七十八岁，走得很安静。": {
+  "essai": 0,
+  "f": "zh/7b655e53172f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "他下午两点有课。": {
   "essai": 0,
   "f": "zh/8570b7b94b88.mp3",
@@ -2749,6 +3164,11 @@
   "f": "zh/df3c036322fb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "他不是忘了，他是一直记着。": {
+  "essai": 0,
+  "f": "zh/ed02578deef6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "他不是老师。": {
   "essai": 0,
   "f": "zh/97f702bf11b1.mp3",
@@ -2762,6 +3182,11 @@
  "他不肯帮忙。": {
   "essai": 0,
   "f": "zh/a00859423007.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他为什么有成都的地址？": {
+  "essai": 0,
+  "f": "zh/4814e379879d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他也不去。": {
@@ -2787,6 +3212,11 @@
  "他今年二十岁了。": {
   "essai": 0,
   "f": "zh/33f59701cfb9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他从来不说要去哪儿，只是看。": {
+  "essai": 0,
+  "f": "zh/677ff8be87fc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他以前在工厂修机器，退休快十年了。": {
@@ -2867,6 +3297,11 @@
  "他十点才起床。": {
   "essai": 0,
   "f": "zh/02a4c0ec6621.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他去广东打工，一年回一次家。": {
+  "essai": 0,
+  "f": "zh/8dd9466dd981.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他又放了一个在我的袋子里。": {
@@ -2959,9 +3394,24 @@
   "f": "zh/86cd5306f96c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "他往北走，我往南走，走的是同一条路。": {
+  "essai": 0,
+  "f": "zh/0b9f5c1b5fda.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "他很生气，可是什么也没说。": {
   "essai": 0,
   "f": "zh/49816125a642.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他念得很慢，像小学生读书。": {
+  "essai": 0,
+  "f": "zh/2359c71f9247.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他忽然在下面说：“送东西的吧？”": {
+  "essai": 0,
+  "f": "zh/90be94687a26.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他愣了一下，然后点点头。": {
@@ -3012,6 +3462,11 @@
  "他是做什么的？": {
   "essai": 0,
   "f": "zh/a623250b3cb7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他是坐船过去的，十二岁，一个人。": {
+  "essai": 0,
+  "f": "zh/0da0a8ee5646.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他是班里最高的。": {
@@ -3102,6 +3557,11 @@
  "他看了一眼，说：扎了一个钉子。": {
   "essai": 0,
   "f": "zh/0b009b4c1043.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他看了我一会儿，没有再问。": {
+  "essai": 0,
+  "f": "zh/ffe440b5a443.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他看了看我的嗓子，说不严重。": {
@@ -3232,6 +3692,11 @@
  "他说没什么大问题，让三个月后再来。": {
   "essai": 0,
   "f": "zh/dd25597fa801.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他说：“南方好，暖和。”": {
+  "essai": 0,
+  "f": "zh/23f50ad7c999.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他说：“左边是离合，中间是刹车。”": {
@@ -3377,6 +3842,16 @@
  "他连饭都没吃就走了。": {
   "essai": 0,
   "f": "zh/f0bd3cc34790.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他问我去哪儿，我说去南方。": {
+  "essai": 0,
+  "f": "zh/61a68803c743.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "他问我：“小伙子，去哪儿？”": {
+  "essai": 0,
+  "f": "zh/3ae0098fc9db.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "他问过我要不要学，我说要上大学。": {
@@ -3762,6 +4237,11 @@
  "你为什么学中文？": {
   "essai": 0,
   "f": "zh/516e2bfee9a5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "你为什么要去": {
+  "essai": 0,
+  "f": "zh/8614ac8fb9de.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "你今天怎么了？脸色不太好。": {
@@ -4254,6 +4734,11 @@
   "f": "zh/274f881f93e4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "保安": {
+  "essai": 0,
+  "f": "zh/55c4e3624c2a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "保密": {
   "essai": 0,
   "f": "zh/dcfd37969245.mp3",
@@ -4544,6 +5029,16 @@
   "f": "zh/622f3c5acb0e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "充": {
+  "essai": 0,
+  "f": "zh/890d9c705cca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "充电宝": {
+  "essai": 0,
+  "f": "zh/1d541ad45e9f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "先": {
   "essai": 0,
   "f": "zh/82d45ef2106f.mp3",
@@ -4567,6 +5062,11 @@
  "先别着急。最后一次是在哪儿？": {
   "essai": 0,
   "f": "zh/3a087a9296c7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "先到北京，然后换车。": {
+  "essai": 0,
+  "f": "zh/c5efd557dce0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "先把鸡蛋打散，放一点盐。": {
@@ -4849,6 +5349,36 @@
   "f": "zh/f846c9969dd3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "六十八": {
+  "essai": 0,
+  "f": "zh/846914f8e552.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "六十八年了。再往上走十八级台阶就到了。": {
+  "essai": 0,
+  "f": "zh/d453233888dd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "六十八年，没有人翻过这一页。": {
+  "essai": 0,
+  "f": "zh/fbbc213c05ee.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "六层楼": {
+  "essai": 0,
+  "f": "zh/a0a2722d17b3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "六层的门开着一条缝，里面有人在等。": {
+  "essai": 0,
+  "f": "zh/57c8eb51afd5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "六层，没有电梯。": {
+  "essai": 0,
+  "f": "zh/81f26f897f7f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "六岁就会了。每天放学去海里。": {
   "essai": 0,
   "f": "zh/890a09e6d1f5.mp3",
@@ -4972,6 +5502,21 @@
  "内科": {
   "essai": 0,
   "f": "zh/003253e63d95.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "册": {
+  "essai": 0,
+  "f": "zh/919c58f2af77.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "册子": {
+  "essai": 0,
+  "f": "zh/518e32196cf5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "册子上的名字按年代排的。": {
+  "essai": 0,
+  "f": "zh/f411db2e9775.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "再": {
@@ -5249,14 +5794,29 @@
   "f": "zh/b48f5ba68462.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "出来以后，我看了三遍手机，又看了三遍那张纸。": {
+  "essai": 0,
+  "f": "zh/2f3576a7379f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "出来的时候，我妈心情很好。": {
   "essai": 0,
   "f": "zh/155c22d38c66.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "出来的时候，王姐在门口，手里拿着热水瓶。": {
+  "essai": 0,
+  "f": "zh/f87edb11cc0d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "出汗": {
   "essai": 0,
   "f": "zh/b5d254cc41f6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "出生地": {
+  "essai": 0,
+  "f": "zh/199271258798.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "出示": {
@@ -5272,6 +5832,11 @@
  "出租车": {
   "essai": 0,
   "f": "zh/14534d703d56.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "出站": {
+  "essai": 0,
+  "f": "zh/c9b439d70a33.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "出门": {
@@ -5352,6 +5917,16 @@
  "刘": {
   "essai": 0,
   "f": "zh/9316369fc103.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "刘姐说了很久，一直说“对”、“是的”、“从哈尔滨”。": {
+  "essai": 0,
+  "f": "zh/cd45270b13ac.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "刘姐说：“地址我不能给你，这是规定。”": {
+  "essai": 0,
+  "f": "zh/7ee0e519a7f6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "刘教练在外面等我，什么也没说，只是点点头。": {
@@ -5529,6 +6104,11 @@
   "f": "zh/33066a221832.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "到武汉是晚上十点，天气完全变了。": {
+  "essai": 0,
+  "f": "zh/7a18d153c41a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "到达": {
   "essai": 0,
   "f": "zh/3b4ef179dcca.mp3",
@@ -5614,6 +6194,11 @@
   "f": "zh/9c61cc16a8e0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "前面八课，每个字旁边都有铅笔的小点。": {
+  "essai": 0,
+  "f": "zh/5cab3b1efce5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "前面的车亮着红灯，后面的车按喇叭。": {
   "essai": 0,
   "f": "zh/fd64610fb7dd.mp3",
@@ -5682,6 +6267,16 @@
  "办": {
   "essai": 0,
   "f": "zh/719055b5009d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "办事": {
+  "essai": 0,
+  "f": "zh/3787ca830e9f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "办事的女人五十多岁，姓刘。": {
+  "essai": 0,
+  "f": "zh/fd3b9523a7da.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "办公": {
@@ -5874,6 +6469,11 @@
   "f": "zh/7ad399c1f52c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "北京换车": {
+  "essai": 0,
+  "f": "zh/0be5bf41f75d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "北京的冬天比巴黎冷吗 ?": {
   "essai": 0,
   "f": "zh/6f2c5ff6211a.mp3",
@@ -6034,6 +6634,11 @@
   "f": "zh/724ff661ed1e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "十八": {
+  "essai": 0,
+  "f": "zh/f7724d777465.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "十六": {
   "essai": 0,
   "f": "zh/3a0bf1be1158.mp3",
@@ -6124,6 +6729,16 @@
   "f": "zh/1f8bf60f1ae1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "半夜，车厢的灯关了。": {
+  "essai": 0,
+  "f": "zh/82d337d4a36a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "半天": {
+  "essai": 0,
+  "f": "zh/3e213a8ac5be.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "半糖": {
   "essai": 0,
   "f": "zh/6aeb70b26087.mp3",
@@ -6169,6 +6784,16 @@
   "f": "zh/b1b60d51c6e3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "卖票": {
+  "essai": 0,
+  "f": "zh/94263317d718.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "卖票的女人说：“没有了，三天内都没有。”": {
+  "essai": 0,
+  "f": "zh/a5e695289993.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "卖花的人没说：有的东西，管得太多反而不好。": {
   "essai": 0,
   "f": "zh/ba1afff060c4.mp3",
@@ -6182,6 +6807,26 @@
  "南": {
   "essai": 0,
   "f": "zh/e6ac67fb746a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "南下": {
+  "essai": 0,
+  "f": "zh/8fe08b5c6918.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "南京": {
+  "essai": 0,
+  "f": "zh/0c99255d725a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "南京的桥": {
+  "essai": 0,
+  "f": "zh/e2569a155790.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "南宁": {
+  "essai": 0,
+  "f": "zh/2193a38ef281.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "南方": {
@@ -6202,6 +6847,11 @@
  "卡": {
   "essai": 0,
   "f": "zh/9419fd04b79f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "卧": {
+  "essai": 0,
+  "f": "zh/053d389ae971.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "印": {
@@ -6334,6 +6984,11 @@
   "f": "zh/7a842b7833a4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "厢": {
+  "essai": 0,
+  "f": "zh/5cb472f5ca55.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "厨": {
   "essai": 0,
   "f": "zh/b3a6c62853d8.mp3",
@@ -6362,6 +7017,11 @@
  "去年春天，我在花市买了三盆花。": {
   "essai": 0,
   "f": "zh/925e37c078d1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "去成都的车第二天早上六点开。": {
+  "essai": 0,
+  "f": "zh/917ead287f2c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "去机场坐几号线 ?": {
@@ -6649,9 +7309,19 @@
   "f": "zh/d3ea3c970262.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "只有一句：那几年，很多人离开了家。": {
+  "essai": 0,
+  "f": "zh/442bc396339b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "只有多练习，才能学好。": {
   "essai": 0,
   "f": "zh/32838379040a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "只有过道的小灯还亮着。": {
+  "essai": 0,
+  "f": "zh/4ee88892865e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "只要…就 et 只有…才": {
@@ -6789,9 +7459,19 @@
   "f": "zh/8f6e1a3d6fbb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "可是如果不打开，我永远不知道还给谁。": {
+  "essai": 0,
+  "f": "zh/fe07ebf3bb0f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "可是它每次都从楼上下来。": {
   "essai": 0,
   "f": "zh/e490647be3d0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "可是广播说，前面的线路出了问题，车要晚点。": {
+  "essai": 0,
+  "f": "zh/c16b5fa0032d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "可是往后走十分钟，就是老弄堂。": {
@@ -6849,6 +7529,11 @@
   "f": "zh/d5fce0d20c3e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "可笑": {
+  "essai": 0,
+  "f": "zh/c7031bdf2b8a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "可能": {
   "essai": 0,
   "f": "zh/21ff2332d295.mp3",
@@ -6862,6 +7547,11 @@
  "台": {
   "essai": 0,
   "f": "zh/dda4f85fa0dc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "台阶": {
+  "essai": 0,
+  "f": "zh/47d286f1a79a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "史": {
@@ -7019,6 +7709,16 @@
   "f": "zh/4f7d35d81edb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "吉": {
+  "essai": 0,
+  "f": "zh/bf3d1661e1f7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "吉林": {
+  "essai": 0,
+  "f": "zh/30bb5e8b9efd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "同": {
   "essai": 0,
   "f": "zh/0b8b919983f5.mp3",
@@ -7077,6 +7777,11 @@
  "名": {
   "essai": 0,
   "f": "zh/81d4aecdad11.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "名单": {
+  "essai": 0,
+  "f": "zh/14e33e107180.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "名字": {
@@ -7177,6 +7882,11 @@
  "后面": {
   "essai": 0,
   "f": "zh/67404b82a681.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "后面两年的事，网上写得很少。": {
+  "essai": 0,
+  "f": "zh/9b0f347da768.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "后面的学生都在笑。": {
@@ -7534,6 +8244,16 @@
   "f": "zh/3d38533298bd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "哈": {
+  "essai": 0,
+  "f": "zh/3d4edff07989.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "哈尔滨": {
+  "essai": 0,
+  "f": "zh/e813a348b70e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "响": {
   "essai": 0,
   "f": "zh/570b65ac6d1c.mp3",
@@ -7642,6 +8362,11 @@
  "商场": {
   "essai": 0,
   "f": "zh/ef59bf58fa0e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "商场的保安听见了，让我去社区居委会。": {
+  "essai": 0,
+  "f": "zh/a7cd24859c42.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "商店": {
@@ -7839,6 +8564,11 @@
   "f": "zh/fad6349b228d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "四十七": {
+  "essai": 0,
+  "f": "zh/fcbefc7d4647.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "四十二": {
   "essai": 0,
   "f": "zh/0eb291a7bc8c.mp3",
@@ -7852,6 +8582,21 @@
  "四口人": {
   "essai": 0,
   "f": "zh/964d2413a778.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "四层有一只猫坐在门口，看着我上去。": {
+  "essai": 0,
+  "f": "zh/a75d864a3bfc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "四川": {
+  "essai": 0,
+  "f": "zh/42534fc342e7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "四川话": {
+  "essai": 0,
+  "f": "zh/23384f1b10b1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "回": {
@@ -7872,6 +8617,16 @@
  "回去": {
   "essai": 0,
   "f": "zh/e51dbd3f7f4c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "回去的火车是直达的，三十六个小时。": {
+  "essai": 0,
+  "f": "zh/240c86d1430f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "回去的路上": {
+  "essai": 0,
+  "f": "zh/3a3426b0ad12.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "回头": {
@@ -8024,9 +8779,19 @@
   "f": "zh/686b703f41f3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "在南京我又要等三个小时。": {
+  "essai": 0,
+  "f": "zh/e2a524332ee3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "在咖啡馆……我想起来了，在椅子上。": {
   "essai": 0,
   "f": "zh/804512197396.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "在哈尔滨，这个钱能吃两天。": {
+  "essai": 0,
+  "f": "zh/667dae2bafc7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "在哪个窗口？": {
@@ -8072,6 +8837,21 @@
  "地址": {
   "essai": 0,
   "f": "zh/67d2d7970f4a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "地址下面有四个字：亲自送到。": {
+  "essai": 0,
+  "f": "zh/9b089798be9e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "地址不在了": {
+  "essai": 0,
+  "f": "zh/904f0f12cbd6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "地址是对的，可是那条街没有了。": {
+  "essai": 0,
+  "f": "zh/8ca17a2dba2c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "地址：幸福路18号楼3单元502": {
@@ -8157,6 +8937,11 @@
  "坐多久？": {
   "essai": 0,
   "f": "zh/ea89d204d436.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "坐火车要三天。": {
+  "essai": 0,
+  "f": "zh/ee4df0a9c6d5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "块": {
@@ -8282,6 +9067,11 @@
  "填": {
   "essai": 0,
   "f": "zh/06104647d793.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "填表": {
+  "essai": 0,
+  "f": "zh/79e38265bc26.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "境": {
@@ -8454,6 +9244,11 @@
   "f": "zh/b2fd57af6cfe.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "外面的地已经不是白的了，是灰的，然后是绿的。": {
+  "essai": 0,
+  "f": "zh/2fdc25762587.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "多": {
   "essai": 0,
   "f": "zh/451b1366afa6.mp3",
@@ -8544,6 +9339,11 @@
   "f": "zh/cf04aa215e7d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "夜里两点，车厢里都睡了。": {
+  "essai": 0,
+  "f": "zh/c2d1fc7371eb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "够": {
   "essai": 0,
   "f": "zh/a69bf3c14fe8.mp3",
@@ -8617,6 +9417,11 @@
  "大家说：新年快乐！": {
   "essai": 0,
   "f": "zh/7400d0c75ab4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "大家都叫他老杨。": {
+  "essai": 0,
+  "f": "zh/51ca6e04c0c6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "大家都来了。": {
@@ -8702,6 +9507,11 @@
  "天亮": {
   "essai": 0,
   "f": "zh/c5c61eb0a1ed.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "天亮的时候，我们到了济南。": {
+  "essai": 0,
+  "f": "zh/8335b9d7f687.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "天快亮的时候，她关门回家。": {
@@ -8934,6 +9744,11 @@
   "f": "zh/c06d054950d7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "女孩": {
+  "essai": 0,
+  "f": "zh/20f6b35b7720.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "女孩儿": {
   "essai": 0,
   "f": "zh/07a747a17d1c.mp3",
@@ -8989,6 +9804,11 @@
   "f": "zh/ef7b7317b10e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她不说话了。": {
+  "essai": 0,
+  "f": "zh/d70b50139344.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她二十三岁，是学生。": {
   "essai": 0,
   "f": "zh/c994b16a9d53.mp3",
@@ -8997,6 +9817,16 @@
  "她今年八十六，和外婆做了五十年邻居。": {
   "essai": 0,
   "f": "zh/1adce0847849.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她以为我在开玩笑，笑了一下就走了。": {
+  "essai": 0,
+  "f": "zh/c0a4f034aeb2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她们住在玉林，一个老小区，楼是八十年代的。": {
+  "essai": 0,
+  "f": "zh/b677280ac209.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她们站成几排，动作一样。": {
@@ -9014,6 +9844,26 @@
   "f": "zh/f247c3518777.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她又说：“但是我可以替你打个电话。”": {
+  "essai": 0,
+  "f": "zh/53cfc48506ea.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她又说：“往南的有票。先到南京，再往西走。”": {
+  "essai": 0,
+  "f": "zh/4c2db1988409.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她又说：“我爸走的时候，欠人家二百块。”": {
+  "essai": 0,
+  "f": "zh/41941b2563d6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她听完，想了想：“老师还在吗？”": {
+  "essai": 0,
+  "f": "zh/9bfd93ea0637.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她告诉我哪天下雨，楼下的花开了没有。": {
   "essai": 0,
   "f": "zh/f4b0e94c29ee.mp3",
@@ -9024,9 +9874,29 @@
   "f": "zh/dd7bc5664df5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她女儿在她耳边说：“妈，哈尔滨来的客人。”": {
+  "essai": 0,
+  "f": "zh/489a178fd3b9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她女儿带我去看了并校以后的新学校，离这儿两公里。": {
+  "essai": 0,
+  "f": "zh/91dbfd15279d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她女儿轻声说：“她的眼睛都快看不见了。”": {
+  "essai": 0,
+  "f": "zh/d8a172fa39dc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她姓赵，今年七十三岁，一个人住。": {
   "essai": 0,
   "f": "zh/48d6e3876852.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她很小，比我想的小得多。": {
+  "essai": 0,
+  "f": "zh/cbeac6ef2dee.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她想了想说：我做事比较认真，也愿意学新东西。": {
@@ -9044,9 +9914,19 @@
   "f": "zh/82ab256af4f7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她戴上眼镜，拨了号，等着。": {
+  "essai": 0,
+  "f": "zh/e2551994cdda.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她托我跟大家说一声。": {
   "essai": 0,
   "f": "zh/0b8d76783810.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她放下筷子：“那你为什么要去？”": {
+  "essai": 0,
+  "f": "zh/81f41ca2aa48.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她旁边有一个男人，不是外公。": {
@@ -9069,9 +9949,24 @@
   "f": "zh/dc52c0287251.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她松了一口气，把热水瓶放下就走了。": {
+  "essai": 0,
+  "f": "zh/5ef6cd328234.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她每次都迟到十分钟。": {
   "essai": 0,
   "f": "zh/1c4c6ee70e99.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她没有再问什么，站起来去里屋，拿出一本很厚的册子。": {
+  "essai": 0,
+  "f": "zh/f8707e9693c6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她没有回。": {
+  "essai": 0,
+  "f": "zh/f222b6558a46.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她没说清楚，我实在不好问。": {
@@ -9089,9 +9984,39 @@
   "f": "zh/c2f57b3c79fc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她的声音跟平时不一样。": {
+  "essai": 0,
+  "f": "zh/b7d7d9c7180e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她的手很瘦，可是一下就知道那是什么。": {
+  "essai": 0,
+  "f": "zh/b845c04c4db7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她的手指在封面上走，一行一行地摸。": {
+  "essai": 0,
+  "f": "zh/548d5171eee4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她看了很久，没说话。": {
+  "essai": 0,
+  "f": "zh/cbddc5bd964d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她看了很久，然后抬头问：“你是从哈尔滨来的？”": {
+  "essai": 0,
+  "f": "zh/6abc11a8257d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她看了很久，说：“我也不认识。”": {
   "essai": 0,
   "f": "zh/599d8b29d44f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她看见了桌子上的盒子，看了好几秒。": {
+  "essai": 0,
+  "f": "zh/304790fe7af3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她穿着一件红毛衣。": {
@@ -9112,6 +10037,16 @@
  "她给我看小狗的照片。": {
   "essai": 0,
   "f": "zh/f14e07417685.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她翻了几页，忽然停下来：“我看不见了。你念。”": {
+  "essai": 0,
+  "f": "zh/9b86ea10b393.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她让我填表，问我要住几天。": {
+  "essai": 0,
+  "f": "zh/f1706aca8dc4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她说中文说得很流利。": {
@@ -9139,6 +10074,11 @@
   "f": "zh/828fea8237fe.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "她说：“一个班四十七个，走了十一个。他没说再见。”": {
+  "essai": 0,
+  "f": "zh/1a7c7f7f4bc5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "她说：“不是我的，我有一只狗。”": {
   "essai": 0,
   "f": "zh/628972edb1d6.mp3",
@@ -9152,6 +10092,11 @@
  "她说：“你外婆年轻的时候，有一个很好的朋友。”": {
   "essai": 0,
   "f": "zh/19f0debc212e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "她说：“因为你已经在路上了。”": {
+  "essai": 0,
+  "f": "zh/f7ac5e7edd7d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "她说：“我是他爱人。他走了。”": {
@@ -9399,6 +10344,11 @@
   "f": "zh/76ce4f023854.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "如果": {
+  "essai": 0,
+  "f": "zh/24a9af6fab62.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "如果下雨，我就不去。": {
   "essai": 0,
   "f": "zh/7ca171b34864.mp3",
@@ -9464,9 +10414,24 @@
   "f": "zh/aa39df701065.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "妈妈的电话": {
+  "essai": 0,
+  "f": "zh/a6514b2e2d65.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "妈妈站在门口，没有马上进去。": {
   "essai": 0,
   "f": "zh/6f30ae810bcd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "妈妈笑了：“坐三天火车，就为了一个盒子？”": {
+  "essai": 0,
+  "f": "zh/f571f3ba3552.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "妈妈说不用去": {
+  "essai": 0,
+  "f": "zh/98d3f5ee6ede.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "妹": {
@@ -9522,6 +10487,11 @@
  "姓名：李小明": {
   "essai": 0,
   "f": "zh/4b37467ebb67.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "委": {
+  "essai": 0,
+  "f": "zh/4a18e128ab67.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "姜": {
@@ -9724,9 +10694,19 @@
   "f": "zh/b1a25e150df8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "宁": {
+  "essai": 0,
+  "f": "zh/70e7a1113664.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "它": {
   "essai": 0,
   "f": "zh/1969106a8ffb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "它不重，摇一摇也没有声音。": {
+  "essai": 0,
+  "f": "zh/43ba236400e8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "它停在一个修车摊子旁边。": {
@@ -9884,6 +10864,11 @@
   "f": "zh/73041a6d56d7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "宝": {
+  "essai": 0,
+  "f": "zh/5cb2f5b86ff1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "实": {
   "essai": 0,
   "f": "zh/0f84beea8ef8.mp3",
@@ -10012,6 +10997,11 @@
  "家常菜": {
   "essai": 0,
   "f": "zh/33babc1077a2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "家里的东西不多。": {
+  "essai": 0,
+  "f": "zh/417c4f0c127e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "容": {
@@ -10189,6 +11179,16 @@
   "f": "zh/5dd1aaaf2195.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "对面下铺是一个五十多岁的男人。": {
+  "essai": 0,
+  "f": "zh/3b9047f73338.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "对面的老杨": {
+  "essai": 0,
+  "f": "zh/081161ff9132.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "对面的高楼亮着各种颜色的灯。": {
   "essai": 0,
   "f": "zh/26eb69620d81.mp3",
@@ -10234,6 +11234,21 @@
   "f": "zh/4bcc52c18437.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "封面": {
+  "essai": 0,
+  "f": "zh/b8bb31e17014.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "封面上写着《语文》，一年级。": {
+  "essai": 0,
+  "f": "zh/cd9bbe653a68.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "封面后面有铅笔写的字。": {
+  "essai": 0,
+  "f": "zh/1716e5a6dfff.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "将": {
   "essai": 0,
   "f": "zh/4170cd50639e.mp3",
@@ -10272,6 +11287,11 @@
  "小事，问一句话的事。": {
   "essai": 0,
   "f": "zh/38185b3de817.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "小伙子": {
+  "essai": 0,
+  "f": "zh/3e90e6108418.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "小刘说：文件我收到了，可是在三十封邮件里。": {
@@ -10319,6 +11339,21 @@
   "f": "zh/46f779e744cc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "小学": {
+  "essai": 0,
+  "f": "zh/7b96a10134b7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "小学生": {
+  "essai": 0,
+  "f": "zh/7a559daaf670.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "小孩": {
+  "essai": 0,
+  "f": "zh/c5a869ae105b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "小张说：我提前三天发了文件，没人回。": {
   "essai": 0,
   "f": "zh/3f940f4a61dd.mp3",
@@ -10332,6 +11367,11 @@
  "小心地滑": {
   "essai": 0,
   "f": "zh/de722deb2e50.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "小旅馆": {
+  "essai": 0,
+  "f": "zh/52ef5e4e7333.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "小时": {
@@ -10377,6 +11417,11 @@
  "小气": {
   "essai": 0,
   "f": "zh/734b5d140244.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "小点": {
+  "essai": 0,
+  "f": "zh/1dc1bc242421.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "小狗跑了": {
@@ -10514,9 +11559,24 @@
   "f": "zh/ade99e97e115.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "居委会": {
+  "essai": 0,
+  "f": "zh/757ea52e2e2e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "居委会在后面一条小街上，门口晒着被子。": {
+  "essai": 0,
+  "f": "zh/48c7d320caca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "居然": {
   "essai": 0,
   "f": "zh/53efab65bc9b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "屉": {
+  "essai": 0,
+  "f": "zh/9a4df8eb67de.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "屋": {
@@ -10529,9 +11589,19 @@
   "f": "zh/09c7564dc1b4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "屋子不大，到处是书，桌上有一个旧收音机。": {
+  "essai": 0,
+  "f": "zh/d68cd3d5802c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "屋子里安静了一会儿。陈先生低着头，没有再说话。": {
   "essai": 0,
   "f": "zh/3696ddc6f37d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "屋子里安静了很久，收音机的声音都显得很大。": {
+  "essai": 0,
+  "f": "zh/f3621e8adf61.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "屋里有暖气，比外面暖和。": {
@@ -10547,6 +11617,16 @@
  "屋顶的菜园": {
   "essai": 0,
   "f": "zh/137757ae1f8c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "屏": {
+  "essai": 0,
+  "f": "zh/a06f4e63cdef.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "屏幕": {
+  "essai": 0,
+  "f": "zh/c68cb70ece39.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "展": {
@@ -10849,6 +11929,11 @@
   "f": "zh/61e8a2d02759.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "幕": {
+  "essai": 0,
+  "f": "zh/3633f98f9541.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "干": {
   "essai": 0,
   "f": "zh/4b8bc6a1971d.mp3",
@@ -10944,6 +12029,16 @@
   "f": "zh/94e94341ad19.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "并": {
+  "essai": 0,
+  "f": "zh/3c3d03b2f6e0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "并校": {
+  "essai": 0,
+  "f": "zh/ae381b89f160.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "幸": {
   "essai": 0,
   "f": "zh/45e4bc999326.mp3",
@@ -10982,6 +12077,11 @@
  "幽默": {
   "essai": 0,
   "f": "zh/ecd9e111cb1b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "广东": {
+  "essai": 0,
+  "f": "zh/360e924f48d3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "广告": {
@@ -11032,6 +12132,11 @@
  "床在窗户旁边。": {
   "essai": 0,
   "f": "zh/1072b56fcdea.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "床头": {
+  "essai": 0,
+  "f": "zh/deb46ab310d4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "床底下有一只旧箱子，很重。": {
@@ -11214,6 +12319,11 @@
   "f": "zh/48abc28bd48d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "开门的是她女儿，六十多岁，手上还拿着抹布。": {
+  "essai": 0,
+  "f": "zh/d48daaaab8d0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "弄": {
   "essai": 0,
   "f": "zh/48bec0afd907.mp3",
@@ -11307,6 +12417,11 @@
  "当天晚上，他把照片发到了业主群里。": {
   "essai": 0,
   "f": "zh/a65077f489f5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "当年": {
+  "essai": 0,
+  "f": "zh/277ceea414cd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "当成": {
@@ -11469,6 +12584,11 @@
   "f": "zh/a5b1ae40e947.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "很薄的一本，纸是黄的，边上都破了。": {
+  "essai": 0,
+  "f": "zh/0b95239bebb6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "很高兴认识你。": {
   "essai": 0,
   "f": "zh/47893e8520c2.mp3",
@@ -11502,6 +12622,11 @@
  "心情": {
   "essai": 0,
   "f": "zh/300ee58e24cf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "心跳": {
+  "essai": 0,
+  "f": "zh/94a9a3279543.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "心里": {
@@ -11589,6 +12714,16 @@
   "f": "zh/ae8c7cdae4d8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "念": {
+  "essai": 0,
+  "f": "zh/13d060362fff.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "念到第八课的时候，她说：“够了。”": {
+  "essai": 0,
+  "f": "zh/dbe00beb588d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "忽": {
   "essai": 0,
   "f": "zh/f90ad0154dc3.mp3",
@@ -11637,6 +12772,11 @@
  "怎么了？": {
   "essai": 0,
   "f": "zh/95a909a29547.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "怎么办": {
+  "essai": 0,
+  "f": "zh/e32df4992baf.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "怎么坏的？漏水吗？": {
@@ -12084,9 +13224,24 @@
   "f": "zh/1cfe67ed6d75.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "成都市青羊区，一个小学。": {
+  "essai": 0,
+  "f": "zh/e1551443e9fd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "成都是中午到的，太阳很好，街上到处是人。": {
+  "essai": 0,
+  "f": "zh/40ae34d7daf4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "成都的茶馆在公园里，竹椅子，小方桌。": {
   "essai": 0,
   "f": "zh/928246b74a8c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "成都离哈尔滨很远。": {
+  "essai": 0,
+  "f": "zh/8260db5e3f70.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我": {
@@ -12107,6 +13262,11 @@
  "我一眼就认出你了。": {
   "essai": 0,
   "f": "zh/f0b47469bee1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我一页一页地看，看到了第八课。": {
+  "essai": 0,
+  "f": "zh/1863094528cd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我七点下班，来不及。": {
@@ -12209,6 +13369,16 @@
   "f": "zh/dfce4c2d462c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我不该打开": {
+  "essai": 0,
+  "f": "zh/f62e34bd7fa4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我不该打开的。": {
+  "essai": 0,
+  "f": "zh/6b0db029c667.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我举个例子：我吃过中国菜，可是今天没吃。": {
   "essai": 0,
   "f": "zh/f30edfc98ce1.mp3",
@@ -12274,6 +13444,11 @@
   "f": "zh/1617a80091db.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我买了硬卧，中铺。": {
+  "essai": 0,
+  "f": "zh/85c3969ebb7f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我买了票。": {
   "essai": 0,
   "f": "zh/d8c19b30e68e.mp3",
@@ -12282,6 +13457,11 @@
  "我买了茶叶和水果。": {
   "essai": 0,
   "f": "zh/832d7747f8d0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我买了那张票。": {
+  "essai": 0,
+  "f": "zh/170193e4e24e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我介绍一下。": {
@@ -12302,6 +13482,11 @@
  "我从来没去过中国。": {
   "essai": 0,
   "f": "zh/5ce1daf8f17f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我从来没见过它。": {
+  "essai": 0,
+  "f": "zh/517532955017.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我以为你是说我做错了。": {
@@ -12479,6 +13664,11 @@
   "f": "zh/c4569102fdd8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我住在哈尔滨，在一个仓库工作。": {
+  "essai": 0,
+  "f": "zh/544811bb02a8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我住在这栋楼的顶层，六楼。": {
   "essai": 0,
   "f": "zh/297d140e98e1.mp3",
@@ -12499,6 +13689,11 @@
   "f": "zh/c08e0679fe80.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我先问奶茶店的女孩，她说她是去年才来的。": {
+  "essai": 0,
+  "f": "zh/0428939476ae.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我关了灯。": {
   "essai": 0,
   "f": "zh/3b7db7476172.mp3",
@@ -12512,6 +13707,11 @@
  "我出去打电话，马上回来。": {
   "essai": 0,
   "f": "zh/d9d2d73a53f4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我出站的时候，第一次觉得自己身上的衣服很可笑。": {
+  "essai": 0,
+  "f": "zh/3fb10790eac4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我刚吃完饭。": {
@@ -12532,6 +13732,11 @@
  "我刚才看见他了": {
   "essai": 0,
   "f": "zh/0f87bf1468e0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我去买到成都的票。": {
+  "essai": 0,
+  "f": "zh/1ada39400dd1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我去了也没用，两边都觉得自己对。": {
@@ -12587,6 +13792,11 @@
  "我又试了一次，又停了。": {
   "essai": 0,
   "f": "zh/822da8661d06.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我又问卖报纸的老人，他摇头：“这块地方拆了二十年了。”": {
+  "essai": 0,
+  "f": "zh/d93159bb9c78.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我又问四楼的学生。": {
@@ -12649,6 +13859,11 @@
   "f": "zh/a295746ca707.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我叫陈默，今年二十六岁。": {
+  "essai": 0,
+  "f": "zh/8a48ee47f5e8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我可以坐这儿吗 ?": {
   "essai": 0,
   "f": "zh/51ec0e86d9e8.mp3",
@@ -12689,6 +13904,11 @@
   "f": "zh/5e6664d4cb95.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我听了半天才听懂：他在念站名。": {
+  "essai": 0,
+  "f": "zh/e97184266438.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我听了有点担心。": {
   "essai": 0,
   "f": "zh/7a35c1140e0b.mp3",
@@ -12697,6 +13917,11 @@
  "我听懂了。": {
   "essai": 0,
   "f": "zh/e609c0170d92.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我听见那个女人说的第一句话是：“我妈今年九十四了。”": {
+  "essai": 0,
+  "f": "zh/0e41f38d5ed7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我告诉你一件事。": {
@@ -12769,9 +13994,24 @@
   "f": "zh/002cff7feb63.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我在中铺，坐不起来，只能躺着。": {
+  "essai": 0,
+  "f": "zh/3bb12dfc8a7a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我在吃饭。": {
   "essai": 0,
   "f": "zh/2224c93d51b0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我在哈尔滨穿的衣服，在这里太厚了。": {
+  "essai": 0,
+  "f": "zh/d7ea3f00c7a6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我在商场门口站了很久。": {
+  "essai": 0,
+  "f": "zh/e2b0d729fc8a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我在地铁里，听得见吗？": {
@@ -12794,9 +14034,24 @@
   "f": "zh/92d236cbceb1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我在成都住了两天。": {
+  "essai": 0,
+  "f": "zh/fe248bf6698d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我在椅子旁边坐下，不知道从哪儿开始。": {
+  "essai": 0,
+  "f": "zh/3d3c5c3e484b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我在楼下买了两个包子。": {
   "essai": 0,
   "f": "zh/733aa041913a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我在每个字旁边画了一个小点。": {
+  "essai": 0,
+  "f": "zh/6255f601ffef.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我在纸上写：“我住在三楼，我在照顾你的猫。”": {
@@ -12819,9 +14074,19 @@
   "f": "zh/c14fa9cbfd84.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我坐在候车室，用手机查一九五八年的成都。": {
+  "essai": 0,
+  "f": "zh/4e892f242530.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我坐在车里，没有马上下来。": {
   "essai": 0,
   "f": "zh/c1bce8e9033d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我坐在那里看了很长时间。": {
+  "essai": 0,
+  "f": "zh/0329aa1a9aab.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我坐火车。我已经买了票。": {
@@ -12999,6 +14264,11 @@
   "f": "zh/7903540834ac.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我开了床头的小灯，把书翻到第九课。": {
+  "essai": 0,
+  "f": "zh/c73ea4acbf52.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我开始做饭：一个汤，一个菜，一碗米饭。": {
   "essai": 0,
   "f": "zh/878b3a007670.mp3",
@@ -13069,6 +14339,21 @@
   "f": "zh/940e3863371d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我念了三遍，然后从包里拿出一支铅笔。": {
+  "essai": 0,
+  "f": "zh/b10e0d70a841.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我念得很慢，像她当年教的那样。": {
+  "essai": 0,
+  "f": "zh/ddda2478e862.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我忽然明白了一件事。": {
+  "essai": 0,
+  "f": "zh/48d4e14cd1cb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我忽然明白：外婆把一辈子留在了这里。": {
   "essai": 0,
   "f": "zh/84c61aba028e.mp3",
@@ -13114,6 +14399,11 @@
   "f": "zh/246f33dd5d6f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我想了很久，还是开了。": {
+  "essai": 0,
+  "f": "zh/6e4976c7bcb8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我想去中国。": {
   "essai": 0,
   "f": "zh/8526917b39d6.mp3",
@@ -13154,6 +14444,11 @@
   "f": "zh/0e38f8fede15.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我想起小时候，爷爷带我去看火车。": {
+  "essai": 0,
+  "f": "zh/280d535ac2ac.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我想预约剪头发": {
   "essai": 0,
   "f": "zh/11abe4751991.mp3",
@@ -13184,6 +14479,11 @@
   "f": "zh/31c0677dc638.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我手里拿着一个木盒子，站在一个卖奶茶的店前面。": {
+  "essai": 0,
+  "f": "zh/6af5f8b48990.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我才发现，我连他的名字都不知道。": {
   "essai": 0,
   "f": "zh/b6f1fa0d1241.mp3",
@@ -13209,6 +14509,11 @@
   "f": "zh/8f182fd63516.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我找了一家，门口的灯坏了一半。": {
+  "essai": 0,
+  "f": "zh/997149e348e3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我找到了一本旧词典。": {
   "essai": 0,
   "f": "zh/93917610c3af.mp3",
@@ -13217,6 +14522,16 @@
  "我把书一本一本放进书架，妻子在整理厨房。": {
   "essai": 0,
   "f": "zh/7f72c3347967.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我把书放回盒子里，手有点抖。": {
+  "essai": 0,
+  "f": "zh/7af1c9e56080.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我把包放在床头，盒子压在下面。": {
+  "essai": 0,
+  "f": "zh/4a420c4eee21.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我把它们放在阳台上，每天浇水。": {
@@ -13239,6 +14554,26 @@
   "f": "zh/a49ad9dd6083.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我把盒子打开，把书放在她手里。": {
+  "essai": 0,
+  "f": "zh/1eb3688d7690.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我把盒子抱在胸前，像抱着什么会碎的东西。": {
+  "essai": 0,
+  "f": "zh/2acb9655a3d8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我把盒子拿出来，放在腿上。": {
+  "essai": 0,
+  "f": "zh/9be361e82586.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我把盒子放在桌子上，然后去洗澡。": {
+  "essai": 0,
+  "f": "zh/9db74a1e78a5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我把纸放在门下面，然后下楼。": {
   "essai": 0,
   "f": "zh/20dafb12abfe.mp3",
@@ -13252,6 +14587,11 @@
  "我把衣服重新包好，写上地址，拿去快递点寄回去了。": {
   "essai": 0,
   "f": "zh/625f00fd78df.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我把那张纸给她看，一句话也没多说。": {
+  "essai": 0,
+  "f": "zh/d222167e1012.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我把钥匙忘在屋里了。": {
@@ -13272,6 +14612,11 @@
  "我拿了那张照片。": {
   "essai": 0,
   "f": "zh/0cef7084ca60.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我换到了靠窗的座位。": {
+  "essai": 0,
+  "f": "zh/4b56a6685ee4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我推开门，愣住了。": {
@@ -13394,6 +14739,11 @@
   "f": "zh/69935bcde8bd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我有六个小时要等。": {
+  "essai": 0,
+  "f": "zh/948b27a4c69b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我有时候自己做饭。": {
   "essai": 0,
   "f": "zh/f35da31cbb60.mp3",
@@ -13429,6 +14779,11 @@
   "f": "zh/7d71b7217591.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我本来只在这儿停四十分钟。": {
+  "essai": 0,
+  "f": "zh/34241f165ec8.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我每个星期来一次，他认识我了。": {
   "essai": 0,
   "f": "zh/f270a9944015.mp3",
@@ -13454,14 +14809,34 @@
   "f": "zh/8c4fb6265bb1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我没回答。他说：“我年轻的时候也送过。”": {
+  "essai": 0,
+  "f": "zh/8a9fa6735ac1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我没回答，因为我答不上来。": {
+  "essai": 0,
+  "f": "zh/7a11ac9b9f63.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我没带现金": {
   "essai": 0,
   "f": "zh/f955c7dafe0f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我没拍，我看着水。": {
+  "essai": 0,
+  "f": "zh/4fd1e6143aaf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我没有伞。": {
   "essai": 0,
   "f": "zh/367294083fe0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我没有再找旅馆，就在候车室坐着。": {
+  "essai": 0,
+  "f": "zh/05fa18258fd9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我没有哥哥。你呢？": {
@@ -13492,6 +14867,11 @@
  "我点头，他笑了。": {
   "essai": 0,
   "f": "zh/2ba8f288e574.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我照着纸上的地址坐地铁，换了一次线。": {
+  "essai": 0,
+  "f": "zh/3660854fee1e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我爷爷是木匠，做了一辈子家具。": {
@@ -13559,6 +14939,11 @@
   "f": "zh/5ac5231004c0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我的包里只有三件衣服。": {
+  "essai": 0,
+  "f": "zh/85e8b27ccaee.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我的头发太长了，去理发。": {
   "essai": 0,
   "f": "zh/e24aea8decd4.mp3",
@@ -13592,6 +14977,11 @@
  "我的房间常常很乱。": {
   "essai": 0,
   "f": "zh/55a9263cddee.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我的手指停在那三个字上，没动。": {
+  "essai": 0,
+  "f": "zh/010dd18380fd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我的手机": {
@@ -13689,9 +15079,24 @@
   "f": "zh/636e9cb6e0ca.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我站在旅馆门口，半天说不出话。": {
+  "essai": 0,
+  "f": "zh/03a565b34ff2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我站在路边等了二十分钟。": {
   "essai": 0,
   "f": "zh/0230353ae91a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我站在那儿，听见自己的心跳。": {
+  "essai": 0,
+  "f": "zh/b6380bc88fb4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我站在那里，不知道怎么办。": {
+  "essai": 0,
+  "f": "zh/3127fbe994c5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我站起来，请她坐。": {
@@ -13749,6 +15154,11 @@
   "f": "zh/37da651a5e80.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我给妈妈发了一条消息：学校没有了。": {
+  "essai": 0,
+  "f": "zh/38a5a8005176.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我给妈妈打电话，她也在看。": {
   "essai": 0,
   "f": "zh/3d6ff0e2468a.mp3",
@@ -13762,6 +15172,11 @@
  "我给朋友发消息，说：堵车，可能晚半小时。": {
   "essai": 0,
   "f": "zh/2b0ffd752586.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我翻到第一课，念了四个字：人，口，手，上。": {
+  "essai": 0,
+  "f": "zh/cd6dcb486cfb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我自己做的。": {
@@ -13854,6 +15269,21 @@
   "f": "zh/25a10c033ef0.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我说了：爷爷借的，六十八年没还。": {
+  "essai": 0,
+  "f": "zh/319ddfb7c194.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我说我不知道。": {
+  "essai": 0,
+  "f": "zh/22b8ca08f190.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我说我明白。我真的明白。": {
+  "essai": 0,
+  "f": "zh/552c4532a023.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我说我知道，上面有人种菜。": {
   "essai": 0,
   "f": "zh/583275d546ac.mp3",
@@ -13872,6 +15302,11 @@
  "我说这句话我妈也说，她说天下的妈妈都一样。": {
   "essai": 0,
   "f": "zh/f6cbea4669b0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我说：“上面写着亲自。”": {
+  "essai": 0,
+  "f": "zh/54edd32c5be5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我说：“可是那是外婆的一辈子。”": {
@@ -13934,6 +15369,26 @@
   "f": "zh/19d206614dcb.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我走了两千公里，送一本一年级的书。": {
+  "essai": 0,
+  "f": "zh/470e4b3c4c9a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我走了两千六百公里，三天四夜。": {
+  "essai": 0,
+  "f": "zh/fdcbe907f78f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我走得很慢。不是因为累。": {
+  "essai": 0,
+  "f": "zh/31f7297d9cff.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我走进车站的时候，天还黑着。": {
+  "essai": 0,
+  "f": "zh/8e72b58dbb86.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我跟小李提过你，他想认识你。": {
   "essai": 0,
   "f": "zh/6fa94e517ebc.mp3",
@@ -13944,9 +15399,19 @@
   "f": "zh/8f9cc738454f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我跟老板请了五天假。": {
+  "essai": 0,
+  "f": "zh/7258c527296d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我跟谁说啊。": {
   "essai": 0,
   "f": "zh/eb0d59290f16.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我还是买了，因为很冷。": {
+  "essai": 0,
+  "f": "zh/895116a8912e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "我还是坐地铁吧。": {
@@ -14029,6 +15494,16 @@
   "f": "zh/9055bc5178d4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "我问她为什么现在才找。": {
+  "essai": 0,
+  "f": "zh/ef3518db2321.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "我问她还记不记得那年他走了。": {
+  "essai": 0,
+  "f": "zh/1adc927337ad.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "我问她，外婆后不后悔。": {
   "essai": 0,
   "f": "zh/e4df06d54927.mp3",
@@ -14104,6 +15579,11 @@
   "f": "zh/3a7c88e33d4d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "户口本": {
+  "essai": 0,
+  "f": "zh/a91e7dad150a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "房": {
   "essai": 0,
   "f": "zh/510cf918d2af.mp3",
@@ -14174,6 +15654,11 @@
   "f": "zh/dab2ced9277b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "房间在三楼，没有电梯，很小，但是干净。": {
+  "essai": 0,
+  "f": "zh/d3f16318f902.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "房间里没有热水": {
   "essai": 0,
   "f": "zh/e9fb830b8e6d.mp3",
@@ -14237,6 +15722,11 @@
  "手心": {
   "essai": 0,
   "f": "zh/6974994981e4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "手指": {
+  "essai": 0,
+  "f": "zh/840662c51307.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "手机": {
@@ -14307,6 +15797,11 @@
  "打听": {
   "essai": 0,
   "f": "zh/33dfe87366ff.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "打工": {
+  "essai": 0,
+  "f": "zh/26b883d05dcd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "打开": {
@@ -14509,6 +16004,11 @@
   "f": "zh/93e6f95fdf8c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "报纸": {
+  "essai": 0,
+  "f": "zh/356d51c05b92.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "报销": {
   "essai": 0,
   "f": "zh/a1edb8f1fda8.mp3",
@@ -14532,6 +16032,16 @@
  "抱怨": {
   "essai": 0,
   "f": "zh/5154a66af88a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "抹": {
+  "essai": 0,
+  "f": "zh/969098bd7473.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "抹布": {
+  "essai": 0,
+  "f": "zh/e09cb80ed406.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "押": {
@@ -14559,6 +16069,16 @@
   "f": "zh/ca48f4a920e7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "抽屉": {
+  "essai": 0,
+  "f": "zh/68cbe4ea5df9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "抽屉里只有一个木盒子。": {
+  "essai": 0,
+  "f": "zh/88a1e6bd49cf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "担": {
   "essai": 0,
   "f": "zh/cf12748a9bf0.mp3",
@@ -14567,6 +16087,11 @@
  "担心": {
   "essai": 0,
   "f": "zh/60f0393ca016.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "拆": {
+  "essai": 0,
+  "f": "zh/43bcaa8ad863.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "拉": {
@@ -14582,6 +16107,11 @@
  "拍": {
   "essai": 0,
   "f": "zh/60a8be1e4b8c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "拍手": {
+  "essai": 0,
+  "f": "zh/5aa76a672ede.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "拍拍": {
@@ -14714,6 +16244,11 @@
   "f": "zh/477cd2e197ad.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "指": {
+  "essai": 0,
+  "f": "zh/a2a6c87168ef.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "按": {
   "essai": 0,
   "f": "zh/fb2ea9e2dfbf.mp3",
@@ -14737,6 +16272,11 @@
  "挖": {
   "essai": 0,
   "f": "zh/36bc9a7ef5be.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "挡": {
+  "essai": 0,
+  "f": "zh/854ce48b1272.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "挤": {
@@ -14999,6 +16539,11 @@
   "f": "zh/1b517b8e44c8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "摇头": {
+  "essai": 0,
+  "f": "zh/a09d61d64fc6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "摊": {
   "essai": 0,
   "f": "zh/7e21084bf9a4.mp3",
@@ -15067,6 +16612,16 @@
  "操作": {
   "essai": 0,
   "f": "zh/f3ea6d345e2a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "操场": {
+  "essai": 0,
+  "f": "zh/803401a96663.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "操场上的孩子穿着红色的衣服，吵得很厉害。": {
+  "essai": 0,
+  "f": "zh/0b97bc5ae5f1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "擦": {
@@ -15157,6 +16712,11 @@
  "收银员：05号": {
   "essai": 0,
   "f": "zh/38c378c4e80f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "收音机": {
+  "essai": 0,
+  "f": "zh/10f868f0e8f1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "改": {
@@ -15494,6 +17054,21 @@
   "f": "zh/b77e2ac8f4d1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "方秀英": {
+  "essai": 0,
+  "f": "zh/590557bc7a56.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "方老师": {
+  "essai": 0,
+  "f": "zh/6e8c85370d33.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "方老师坐在藤椅上，身上盖着毛毯。": {
+  "essai": 0,
+  "f": "zh/423645e05fbe.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "施": {
   "essai": 0,
   "f": "zh/09e1ba950481.mp3",
@@ -15512,6 +17087,11 @@
  "旁边": {
   "essai": 0,
   "f": "zh/0ad4bf9a33a5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "旁边坐着一个老头儿，没吃东西。": {
+  "essai": 0,
+  "f": "zh/89694aad5c06.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "旁边的人聊了一上午，话题换了十次。": {
@@ -15534,9 +17114,19 @@
   "f": "zh/30ab32fea995.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "旅游": {
+  "essai": 0,
+  "f": "zh/49a9d6b3c363.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "旅行": {
   "essai": 0,
   "f": "zh/92c1b6c8fd3f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "旅馆": {
+  "essai": 0,
+  "f": "zh/86741e0968c6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "无": {
@@ -16064,6 +17654,11 @@
   "f": "zh/0d31167b76ba.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "是爷爷的字，很大，很慢。": {
+  "essai": 0,
+  "f": "zh/bfbd6627ff1f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "是的，请看。您要什么？": {
   "essai": 0,
   "f": "zh/9e750550a8eb.mp3",
@@ -16084,9 +17679,19 @@
   "f": "zh/db02caddcb6e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "显得": {
+  "essai": 0,
+  "f": "zh/6854660ab336.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "显然": {
   "essai": 0,
   "f": "zh/0f724882eb45.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "晒": {
+  "essai": 0,
+  "f": "zh/1831f567e5c6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "晓": {
@@ -16132,6 +17737,11 @@
  "晚上吃饭的时候，我又问起那张照片。": {
   "essai": 0,
   "f": "zh/4ed644fb948c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "晚上她发了一条消息：“路上小心。”": {
+  "essai": 0,
+  "f": "zh/9cc6531c08e8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "晚上好": {
@@ -16182,6 +17792,11 @@
  "晚点了，要晚二十分钟。": {
   "essai": 0,
   "f": "zh/fd2b6f164033.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "晚点多久，没人说得清。": {
+  "essai": 0,
+  "f": "zh/6e58025d6fd6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "普": {
@@ -16297,6 +17912,16 @@
  "最后大家投票：菜园留下，但是要放托盘。": {
   "essai": 0,
   "f": "zh/29f43a0223af.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "最后她把手机递给我：“方老师的女儿。你自己说。”": {
+  "essai": 0,
+  "f": "zh/fb5c75cbd3c1.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "最后我只说了一个名字：“陈国平。”": {
+  "essai": 0,
+  "f": "zh/27229d3da49b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "最多": {
@@ -16432,6 +18057,11 @@
  "有人放糖，有人不放。": {
   "essai": 0,
   "f": "zh/85552d245299.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "有人泡面，有人打电话，有小孩在跑。": {
+  "essai": 0,
+  "f": "zh/958bbe4464de.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "有人说他斤斤计较，他说有人站着说话不腰疼。": {
@@ -16949,6 +18579,11 @@
   "f": "zh/ada6cc7e94c1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "杨": {
+  "essai": 0,
+  "f": "zh/48229032aa94.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "杯": {
   "essai": 0,
   "f": "zh/2535fb0654f7.mp3",
@@ -17164,9 +18799,19 @@
   "f": "zh/4d77da05e747.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "桌子有一个抽屉，一直锁着。": {
+  "essai": 0,
+  "f": "zh/0eb8e1dac825.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "桥": {
   "essai": 0,
   "f": "zh/579c8d68cdfa.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "桥很长，底下的水是黄的，宽得看不到边。": {
+  "essai": 0,
+  "f": "zh/043a22db48e6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "桶": {
@@ -17269,6 +18914,11 @@
   "f": "zh/7cc91804a485.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "楼梯很窄，每层的灯都要拍手才亮。": {
+  "essai": 0,
+  "f": "zh/701fc99c16f0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "楼梯间的门没有锁。": {
   "essai": 0,
   "f": "zh/c70dbb078f71.mp3",
@@ -17302,6 +18952,11 @@
  "橘子很甜。": {
   "essai": 0,
   "f": "zh/16db32ce595e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "欠": {
+  "essai": 0,
+  "f": "zh/bdc9a527bef9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "次": {
@@ -17429,6 +19084,21 @@
   "f": "zh/5274e916ac90.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "武": {
+  "essai": 0,
+  "f": "zh/4fed5660e6a5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "武汉": {
+  "essai": 0,
+  "f": "zh/2ff9704722a7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "武汉的夜": {
+  "essai": 0,
+  "f": "zh/79de3f6c75ce.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "歪": {
   "essai": 0,
   "f": "zh/bd8dd3270578.mp3",
@@ -17467,6 +19137,11 @@
  "每个人都有名字。": {
   "essai": 0,
   "f": "zh/a2768b5dac8d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "每个字下面画着一张小图。": {
+  "essai": 0,
+  "f": "zh/0a30d5dc4847.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "每个星期三": {
@@ -17554,9 +19229,19 @@
   "f": "zh/f749203bd901.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "毛毯": {
+  "essai": 0,
+  "f": "zh/ea3ded001e2f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "毛病": {
   "essai": 0,
   "f": "zh/85ada7c2bb11.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "毯": {
+  "essai": 0,
+  "f": "zh/fa66b9ffa158.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "民": {
@@ -17919,6 +19604,16 @@
   "f": "zh/c50fca21e776.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "泡": {
+  "essai": 0,
+  "f": "zh/b19a24e17bbc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "泡面": {
+  "essai": 0,
+  "f": "zh/0ebbe83f611d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "注": {
   "essai": 0,
   "f": "zh/e566be729dc0.mp3",
@@ -18007,6 +19702,21 @@
  "济": {
   "essai": 0,
   "f": "zh/af5db03a3ca4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "济南": {
+  "essai": 0,
+  "f": "zh/185eb1a7d519.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "济南在下雨，下得不大，但是一直不停。": {
+  "essai": 0,
+  "f": "zh/5883fa76558d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "济南的雨": {
+  "essai": 0,
+  "f": "zh/01fdc1d01734.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "浦": {
@@ -18174,6 +19884,11 @@
   "f": "zh/fda7539bde8c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "滨": {
+  "essai": 0,
+  "f": "zh/6a0ae2d16d68.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "滩": {
   "essai": 0,
   "f": "zh/a05d27e187fe.mp3",
@@ -18229,6 +19944,16 @@
   "f": "zh/e606d44ace2e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "火车一直往北开。": {
+  "essai": 0,
+  "f": "zh/89144c57db5a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "火车开了以后，外面全是白的。": {
+  "essai": 0,
+  "f": "zh/5236cdb9e48e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "火车快要开了。": {
   "essai": 0,
   "f": "zh/00aecdb33aa4.mp3",
@@ -18237,6 +19962,11 @@
  "火车票": {
   "essai": 0,
   "f": "zh/e848d307f944.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "火车票不便宜。": {
+  "essai": 0,
+  "f": "zh/7412bae327d1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "火车站": {
@@ -18252,6 +19982,11 @@
  "火车站在哪里？": {
   "essai": 0,
   "f": "zh/0bfab0b2961e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "火车过长江的时候是半夜，什么也看不见。": {
+  "essai": 0,
+  "f": "zh/4e5b86ca9618.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "火锅": {
@@ -18274,6 +20009,11 @@
   "f": "zh/6865ac875dfa.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "灰": {
+  "essai": 0,
+  "f": "zh/c010838dd8fa.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "灵": {
   "essai": 0,
   "f": "zh/a14fda66e051.mp3",
@@ -18282,6 +20022,11 @@
  "炒": {
   "essai": 0,
   "f": "zh/2c52d2c76a95.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "炒菜": {
+  "essai": 0,
+  "f": "zh/8fc4658325ae.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "炒蛋": {
@@ -18364,6 +20109,11 @@
   "f": "zh/fe2161f91d58.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "热水瓶": {
+  "essai": 0,
+  "f": "zh/ba4500223a58.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "热油，炒鸡蛋三十秒，盛出来。": {
   "essai": 0,
   "f": "zh/709766f636ea.mp3",
@@ -18399,9 +20149,24 @@
   "f": "zh/558e1ed728f3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "然后他长大，结婚，有了孩子，老了。": {
+  "essai": 0,
+  "f": "zh/abb990a695fb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "然后她把书推回我手里。": {
+  "essai": 0,
+  "f": "zh/15439f90218f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "然后炒西红柿，炒到出水。": {
   "essai": 0,
   "f": "zh/1f868a324926.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "然后老人说话了，很慢，四川话：“第三排，靠窗。”": {
+  "essai": 0,
+  "f": "zh/06a2a32ad33f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "照": {
@@ -18429,6 +20194,11 @@
   "f": "zh/e3aaa41bd929.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "照着": {
+  "essai": 0,
+  "f": "zh/ec79122e6366.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "照顾": {
   "essai": 0,
   "f": "zh/b631a889f98c.mp3",
@@ -18437,6 +20207,11 @@
  "照顾好自己。": {
   "essai": 0,
   "f": "zh/9dc1002cf619.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "煮": {
+  "essai": 0,
+  "f": "zh/391841be99dc.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "熊": {
@@ -18514,9 +20289,19 @@
   "f": "zh/bf795b2847d7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "爷爷一辈子没出过东北。": {
+  "essai": 0,
+  "f": "zh/941c70377c80.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "爷爷每天早上喝茶。": {
   "essai": 0,
   "f": "zh/4e616abe249c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "爷爷的字": {
+  "essai": 0,
+  "f": "zh/7b7886b7a97b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "爷爷的手艺": {
@@ -18704,6 +20489,16 @@
   "f": "zh/b7c26bab2494.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "玉": {
+  "essai": 0,
+  "f": "zh/2081bbe07115.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "玉林": {
+  "essai": 0,
+  "f": "zh/ec758aca07c7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "王": {
   "essai": 0,
   "f": "zh/c7b16c7c468c.mp3",
@@ -18717,6 +20512,11 @@
  "王之涣": {
   "essai": 0,
   "f": "zh/5287514d223a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "王姐给我煮了粥，自己也坐下来吃。": {
+  "essai": 0,
+  "f": "zh/441e4816d941.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "王宇": {
@@ -18807,6 +20607,11 @@
  "现在呢？": {
   "essai": 0,
   "f": "zh/fc9382f2ba72.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "现在我不这么想了。": {
+  "essai": 0,
+  "f": "zh/8cfd53dda8c5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "现在我们相处得很好。": {
@@ -18947,6 +20752,11 @@
  "生": {
   "essai": 0,
   "f": "zh/3eb31f888c66.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "生意": {
+  "essai": 0,
+  "f": "zh/922bf6799000.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "生日": {
@@ -19174,6 +20984,11 @@
   "f": "zh/508510701136.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "瘦": {
+  "essai": 0,
+  "f": "zh/ea2d31a04ef0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "登": {
   "essai": 0,
   "f": "zh/16286d2ab6ed.mp3",
@@ -19279,6 +21094,41 @@
   "f": "zh/56cb9743d18f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "盒子": {
+  "essai": 0,
+  "f": "zh/6ce7b8606324.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盒子上面贴着一张纸。": {
+  "essai": 0,
+  "f": "zh/71d417dcc4ca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盒子不大，很旧，上面有灰。": {
+  "essai": 0,
+  "f": "zh/acf2cb1c9fcd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盒子我放在最上面。": {
+  "essai": 0,
+  "f": "zh/76e6365054de.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盒子我留在成都了，她女儿说放在柜子上正好。": {
+  "essai": 0,
+  "f": "zh/ab771d8746c0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盒子没有锁。": {
+  "essai": 0,
+  "f": "zh/db6cfd776344.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "盒子里是什么": {
+  "essai": 0,
+  "f": "zh/9cc3bb17c33a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "盒饭": {
   "essai": 0,
   "f": "zh/9db4860319f0.mp3",
@@ -19332,6 +21182,11 @@
  "直说": {
   "essai": 0,
   "f": "zh/0405ac34f503.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "直达": {
+  "essai": 0,
+  "f": "zh/9334677efa0c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "相": {
@@ -19504,6 +21359,11 @@
   "f": "zh/f3a75d548dc2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "眼镜": {
+  "essai": 0,
+  "f": "zh/de3a2c1ae3ca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "着": {
   "essai": 0,
   "f": "zh/cceb350d8ed5.mp3",
@@ -19527,6 +21387,16 @@
  "睡": {
   "essai": 0,
   "f": "zh/c14905ca86df.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "睡不着": {
+  "essai": 0,
+  "f": "zh/b743d5234662.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "睡不着。我把书拿出来，翻到第一页。": {
+  "essai": 0,
+  "f": "zh/ff9a7a678b38.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "睡着": {
@@ -19584,9 +21454,24 @@
   "f": "zh/b31c66f6eae1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "破": {
+  "essai": 0,
+  "f": "zh/e22232edc38c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "砸": {
   "essai": 0,
   "f": "zh/b0e4c5ac8323.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "硬": {
+  "essai": 0,
+  "f": "zh/32709a595a6a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "硬卧": {
+  "essai": 0,
+  "f": "zh/0ddb7e0ba864.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "确": {
@@ -19657,6 +21542,11 @@
  "社会": {
   "essai": 0,
   "f": "zh/7edf9ae269de.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "社区": {
+  "essai": 0,
+  "f": "zh/367c1ec5d7e9.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "祝": {
@@ -19732,6 +21622,11 @@
  "离合": {
   "essai": 0,
   "f": "zh/b9e1c8991cc3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "离开": {
+  "essai": 0,
+  "f": "zh/0ba189053c0d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "离考试只有三天了。": {
@@ -19959,6 +21854,11 @@
   "f": "zh/8d1b95590f1b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "窄": {
+  "essai": 0,
+  "f": "zh/7eb1341a088e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "窗": {
   "essai": 0,
   "f": "zh/1a3d1ffd196c.mp3",
@@ -20002,6 +21902,11 @@
  "站台": {
   "essai": 0,
   "f": "zh/590e28e11ed6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "站名": {
+  "essai": 0,
+  "f": "zh/0ec8f29c43f1.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "站在那个牌子前面，牌子要拍进去。": {
@@ -20129,6 +22034,16 @@
   "f": "zh/9500430e3827.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "第一行：方秀英。": {
+  "essai": 0,
+  "f": "zh/5faeef02d730.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "第一课只有四个字：人，口，手，上。": {
+  "essai": 0,
+  "f": "zh/a4658b50c9af.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "第一页上有人用铅笔写了一个名字和一个日期。": {
   "essai": 0,
   "f": "zh/f36792dcb7db.mp3",
@@ -20159,6 +22074,11 @@
   "f": "zh/4fccdd9f34f5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "第九课是四个字：天，地，大，小。": {
+  "essai": 0,
+  "f": "zh/cd7ab36eb04f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "第二": {
   "essai": 0,
   "f": "zh/ad1f56e45320.mp3",
@@ -20172,6 +22092,11 @@
  "第二个路口": {
   "essai": 0,
   "f": "zh/2a662f099d1a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "第二天下午，火车到了北京。": {
+  "essai": 0,
+  "f": "zh/04b984ac369f.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "第二天也没有，第三天还是没有。": {
@@ -20189,6 +22114,11 @@
   "f": "zh/8ccb00d04768.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "第二天早上，楼下只有我一个客人。": {
+  "essai": 0,
+  "f": "zh/fad9fd9f6dc2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "第二天早上，那些信不见了。": {
   "essai": 0,
   "f": "zh/5184e4765904.mp3",
@@ -20197,6 +22127,11 @@
  "第二天，他们在办公室一起喝咖啡，什么也没提。": {
   "essai": 0,
   "f": "zh/9282f3012dd9.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "第二天，我给妈妈看了那张纸。": {
+  "essai": 0,
+  "f": "zh/dd84ec184ef7.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "第二天，我考得不错。": {
@@ -20227,6 +22162,16 @@
  "第二盆夏天太热，也没活下来。": {
   "essai": 0,
   "f": "zh/1004a81f25fc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "第二行：一九五八年九月。": {
+  "essai": 0,
+  "f": "zh/23bac2d371a5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "第二课：日，月，水，火。": {
+  "essai": 0,
+  "f": "zh/0187fbc6f700.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "第十一天，手机响了。": {
@@ -20264,6 +22209,11 @@
   "f": "zh/85da9054d8dd.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "等到中午，广播又说：今天这趟车取消了。": {
+  "essai": 0,
+  "f": "zh/27d8f7290d76.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "等的时候，旁边的阿姨跟我妈聊了起来。": {
   "essai": 0,
   "f": "zh/1586416d64bf.mp3",
@@ -20282,6 +22232,11 @@
  "答": {
   "essai": 0,
   "f": "zh/8bc965a1ed9e.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "答不上来": {
+  "essai": 0,
+  "f": "zh/f7bde8cbe88d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "答应": {
@@ -20389,6 +22344,11 @@
   "f": "zh/666e26d468a4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "粥": {
+  "essai": 0,
+  "f": "zh/69f6f40e6542.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "精": {
   "essai": 0,
   "f": "zh/fcb83b62bc0a.mp3",
@@ -20494,6 +22454,11 @@
   "f": "zh/5e3127724b85.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "红光": {
+  "essai": 0,
+  "f": "zh/c77d31bbefdc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "红包": {
   "essai": 0,
   "f": "zh/df9c775dca0c.mp3",
@@ -20534,6 +22499,11 @@
   "f": "zh/905571e9327e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "纸很黄了，字还看得清楚。": {
+  "essai": 0,
+  "f": "zh/7378365ca487.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "纸条": {
   "essai": 0,
   "f": "zh/3ece3ebf518f.mp3",
@@ -20547,6 +22517,11 @@
  "线": {
   "essai": 0,
   "f": "zh/5d5c2afff844.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "线路": {
+  "essai": 0,
+  "f": "zh/5922d95f29e4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "练": {
@@ -20744,6 +22719,11 @@
   "f": "zh/579625d5ac90.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "缝": {
+  "essai": 0,
+  "f": "zh/8cbfd8c5941d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "缺": {
   "essai": 0,
   "f": "zh/339da8242daf.mp3",
@@ -20787,6 +22767,11 @@
  "罚": {
   "essai": 0,
   "f": "zh/41aa9209fe33.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "羊": {
+  "essai": 0,
+  "f": "zh/de338f834aa2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "美": {
@@ -20867,6 +22852,11 @@
  "老人家": {
   "essai": 0,
   "f": "zh/d2bdf3387e0f.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "老人把头转过来，眼睛看着我，又好像没看着我。": {
+  "essai": 0,
+  "f": "zh/aa82d57f1292.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "老人装了满满一篮，第一家送的是五楼。": {
@@ -20969,6 +22959,11 @@
   "f": "zh/7b18aa0aeeb8.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "老杨跟我说再见，就不见了。": {
+  "essai": 0,
+  "f": "zh/a3a9fef3a26c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "老板": {
   "essai": 0,
   "f": "zh/940e0b06d077.mp3",
@@ -20992,6 +22987,11 @@
  "老板娘": {
   "essai": 0,
   "f": "zh/0244de9d7ecb.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "老板娘四十多岁，姓王，大家叫她王姐。": {
+  "essai": 0,
+  "f": "zh/2f4ddde7cc7e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "老板娘姓林，大家叫她林姐。": {
@@ -21237,6 +23237,11 @@
  "背面": {
   "essai": 0,
   "f": "zh/2d9ca5c238e0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "胸": {
+  "essai": 0,
+  "f": "zh/a6577e51aa03.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "能": {
@@ -21684,6 +23689,16 @@
   "f": "zh/fc04b183b0f6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "藤": {
+  "essai": 0,
+  "f": "zh/3fe9eed87028.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "藤椅": {
+  "essai": 0,
+  "f": "zh/f049a5046d80.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "虎": {
   "essai": 0,
   "f": "zh/e3b6f39a04b8.mp3",
@@ -21899,6 +23914,11 @@
   "f": "zh/56baae05d6e2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "被子": {
+  "essai": 0,
+  "f": "zh/e1d10b0e5693.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "装": {
   "essai": 0,
   "f": "zh/4230f99b972e.mp3",
@@ -22087,6 +24107,11 @@
  "规": {
   "essai": 0,
   "f": "zh/c3debf5e2b30.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "规定": {
+  "essai": 0,
+  "f": "zh/da5098d7e877.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "规矩": {
@@ -22404,6 +24429,11 @@
   "f": "zh/21c857be0178.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "语文": {
+  "essai": 0,
+  "f": "zh/f698cd81567c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "语气": {
   "essai": 0,
   "f": "zh/08208349b76c.mp3",
@@ -22527,6 +24557,11 @@
  "请他进来。": {
   "essai": 0,
   "f": "zh/de193bfc3143.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "请假": {
+  "essai": 0,
+  "f": "zh/b847a1b638e2.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "请再说一遍。": {
@@ -22662,6 +24697,16 @@
  "课": {
   "essai": 0,
   "f": "zh/510db3309924.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "课本": {
+  "essai": 0,
+  "f": "zh/1bdbdeef93f4.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "课本不够，几个孩子看一本。": {
+  "essai": 0,
+  "f": "zh/73392bdd071a.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "谁": {
@@ -22959,6 +25004,11 @@
   "f": "zh/f47dc54aa989.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "走到五层的时候，我停下来，站了一分钟。": {
+  "essai": 0,
+  "f": "zh/d5fbf3d48e90.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "走的时候，他总是说一句：“明天见。”": {
   "essai": 0,
   "f": "zh/5d402ef06648.mp3",
@@ -23119,6 +25169,11 @@
   "f": "zh/5e51562e4b3b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "跟着": {
+  "essai": 0,
+  "f": "zh/a6132c31824b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "跟谁一起？": {
   "essai": 0,
   "f": "zh/8bf0702476f5.mp3",
@@ -23184,6 +25239,11 @@
   "f": "zh/a064bcfddb7c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "路过": {
+  "essai": 0,
+  "f": "zh/7f950515a5a6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "跳": {
   "essai": 0,
   "f": "zh/8449cf0cf425.mp3",
@@ -23234,6 +25294,16 @@
   "f": "zh/7497e8ead68d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "躺": {
+  "essai": 0,
+  "f": "zh/a85402d56570.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "躺着看窗外，房子一个一个过去。": {
+  "essai": 0,
+  "f": "zh/07549ef9c3bc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "车": {
   "essai": 0,
   "f": "zh/7c852e1d837c.mp3",
@@ -23242,6 +25312,21 @@
  "车上人很多。": {
   "essai": 0,
   "f": "zh/8a2c8388ed9c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车厢": {
+  "essai": 0,
+  "f": "zh/1ffa505c6b63.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车厢里很热，人很多。": {
+  "essai": 0,
+  "f": "zh/a6d1e4fb3167.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车厢里有人站起来拍照。": {
+  "essai": 0,
+  "f": "zh/d01dbd4e8faa.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "车座": {
@@ -23294,9 +25379,29 @@
   "f": "zh/977097fb7855.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "车站后面有很多小旅馆，一晚八十块。": {
+  "essai": 0,
+  "f": "zh/075b6e09f502.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "车站离这儿有多远？": {
   "essai": 0,
   "f": "zh/198319eae310.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车站里一下子全是喊的声音。": {
+  "essai": 0,
+  "f": "zh/bc975680f3e2.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车站里的人比哈尔滨多十倍。": {
+  "essai": 0,
+  "f": "zh/fcdcce11afdd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "车站里的面二十八块一碗。": {
+  "essai": 0,
+  "f": "zh/d4969f7db758.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "车筐": {
@@ -23389,6 +25494,11 @@
   "f": "zh/eb4f04a4f926.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "轻声": {
+  "essai": 0,
+  "f": "zh/eeb11e2308e5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "轻松": {
   "essai": 0,
   "f": "zh/c9c4a72eebcb.mp3",
@@ -23474,6 +25584,11 @@
   "f": "zh/078ae6daed75.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "过了二十分钟，她发来一句：那你问人啊。": {
+  "essai": 0,
+  "f": "zh/8cef77ab820d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "过了几个月，那匹马回来了，还带回来一匹好马。": {
   "essai": 0,
   "f": "zh/ecad3d67bc6a.mp3",
@@ -23519,9 +25634,19 @@
   "f": "zh/842cce91480e.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "过道": {
+  "essai": 0,
+  "f": "zh/ea557b9fe179.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "过错": {
   "essai": 0,
   "f": "zh/d4586ef778be.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "过长江的时候，火车开得很慢。": {
+  "essai": 0,
+  "f": "zh/d326e8292c0d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "迎": {
@@ -23564,6 +25689,11 @@
   "f": "zh/d261c3f9baf5.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "还书": {
+  "essai": 0,
+  "f": "zh/c21ed68821dc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "还教。一辈子就会这一件事。": {
   "essai": 0,
   "f": "zh/99f314b12abd.mp3",
@@ -23592,6 +25722,11 @@
  "还是这个蓝的。": {
   "essai": 0,
   "f": "zh/22b623963fdf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "还有一个充电宝和一瓶水。": {
+  "essai": 0,
+  "f": "zh/05b10c777b45.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "还有一个问题。": {
@@ -23662,6 +25797,11 @@
  "这一年我学了不少东西。": {
   "essai": 0,
   "f": "zh/484740a973d3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "这一次我买到了下铺。": {
+  "essai": 0,
+  "f": "zh/ff1c15d4ebde.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "这不是客气，这是礼貌。": {
@@ -24079,6 +26219,11 @@
   "f": "zh/70729d7a40ab.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "这次我说了：“还一本书。”": {
+  "essai": 0,
+  "f": "zh/a028b6ee47a5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "这次没考好，我心情特别差。": {
   "essai": 0,
   "f": "zh/fed2160b2f27.mp3",
@@ -24264,6 +26409,11 @@
   "f": "zh/550e7d255d65.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "送到": {
+  "essai": 0,
+  "f": "zh/d035fab373c7.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "送外卖的人": {
   "essai": 0,
   "f": "zh/1888aaaa0453.mp3",
@@ -24324,6 +26474,11 @@
   "f": "zh/bef21932fe01.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "通了。那边是一个中年女人的声音。": {
+  "essai": 0,
+  "f": "zh/2c0287c78c64.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "通知": {
   "essai": 0,
   "f": "zh/7a66c0d03631.mp3",
@@ -24382,6 +26537,11 @@
  "那": {
   "essai": 0,
   "f": "zh/327049aa3738.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那一年，很多学校刚办起来。": {
+  "essai": 0,
+  "f": "zh/c8cb5db1f062.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "那三十页，考试没考。": {
@@ -24554,6 +26714,11 @@
   "f": "zh/3e399089cf6b.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "那天下午，去南京的车终于来了。": {
+  "essai": 0,
+  "f": "zh/e783036a69d0.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "那天下午，她去市场买了三天的菜。": {
   "essai": 0,
   "f": "zh/a66a806b168a.mp3",
@@ -24582,6 +26747,11 @@
  "那天晚上十一点，我还在办公室。": {
   "essai": 0,
   "f": "zh/7a0faeb26c86.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那天晚上我没睡好。": {
+  "essai": 0,
+  "f": "zh/fea2e5c5555d.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "那天晚上我给我妈打了很长的电话。": {
@@ -24774,6 +26944,26 @@
   "f": "zh/f6a03131f781.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "那时候我以为他喜欢火车。": {
+  "essai": 0,
+  "f": "zh/954eb740ae9d.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那时候我想起爷爷的字，也是那么大，那么慢。": {
+  "essai": 0,
+  "f": "zh/121d110a3aa5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那时候还没有这座桥。": {
+  "essai": 0,
+  "f": "zh/1e4bcfe15e22.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那是一个孩子数自己认识的字。": {
+  "essai": 0,
+  "f": "zh/6d6eff91ee39.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "那是你的手机吗？": {
   "essai": 0,
   "f": "zh/7a8d065925fe.mp3",
@@ -24794,9 +26984,19 @@
   "f": "zh/874c973ea847.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "那是我第一次把这件事说出来。": {
+  "essai": 0,
+  "f": "zh/e807d28982e5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "那是我误会了你的意思。": {
   "essai": 0,
   "f": "zh/3ecaff37edca.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那样": {
+  "essai": 0,
+  "f": "zh/8f6ee22ecbe6.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "那棵树还在，比照片上高了很多。": {
@@ -24857,6 +27057,11 @@
  "那里": {
   "essai": 0,
   "f": "zh/fa0d2f12a5e6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "那里现在是一个很大的商场，六层，玻璃的。": {
+  "essai": 0,
+  "f": "zh/556b73e98c05.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "那随你。六点来，六点半吃饭。": {
@@ -24924,6 +27129,21 @@
   "f": "zh/655ddab0cc12.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "郑": {
+  "essai": 0,
+  "f": "zh/61f80c38f1e5.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "郑州": {
+  "essai": 0,
+  "f": "zh/94303fd7cbd6.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "郑州，武汉，长沙，南宁。": {
+  "essai": 0,
+  "f": "zh/73cf625d5166.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "部": {
   "essai": 0,
   "f": "zh/42de54393017.mp3",
@@ -24989,9 +27209,19 @@
   "f": "zh/c5a8f40bc028.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "里屋": {
+  "essai": 0,
+  "f": "zh/0a34c5af2c1a.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "里面": {
   "essai": 0,
   "f": "zh/39bbac3bb453.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "里面是一本书。": {
+  "essai": 0,
+  "f": "zh/27fe78050a19.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "里面有身份证、银行卡和一点现金。": {
@@ -25094,6 +27324,11 @@
   "f": "zh/95a14e305509.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "钥匙在他的口袋里。": {
+  "essai": 0,
+  "f": "zh/66558e4af0a3.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "钥匙还是那把旧钥匙，上面有一条红绳。": {
   "essai": 0,
   "f": "zh/ed76dc2061cf.mp3",
@@ -25164,6 +27399,11 @@
   "f": "zh/bc1fcedf147c.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "铺": {
+  "essai": 0,
+  "f": "zh/59aa7172d563.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "链": {
   "essai": 0,
   "f": "zh/94d5ad230f9c.mp3",
@@ -25224,6 +27464,16 @@
   "f": "zh/65f7a3ea0ab4.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "长江": {
+  "essai": 0,
+  "f": "zh/850467469fcd.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "长沙": {
+  "essai": 0,
+  "f": "zh/7edfaee33a42.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "门": {
   "essai": 0,
   "f": "zh/57b3e1356285.mp3",
@@ -25237,6 +27487,11 @@
  "门口": {
   "essai": 0,
   "f": "zh/13b46a597d31.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "门口有几个老人在打牌，树很大，把太阳都挡住了。": {
+  "essai": 0,
+  "f": "zh/3540e7b53937.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "门口的猫": {
@@ -25292,6 +27547,11 @@
  "问": {
   "essai": 0,
   "f": "zh/be9cb728a5cc.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "问人": {
+  "essai": 0,
+  "f": "zh/0c570df733a3.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "问起": {
@@ -25379,6 +27639,11 @@
   "f": "zh/b53ce3eb4355.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "阶": {
+  "essai": 0,
+  "f": "zh/08d85354f7fe.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "阿": {
   "essai": 0,
   "f": "zh/35e6854c0029.mp3",
@@ -25442,6 +27707,21 @@
  "陈先生开门的时候，两个人都有点儿不好意思。": {
   "essai": 0,
   "f": "zh/16ee268ab868.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "陈国平": {
+  "essai": 0,
+  "f": "zh/49a0b015a884.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "陈国平是我爷爷。": {
+  "essai": 0,
+  "f": "zh/0c6cb6fa777c.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "陈默": {
+  "essai": 0,
+  "f": "zh/8df42e60bf30.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "陌": {
@@ -25594,6 +27874,11 @@
   "f": "zh/7d742a7f9f36.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
+ "雪一直下到吉林。": {
+  "essai": 0,
+  "f": "zh/0a4373c1d33b.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
  "雪人": {
   "essai": 0,
   "f": "zh/3a3e3cee2df0.mp3",
@@ -25632,6 +27917,11 @@
  "青": {
   "essai": 0,
   "f": "zh/845d1da87f89.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "青羊": {
+  "essai": 0,
+  "f": "zh/1946221c5238.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "青菜": {
@@ -26047,6 +28337,16 @@
  "骑": {
   "essai": 0,
   "f": "zh/c058471d3b62.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "骨": {
+  "essai": 0,
+  "f": "zh/cb34b4c7e2cf.mp3",
+  "voix": "zh-CN-XiaoxiaoNeural"
+ },
+ "骨灰盒": {
+  "essai": 0,
+  "f": "zh/a22836172842.mp3",
   "voix": "zh-CN-XiaoxiaoNeural"
  },
  "高": {
