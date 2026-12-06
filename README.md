@@ -25,7 +25,7 @@ hors connexion fonctionnent.
 | --- | --- |
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
-| **Les histoires** | 65 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
+| **Les histoires** | 65 textes gradués et 4 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
@@ -47,7 +47,7 @@ decor.js        la peinture de chaque thème : huit compositions en SVG, redessi
 style.css       tout le style, 12 thèmes (couleurs + couleurs de décor) + mode nuit
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
-histoires.js    les 65 histoires, le feuilleton et les mots de tous les jours (contenu seul)
+histoires.js    les 65 histoires, les 4 feuilletons et les mots de tous les jours (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
@@ -161,9 +161,9 @@ et n'est lu qu'à la première fiche ouverte. Provenance et licence : voir `LICE
 
 ## Les histoires
 
-Soixante-cinq textes courts qui se lisent seuls, de « Ma journée » au chengyu 塞翁失马, plus un
-feuilleton en six épisodes, le tout classé en quatre niveaux (dix-huit, dix-huit, dix-sept,
-dix-huit en comptant les épisodes). Le lecteur
+Soixante-cinq textes courts qui se lisent seuls, de « Ma journée » au chengyu 塞翁失马, plus
+quatre feuilletons de six épisodes, le tout classé en quatre niveaux (vingt, vingt-trois,
+vingt-quatre, vingt-deux en comptant les épisodes). Le lecteur
 découpe chaque phrase en mots — il prend le plus long mot connu, de quatre caractères à un — et
 toucher un mot ouvre la barre du bas : pinyin, sens, 🔊, ✍️ tracé, ➕ mes cartes. Le pinyin et la
 traduction sont cachés par défaut (deux boutons les montrent, et toucher une phrase ouvre la
@@ -205,21 +205,37 @@ l'histoire gagne, et aucune carte en double n'est créée, parce que les `mots` 
 sont pas versés dans `THEMES`. C'est l'inverse des `mots` des leçons (voir le piège des doublons,
 plus bas), et les vingt et une premières histoires le faisaient déjà.
 
-### Le feuilleton
+### Les feuilletons
 
-« Le chat du cinquième » (五楼的猫) tient en six épisodes qui se suivent : un chat noir frappe
-chaque soir à la porte d'Anna, et il faut remonter jusqu'au cinquième étage pour savoir d'où il
-vient. Les épisodes montent de niveau au fil de l'histoire, gardent les mêmes personnages, et le
-vocabulaire d'un épisode resservira dans les suivants.
+Quatre feuilletons de six épisodes, rangés du plus facile au plus exigeant. Chacun garde ses
+personnages d'un épisode à l'autre, monte de niveau en avançant, et réemploie le vocabulaire des
+épisodes précédents.
+
+| id | Titre | 中文 | Niveaux | Ce que c'est |
+| --- | --- | --- | --- | --- |
+| `doudou` | Le chat du cinquième | 五楼的猫 | 1 → 3 | Un chat noir frappe chaque soir chez Anna ; il faut remonter au cinquième pour savoir d'où il vient |
+| `velo` | Le vélo jaune n° 7 | 七号黄车 | 1 → 3 | Une étudiante trouve des petits mots dans le panier du vélo qu'elle prend tous les matins |
+| `mianguan` | Les nouilles de minuit | 半夜的面馆 | 2 → 4 | Une échoppe qui n'ouvre qu'à minuit, un client par épisode, et à la fin la raison d'ouvrir la nuit |
+| `waipo` | La maison de ma grand-mère | 外婆的房子 | 3 → 4 | Vider la maison d'une morte, et trouver des lettres que personne n'a jamais reçues |
 
 Dans les données, un épisode est une histoire comme les autres avec deux champs de plus :
-`serie: 'doudou'` et `ep: 1`. La liste les montre à part, dans leur ordre, avec le bouton
-« Reprendre à l'épisode n » ; dans le lecteur, les flèches avant / après restent à l'intérieur du
-feuilleton au lieu de retomber sur les histoires seules.
+`serie: 'waipo'` et `ep: 1`. Les feuilletons eux-mêmes sont la liste `FEUILLETONS` (`histoires.js`)
+— un objet par feuilleton : `id`, `emoji`, `titre`, `zh`, `py`, `resume` — et **l'ordre de cette
+liste est celui des cartes sur la page**. `lire.js` en construit `SERIES`, qui laisse de côté un
+feuilleton dont aucun épisode n'est encore écrit : on peut donc déclarer le prochain avant de
+l'écrire sans rien casser. La liste montre chaque feuilleton dans sa carte, avec sa jauge et son
+bouton « Reprendre à l'épisode n » ; dans le lecteur, les flèches avant / après restent à
+l'intérieur du feuilleton, sans retomber ni sur les histoires seules ni sur un autre feuilleton.
+
+**Le piège des gloses y est plus serré que dans une histoire seule.** Un nom glosé à l'épisode 1
+— 林姐, 外婆, 车筐 — revient à l'épisode 4, où il n'est plus nulle part : le découpage le casse en
+caractères et la page l'affiche en gris pâle. Tout ce qui traverse les épisodes va donc dans
+`MOTS_COURANTS`, pas dans les `mots` du premier épisode. C'est ce qui a fait passer
+`MOTS_COURANTS` de 226 à 246 entrées en ajoutant ces trois feuilletons.
 
 **Les étages** : en Chine le rez-de-chaussée est le 一楼, donc 三楼 n'est pas notre « troisième ».
-Les traductions du feuilleton gardent le compte chinois, celui qu'on lit dans le texte, et la
-glose du mot 楼 le dit.
+Les traductions du « Chat du cinquième » gardent le compte chinois, celui qu'on lit dans le texte,
+et la glose du mot 楼 le dit.
 
 **Ajouter une histoire** : un objet de plus dans `HISTOIRES` (`histoires.js`), puis
 `python outils/sons.py` et `python outils/traces.py` pour les sons et les tracés des nouveaux mots.
@@ -552,11 +568,11 @@ point, écris-le, ou n'ajoute pas le point.
 ### Mon parcours
 
 Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, trente-trois points de
-grammaire, soixante-cinq histoires (plus les six épisodes du feuilleton), dix-sept documents et
-quatorze annonces. Ça fait beaucoup de portes, et
+grammaire, soixante-cinq histoires (plus les vingt-quatre épisodes des quatre feuilletons),
+dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-300 en tout.
+319 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les

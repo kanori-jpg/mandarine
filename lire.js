@@ -47,9 +47,13 @@ document.addEventListener('click', (e) => {
 }, true);
 const NIVEAUX = { 1: 'Débutant', 2: 'Ça avance', 3: 'Plus costaud', 4: 'Du vrai chinois' };
 
-// Les histoires qui se lisent seules, et les épisodes du feuilleton, dans l'ordre
+// Les histoires qui se lisent seules, et chaque feuilleton avec ses épisodes dans l'ordre.
+// Un feuilleton sans épisode écrit ne s'affiche pas : il disparaît de la liste tout seul.
 const SEULES = HISTOIRES.filter((h) => !h.serie);
-const EPISODES = HISTOIRES.filter((h) => h.serie === FEUILLETON.id).sort((a, b) => a.ep - b.ep);
+const SERIES = FEUILLETONS
+  .map((f) => ({ ...f, eps: HISTOIRES.filter((h) => h.serie === f.id).sort((a, b) => a.ep - b.ep) }))
+  .filter((f) => f.eps.length);
+const serieDe = (id) => SERIES.find((f) => f.id === id);
 const estLu = (h) => !!(S.histoires[h.id] || {}).lu;
 
 /* ============ La liste ============ */
@@ -57,9 +61,9 @@ function histoires() {
   const lues = HISTOIRES.filter((h) => (S.histoires[h.id] || {}).lu).length;
   app.innerHTML = `
   <h2>Les histoires <span lang="zh-CN" class="h2-zh">故事</span></h2>
-  <p class="sub">De petits textes à lire en entier, et un feuilleton en ${EPISODES.length} épisodes. Touche n’importe quel mot pour son pinyin, son sens et son son — le pinyin et la traduction restent cachés tant que tu n’en as pas besoin.</p>
+  <p class="sub">De petits textes à lire en entier, et ${SERIES.length} feuilletons dont les épisodes se suivent. Touche n’importe quel mot pour son pinyin, son sens et son son — le pinyin et la traduction restent cachés tant que tu n’en as pas besoin.</p>
   <section class="card">
-    <p class="sub">${lues} / ${HISTOIRES.length} histoire${lues > 1 ? 's' : ''} lue${lues > 1 ? 's' : ''} · +8 XP la première fois</p>
+    <p class="sub">${lues} / ${HISTOIRES.length} texte${lues > 1 ? 's' : ''} lu${lues > 1 ? 's' : ''}, épisodes compris · +8 XP la première fois</p>
     <div class="jauge"><i style="width:${Math.round((lues / HISTOIRES.length) * 100)}%"></i></div>
   </section>
   <div class="hist-liste mt">
@@ -76,23 +80,25 @@ function histoires() {
       </a>`;
     }).join('')}
   </div>
-  ${blocFeuilleton()}`;
+  <h3 class="mt">Les feuilletons 连载</h3>
+  <p class="sub">Chacun garde ses personnages d’un épisode à l’autre, et monte de niveau en avançant.</p>
+  ${SERIES.map(blocFeuilleton).join('')}`;
 }
 routes.histoires = histoires;
 
-/* ============ Le feuilleton ============ */
-function blocFeuilleton() {
-  const lus = EPISODES.filter(estLu).length;
+/* ============ Les feuilletons ============ */
+function blocFeuilleton(f) {
+  const lus = f.eps.filter(estLu).length;
   // Là où on en est : le premier épisode pas encore lu, ou le premier tout court
-  const reprendre = EPISODES.find((e) => !estLu(e)) || EPISODES[0];
+  const reprendre = f.eps.find((e) => !estLu(e)) || f.eps[0];
   return `<section class="card mt feuilleton">
-    <h3><span class="hist-em">${FEUILLETON.emoji}</span> Le feuilleton</h3>
-    <p class="feu-titre"><b>${esc(FEUILLETON.titre)}</b> <span class="hz" lang="zh-CN">${esc(FEUILLETON.zh)}</span> ${PY(FEUILLETON.py)}</p>
-    <p>${esc(FEUILLETON.resume)}</p>
-    <p class="sub">${lus} / ${EPISODES.length} épisodes lus · ils se lisent dans l’ordre</p>
-    <div class="jauge"><i style="width:${Math.round((lus / EPISODES.length) * 100)}%"></i></div>
+    <h3><span class="hist-em">${f.emoji}</span> ${esc(f.titre)}</h3>
+    <p class="feu-titre"><span class="hz" lang="zh-CN">${esc(f.zh)}</span> ${PY(f.py)}</p>
+    <p>${esc(f.resume)}</p>
+    <p class="sub">${lus} / ${f.eps.length} épisodes lus · ils se lisent dans l’ordre</p>
+    <div class="jauge"><i style="width:${Math.round((lus / f.eps.length) * 100)}%"></i></div>
     <ol class="ep-liste">
-      ${EPISODES.map((e) => `<li><a class="ep-case${estLu(e) ? ' lue' : ''}" href="#/histoire/${e.id}">
+      ${f.eps.map((e) => `<li><a class="ep-case${estLu(e) ? ' lue' : ''}" href="#/histoire/${e.id}">
         <span class="ep-n">${e.ep}</span>
         <span class="hist-txt">
           <b>${esc(e.titre)}</b>
@@ -112,15 +118,17 @@ function histoire(id) {
   if (!h) { location.hash = '#/histoires'; return; }
   const dico = dicoHistoire(h.mots);
   const etat = S.histoires[h.id] || (S.histoires[h.id] = {});
-  // On ne saute pas du feuilleton aux histoires seules : chaque suite reste dans sa file
-  const file = h.serie ? EPISODES : SEULES;
+  // On ne saute pas d'un feuilleton aux histoires seules, ni d'un feuilleton à l'autre :
+  // chaque suite reste dans sa file
+  const serie = h.serie ? serieDe(h.serie) : null;
+  const file = serie ? serie.eps : SEULES;
   const place = file.indexOf(h);
   const avant = file[place - 1];
   const apres = file[place + 1];
   app.innerHTML = `
   <a class="retour" href="#/histoires">← Les histoires</a>
   <section class="card hist-tete">
-    ${h.serie ? `<p class="ep-band">${FEUILLETON.emoji} ${esc(FEUILLETON.titre)} · épisode ${h.ep} sur ${EPISODES.length}</p>` : ''}
+    ${serie ? `<p class="ep-band">${serie.emoji} ${esc(serie.titre)} · épisode ${h.ep} sur ${serie.eps.length}</p>` : ''}
     <span class="hist-em gros">${h.emoji}</span>
     <h2>${esc(h.titre)}</h2>
     <p class="hz moyen" lang="zh-CN">${esc(h.zh)}</p>
