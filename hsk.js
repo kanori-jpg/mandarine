@@ -124,6 +124,7 @@ function hsk() {
   </section>
 
   ${hskBlocCible()}
+  ${hskBlocCopies()}
 
   <section class="card mt">
     <h3>Les six niveaux</h3>
@@ -602,6 +603,9 @@ function hskBlanc(niv) {
     if (record) S.best['blanc' + niv] = total;
     S.stats.q += donnees.length;
     S.stats.ok += donnees.filter((d) => d.juste).length;
+    // On garde les douze dernières copies : de quoi voir une pente, pas de quoi
+    // alourdir la sauvegarde.
+    S.hskCopies = [...(S.hskCopies || []), { d: dayKey(), niv, notes: notes.map((n) => n.note), total, sur: reg.sur }].slice(-12);
     save();
     addXP(Math.round(total / 10));
     if (recu) confetti();
@@ -750,3 +754,92 @@ function hskBlanc(niv) {
   };
 }
 routes.blanc = hskBlanc;
+
+
+/* ====== Les copies d'avant ====== */
+
+// Où aller travailler quand une épreuve coince. Ce sont les pages du site qui font le
+// plus pour chacune — pas un lien de politesse.
+const HSK_OU = {
+  '听力': ['À l’oreille', '#/ecouter', 'des annonces qu’on entend sans rien voir : c’est l’exercice le plus proche de l’épreuve'],
+  '阅读': ['Dans la vraie vie', '#/documents', 'des textes denses où l’on cherche une information, sans tout comprendre'],
+  '书写': ['Remettre dans l’ordre', '#/ordre', 'dix phrases à reconstruire, l’exercice exact de la première partie de l’écrit'],
+};
+
+function hskBlocCopies() {
+  const copies = S.hskCopies || [];
+  if (!copies.length) return '';
+
+  const dernier = copies[copies.length - 1];
+  const memeNiv = copies.filter((c) => c.niv === dernier.niv);
+  // La moyenne par épreuve ne se calcule que sur un même niveau : mélanger un blanc
+  // de HSK 1 et un de HSK 4 ne dirait rien de la faiblesse.
+  const moyennes = dernier.notes.map((_, k) => Math.round(memeNiv.reduce((a, c) => a + (c.notes[k] || 0), 0) / memeNiv.length));
+  const noms = HSK_BLANC[dernier.niv].parts.map((p) => p[0]);
+  const faible = noms[moyennes.indexOf(Math.min(...moyennes))];
+  const ou = HSK_OU[faible];
+
+  // Un graphique à barres, une par copie, avec la barre de reçu en pointillé.
+  // La boîte est large de 600 quel que soit le nombre de copies : le dessin remplit
+  // alors la carte au lieu de se tasser au milieu, et les barres s'écartent toutes
+  // seules quand il y en a peu.
+  const H = 120, L = 600;
+  const pas = L / copies.length;
+  const larg = Math.min(46, pas * 0.5);
+  const barres = copies.map((c, k) => {
+    const x = Math.round(k * pas + (pas - larg) / 2);
+    const h = Math.round((c.total / c.sur) * (H - 18));
+    const passe = c.total >= HSK_BLANC[c.niv].recu;
+    return `<g>
+      <rect x="${x}" y="${H - 18 - h}" width="${larg}" height="${h}" rx="4" fill="${passe ? 'var(--green)' : 'var(--accent)'}" opacity="${k === copies.length - 1 ? 1 : .55}"></rect>
+      <text x="${x + larg / 2}" y="${H - 18 - h - 4}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">${c.total}</text>
+      <text x="${x + larg / 2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">HSK ${c.niv}</text>
+    </g>`;
+  }).join('');
+  // La barre de reçu se trace en pourcentage, pas en points : les copies affichées
+  // peuvent être de niveaux différents (sur 200 ou sur 300), et le trait doit valoir
+  // pour toutes. On est reçu à 60 % partout.
+  const yRecu = H - 18 - Math.round(0.6 * (H - 18));
+
+  return `
+  <section class="card mt">
+    <div class="row entre">
+      <h3>Tes blancs</h3>
+      <span class="pastille">${copies.length} copie${copies.length > 1 ? 's' : ''}</span>
+    </div>
+    <div class="hsk-courbe">
+      <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Les notes de tes blancs d’épreuve">
+        <line x1="0" y1="${yRecu}" x2="${L}" y2="${yRecu}" stroke="currentColor" stroke-dasharray="4 4" opacity=".45"></line>
+        <text x="2" y="${yRecu - 4}" font-size="10" fill="currentColor" opacity=".6">reçu : 60 %</text>
+        ${barres}
+      </svg>
+    </div>
+    <p class="sub">Le chiffre sous chaque barre est le niveau passé. La dernière : <b>${dernier.total}/${dernier.sur}</b> au HSK ${dernier.niv}, le ${new Date(dernier.d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.</p>
+    <div class="hsk-notes">
+      ${moyennes.map((m, k) => `<div><b>${m}</b><small lang="zh-CN">${noms[k]}</small><small class="sub">moyenne</small></div>`).join('')}
+    </div>
+    <p class="mt">Sur ${memeNiv.length} blanc${memeNiv.length > 1 ? 's' : ''} de HSK ${dernier.niv}, c’est
+    <b lang="zh-CN">${faible}</b> qui tient le moins. ${ou ? `Va travailler là : <a href="${ou[1]}">${esc(ou[0])}</a> — ${esc(ou[2])}.` : ''}</p>
+  </section>`;
+}
+
+/* ====== Le rappel à l'accueil ====== */
+// Appelé par accueil() dans app.js, qui ne sait pas si ce fichier est chargé : il teste
+// l'existence de la fonction avant de l'appeler.
+function hskRappel() {
+  const c = S.hskCible;
+  if (!c || !HSK_BLANC[c.niv]) return '';
+  const jours = Math.max(0, Math.round((new Date(c.date + 'T12:00:00') - new Date()) / 86400000));
+  const e = hskCibleEtat(c.niv);
+  const reste = Math.max(0, e.mots - e.sus);
+  const parJour = jours ? Math.ceil(reste / jours) : reste;
+  return `
+  <a class="card mt hsk-rappel" href="#/hsk">
+    <span class="hsk-r-em">📜</span>
+    <span class="hsk-r-txt">
+      <b>HSK ${c.niv} — ${jours ? `dans ${jours} jour${jours > 1 ? 's' : ''}` : 'c’est aujourd’hui'}</b>
+      <small>${jours ? `${reste} mots à savoir, soit ${parJour} par jour` : 'pièce d’identité, et en avance : on ne rentre pas après le début de l’écoute'}</small>
+    </span>
+    <span class="hsk-r-fleche">→</span>
+  </a>`;
+}

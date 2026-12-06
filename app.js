@@ -78,7 +78,7 @@ const defaults = () => ({
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
   sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
-  voixHumaines: true, voixRefusees: {}, hskCible: null,
+  voixHumaines: true, voixRefusees: {}, hskCible: null, hskCopies: [],
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
@@ -438,6 +438,8 @@ function accueil() {
       ${sayBtn(mot.hz, '🔊 Écouter')}
     </div>
   </section>
+
+  ${typeof hskRappel === 'function' ? hskRappel() : ''}
 
   <section class="card mt">
     <div class="row entre">

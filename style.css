@@ -989,3 +989,13 @@ body.avec-pc-bandeau { padding-bottom: 74px; }
   font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--card); color: var(--ink);
 }
+
+/* L'historique des blancs, et le rappel à l'accueil */
+.hsk-courbe { margin: 12px 0 4px; color: var(--ink); }
+.hsk-courbe svg { width: 100%; height: auto; max-height: 150px; display: block; }
+
+.hsk-rappel { display: flex; align-items: center; gap: 14px; border-left: 5px solid var(--accent); }
+.hsk-r-em { font-size: 1.7rem; flex: none; }
+.hsk-r-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hsk-r-txt small { color: var(--muted); font-size: .85rem; }
+.hsk-r-fleche { flex: none; color: var(--accent); font-size: 1.1rem; }

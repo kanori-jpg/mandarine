@@ -429,6 +429,36 @@ travaillés sur les quatorze derniers** (`S.days`) : l'historique des mots appri
 jour n'est pas gardé, donc la page ne prétend pas le connaître. Elle met les deux
 chiffres côte à côte et laisse conclure.
 
+### Les copies d'avant
+
+Chaque blanc rendu se range dans `S.hskCopies` — date, niveau, note par épreuve, total —
+et on n'en garde que **douze** : de quoi voir une pente, pas de quoi alourdir la
+sauvegarde. La page en tire un graphique à barres et, surtout, une phrase : quelle
+épreuve tient le moins, et où aller la travailler (`HSK_OU` : 听力 → « À l'oreille »,
+阅读 → « Dans la vraie vie », 书写 → l'exercice d'ordre).
+
+Deux précautions de lecture, qui sont tout l'intérêt du bloc :
+
+- **La moyenne par épreuve ne se calcule que sur un même niveau.** Mélanger un blanc de
+  HSK 1 et un de HSK 4 ne dirait rien d'une faiblesse ; seules les copies du dernier
+  niveau passé comptent.
+- **La barre de reçu se trace en pourcentage, pas en points.** Les copies affichées
+  peuvent être sur 200 (niveaux 1 et 2) ou sur 300 (niveaux 3 et plus) ; un trait à
+  « 180 points » ne voudrait rien dire pour la moitié d'entre elles. On est reçu à 60 %
+  partout, donc le trait est à 60 %, et il vaut pour toutes les barres.
+
+Le graphique a une boîte large de 600 quel que soit le nombre de copies : le dessin
+remplit la carte au lieu de se tasser au milieu, et les barres s'écartent toutes seules
+quand il y en a peu.
+
+### Le rappel à l'accueil
+
+Quand une date est fixée, `hskRappel()` pose une ligne entre la bannière et le programme
+du jour : le niveau, les jours qui restent, et combien de mots par jour. `accueil()`
+(dans `app.js`) l'appelle en testant d'abord `typeof hskRappel === 'function'` — `hsk.js`
+se charge après `app.js`, et l'accueil doit continuer de s'afficher si ce fichier
+disparaît un jour.
+
 ### Les ratés du blanc repartent en cartes
 
 Sur la copie rendue, les questions qui portaient sur **un mot précis** (听力 · un mot,
