@@ -378,6 +378,20 @@ function lecon(id) {
 routes.lecon = lecon;
 
 /* ============ Grammaire ============ */
+
+/* Les points rangés par famille, dans l'ordre de GRAM_GROUPES. Ce qui n'entre dans
+   aucune famille connue n'est pas perdu : ça finit sous « Le reste », pour qu'un point
+   ajouté sans champ groupe se voie au lieu de disparaître de la page. */
+function famillesGrammaire() {
+  const fams = GRAM_GROUPES
+    .map(([id, nom, sous]) => [nom, sous, GRAMMAIRE.filter((g) => g.groupe === id)])
+    .filter(([, , pts]) => pts.length);
+  const connus = new Set(GRAM_GROUPES.map(([id]) => id));
+  const restants = GRAMMAIRE.filter((g) => !connus.has(g.groupe));
+  if (restants.length) fams.push(['Le reste', 'Pas encore rangés dans une famille.', restants]);
+  return fams;
+}
+
 function grammaire(id) {
   if (id) {
     const g = GRAMMAIRE.find((x) => x.id === id);
@@ -387,7 +401,7 @@ function grammaire(id) {
       app.innerHTML = `
       <a class="retour" href="#/grammaire">← La grammaire</a>
       <section class="card">
-        <small>Point ${i + 1} / ${GRAMMAIRE.length}</small>
+        <small>Point ${i + 1} / ${GRAMMAIRE.length}${(GRAM_GROUPES.find(([q]) => q === g.groupe) || [])[1] ? ` · ${esc(GRAM_GROUPES.find(([q]) => q === g.groupe)[1])}` : ''}</small>
         <h2>${esc(g.titre)}</h2>
         <p class="resume">${esc(g.resume)}</p>
         <p>${esc(g.texte)}</p>
@@ -411,11 +425,14 @@ function grammaire(id) {
     <div class="jauge"><i style="width:${Math.round((S.gramVues.length / GRAMMAIRE.length) * 100)}%"></i></div>
   </section>
   <div class="gram-liste mt">
-    ${GRAMMAIRE.map((g, i) => `<a class="gram-case${S.gramVues.includes(g.id) ? ' vue' : ''}" href="#/grammaire/${g.id}">
-      <span class="gram-n">${i + 1}</span>
-      <span><b>${esc(g.titre)}</b><small>${esc(g.resume)}</small></span>
-      <span class="gram-fl">→</span>
-    </a>`).join('')}
+    ${famillesGrammaire().map(([nom, sous, pts]) => `
+      <h3 class="mt">${esc(nom)} <small>${pts.filter((g) => S.gramVues.includes(g.id)).length} / ${pts.length}</small></h3>
+      <p class="sub">${esc(sous)}</p>
+      ${pts.map((g) => `<a class="gram-case${S.gramVues.includes(g.id) ? ' vue' : ''}" href="#/grammaire/${g.id}">
+        <span class="gram-n">${GRAMMAIRE.indexOf(g) + 1}</span>
+        <span><b>${esc(g.titre)}</b><small>${esc(g.resume)}</small></span>
+        <span class="gram-fl">→</span>
+      </a>`).join('')}`).join('')}
   </div>`;
 }
 routes.grammaire = grammaire;

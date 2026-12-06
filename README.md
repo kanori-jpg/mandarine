@@ -29,7 +29,7 @@ hors connexion fonctionnent.
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
-| **Grammaire** | 33 points, du « pas de conjugaison » au 比 de la comparaison |
+| **Grammaire** | 100 points rangés en 9 familles, du « pas de conjugaison » au 连…都 de l’insistance |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
 | **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
@@ -567,24 +567,48 @@ dictionnaire du site, et `decouper()` y ferait n'importe quoi. Pinyin et traduct
 
 ### La grammaire
 
-Trente et un points dans `GRAMMAIRE` (contenu.js), chacun `{ id, titre, resume, texte, ex, piege }`.
-Les vingt et un premiers couvrent le socle HSK 1-2. Les dix derniers — 过, 着, 把, 被, les
-compléments de résultat et de direction, 得, les couples (虽然…但是), 如果…就, 越来越 — ont été
-ajoutés parce qu'il y avait un trou : les dialogues des leçons employaient 过 vingt-six fois,
-着 dix fois et 把 neuf fois sans qu'aucune fiche ne les explique. On lisait des phrases qu'on
-n'avait pas les moyens de comprendre.
+Cent points dans `GRAMMAIRE` (contenu.js), chacun
+`{ id, groupe, titre, resume, texte, ex, piege }`.
+
+**Les neuf familles.** À trente-trois points, une liste à plat se lisait encore ; à cent, non.
+Chaque point porte donc un `groupe`, et `GRAM_GROUPES` (en tête du même fichier) donne l'ordre
+et le nom des familles. La page les affiche l'une après l'autre avec son compteur de points lus,
+et la numérotation reste globale — le point 57 reste le 57e, dans sa famille. L'ordre de
+`GRAMMAIRE` suit celui des familles, donc le parcours les sème dans cet ordre-là.
+
+| famille | points | ce qu'elle couvre |
+| --- | --- | --- |
+| `phrase` | 18 | l'ordre des mots, 是, 很, 有, les deux négations, les questions, 也 / 都 / 还 / 只 / 再 / 又 / 就 / 才 |
+| `noms` | 10 | classificateurs, nombres, 二 et 两, 半 et 多, 每…都, 所有 / 全 / 整个 |
+| `degres` | 8 | 太…了, 有点儿 et 一点儿, 比, 跟…一样, 最, 得, 越来越 |
+| `lieu` | 8 | 在, la place du complément de lieu, 上/下/里/外, 从…到, 离, 往, 来 et 去, verbe + direction + 来/去 |
+| `temps` | 9 | le moment avant le verbe, l'heure, …的时候, 以前 / 以后, 刚, 快要…了, 还没…呢, la fréquence |
+| `verbe` | 20 | 了 (les deux), 过, 着, le verbe redoublé, 一下, durée et nombre de fois, les verbes séparables, 看得懂 / 看不懂, 是…的, 把, 被 |
+| `modaux` | 7 | 会 / 能 / 可以, 要 / 想 / 喜欢, 应该 / 必须 / 得, 别 / 不用, 可能 / 也许 / 一定, 敢 / 肯, 好像 |
+| `liens` | 16 | les couples (虽然…但是, 因为…所以), 如果…就, 既然…就, 只要…就 et 只有…才, 不管…都, 一…就, 除了…以外, 连…都 |
+| `ton` | 4 | 请 / 麻烦 / 劳驾, 啊 / 呀 / 嘛, la question qui n'en est pas une (难道, 不是…吗), 对了 / 其实 / 反正 |
+
+Un point sans `groupe` connu n'est pas perdu : `famillesGrammaire()` (pages.js) le met à la fin
+sous « Le reste ». Mieux vaut le voir dépasser que le voir disparaître.
 
 Le `piege` n'est pas décoratif : c'est la faute que fait un francophone. Si tu ajoutes un
-point, écris-le, ou n'ajoute pas le point.
+point, écris-le, ou n'ajoute pas le point. C'est la règle qui a décidé du contenu des
+soixante-sept points ajoutés : chacun répond à une faute précise — le lieu placé après le
+verbe, « encore » traduit par 又 quand c'est 再, 很 glissé dans une phrase en 比, 还没 suivi
+d'un 了, 只要 marié à 才.
+
+Les exemples ne passent pas par `decouper()` : la page de grammaire les affiche en entier, mot
+par mot non cliquable. Ils n'ont donc pas besoin d'entrée dans `MOTS_COURANTS` — mais ils
+passent par `outils/sons.py` comme le reste, et chaque exemple neuf fabrique un son.
 
 ### Mon parcours
 
-Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, trente-trois points de
+Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, cent points de
 grammaire, soixante-cinq histoires (plus les quarante-deux épisodes des sept feuilletons),
 dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-339 en tout.
+413 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les
