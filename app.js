@@ -358,6 +358,9 @@ $('#nav').innerHTML = GROUPES_RAIL.map((g) => g.map(infoPage).filter(Boolean).ma
 function appliquerTheme() {
   document.documentElement.dataset.theme = S.theme || 'encre';
   document.documentElement.dataset.nuit = S.night ? 'oui' : 'non';
+  // Chaque thème a sa peinture. decor.js est chargé avant app.js, mais on teste
+  // quand même : la coquille doit tenir debout si ce fichier manque.
+  if (typeof dessinerDecor === 'function') dessinerDecor();
   $('#btnNuit').textContent = S.night ? '☀️ Mode jour' : '🌙 Mode nuit';
   $$('#railThemes [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === (S.theme || 'encre')));
 }
@@ -387,6 +390,9 @@ function route() {
   cleanup();
   stopAudio();
   const [vue = '', ...args] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  // Le voile du décor s'ouvre sur l'accueil et nulle part ailleurs : c'est là que
+  // la peinture du thème se regarde ; sur une page de leçon elle gênerait.
+  document.documentElement.dataset.vue = routes[vue] ? vue : '';
   (routes[vue] || accueil)(...args);
   const actif = ['quiz', 'tons', 'memoire', 'chrono', 'clavier', 'jour'].includes(vue) ? 'jeux' : ['lecon'].includes(vue) ? 'lecons' : vue === 'tracer' ? 'caracteres' : vue === 'histoire' ? 'histoires' : vue === 'document' ? 'documents' : vue;
   $$('#nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#/' + actif));
@@ -420,21 +426,26 @@ function accueil() {
     ['Mon espace', ['decouvrir', 'hsk', 'progres']],
   ];
   const tuile = (id) => { const a = ACTIVITES.find((x) => x.id === id); return a ? `<a class="tuile" href="#/${a.id}" style="--c:${a.color}"><span class="tuile-em">${a.em}</span><span><b>${a.name}</b><small>${esc(a.desc)}</small></span></a>` : ''; };
+  // Le dicton du thème : chaque maquette portait le sien, et c'est lui autant que
+  // l'image qui donne son ton à l'écran. Si decor.js manque, on s'en passe.
+  const peint = (typeof DECORS === 'object' && DECORS[S.theme || 'encre']) || null;
   app.innerHTML = `
-  <section class="banniere">
-    <div class="ban-encre" aria-hidden="true"></div>
-    <div class="ban-dragon" aria-hidden="true">${dragon()}</div>
-    <div class="ban-txt">
-      <h1><span lang="zh-CN">中文</span> <em>!</em></h1>
-      <p class="ban-salut">${HZ(salut[0], '', salut[1])} · ${PY(salut[1])} — ${salut[2]}</p>
-      <small>${dateFr} · 🔥 ${streakNow()} jour${streakNow() > 1 ? 's' : ''} d’affilée</small>
-      <a class="btn ban-go" href="${due ? '#/cartes/tout' : !S.lecons[prochaine.id] ? `#/lecon/${prochaine.id}` : '#/jeux'}">${due ? `Réviser mes cartes (${due})` : !S.lecons[prochaine.id] ? `Commencer la leçon ${prochaine.id}` : 'Jouer un peu'}</a>
-    </div>
-    <div class="ban-mot">
-      <small>Le mot du jour</small>
+  <header class="sceau">
+    <div class="sceau-dragon" aria-hidden="true">${dragon()}</div>
+    ${peint ? `<p class="sceau-dicton" lang="zh-CN" title="${esc(peint.sens)}">${peint.dicton}</p>` : ''}
+    <h1 class="sceau-titre"><span lang="zh-CN">中文</span> <em>!</em></h1>
+    <p class="sceau-rom">zhongwen</p>
+    <div class="sceau-trait" aria-hidden="true"></div>
+    <p class="sceau-salut">${HZ(salut[0], '', salut[1])} · ${PY(salut[1])} — ${salut[2]}</p>
+    <small class="sceau-date">${dateFr} · 🔥 ${streakNow()} jour${streakNow() > 1 ? 's' : ''} d’affilée</small>
+    <a class="btn" href="${due ? '#/cartes/tout' : !S.lecons[prochaine.id] ? `#/lecon/${prochaine.id}` : '#/jeux'}">${due ? `Réviser mes cartes (${due})` : !S.lecons[prochaine.id] ? `Commencer la leçon ${prochaine.id}` : 'Jouer un peu'}</a>
+  </header>
+
+  <section class="card mot-jour mt">
+    <p class="mot-jour-etiq">Le mot du jour <span lang="zh-CN">今日</span></p>
+    <div class="mot-jour-corps">
       ${HZ(mot.hz, 'grand', mot.py)}
-      ${PY(mot.py)}
-      <b>${esc(mot.fr)}</b>
+      <span class="mot-jour-sens">${PY(mot.py)}<b>${esc(mot.fr)}</b></span>
       ${sayBtn(mot.hz, '🔊 Écouter')}
     </div>
   </section>
@@ -671,12 +682,12 @@ function ficheMot(w) {
 
 /* ============ Départ ============
    On attend que toutes les pages (pages.js, jeux.js) aient inscrit leurs routes. */
-/* Le dragon est dessiné une seule fois, dans le <template> de la coquille. On le recopie là
-   où on en a besoin : en grand dans la bannière, en fantôme dans le décor de chaque page. */
+/* Le dragon est dessiné une seule fois, dans le <template> de la coquille. On le recopie
+   dans la bannière de l'accueil. Il n'est plus en fantôme derrière les pages : depuis que
+   chaque thème a sa peinture (decor.js), il s'y battait avec les montagnes. */
 const dragon = () => $('#tplDragon').innerHTML;
 
 function demarrer() {
-  $('.decor').insertAdjacentHTML('afterbegin', `<div class="decor-dragon" aria-hidden="true">${dragon()}</div>`);
   appliquerTheme(); header(); majRail(); route();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

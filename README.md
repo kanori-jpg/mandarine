@@ -43,7 +43,8 @@ hors connexion fonctionnent.
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
 parcours.js     le chemin dans l'ordre, ses paliers et leurs contrôles
 hsk.js          l'examen HSK : les niveaux, la date visée, 书写, le blanc d'épreuve
-style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
+decor.js        la peinture de chaque thème : huit compositions en SVG, redessinées
+style.css       tout le style, 12 thèmes (couleurs + couleurs de décor) + mode nuit
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 15 histoires, le feuilleton et les mots de tous les jours (contenu seul)
@@ -314,24 +315,74 @@ dans `body`), encre `--encre`, cinabre `--accent`, titres en Cormorant Garamond 
 trait de pinceau. Les barres et les cartes sont translucides (`--voile` + `backdrop-filter`) :
 le décor se voit à travers.
 
-Le décor lui-même est en SVG dans `index.html`, derrière tout le reste (`.decor`, `z-index: 0`) :
+### Le décor : une peinture par thème
 
-- **Le paysage**, en bas de chaque page — trois chaînes de montagnes de plus en plus pâles,
-  une rive, des pins, deux barques, et **deux pagodes** : une grande sur la rive, une minuscule
-  dans la brume du fond. La pagode est dessinée dans son propre repère (100 × 160, le sol à
-  y = 150) puis posée deux fois ; ses auvents sont creusés et leurs pointes relevées, sans quoi
-  elle ressemble à un sapin. `main` a 190 px de marge en bas, pour lui laisser de la place.
-- **Le dragon**, rangé une seule fois dans `<template id="tplDragon">` et recopié par `app.js`
-  à deux endroits : en grand dans la bannière de l'accueil, où il est fait pour être vu, et
-  en fantôme à gauche du décor fixe, où il passe derrière les pages. C'est un 神龙见首不见尾,
-  « du dragon divin on voit la tête, jamais la queue » : la tête prend toute la place et le
-  corps file dans un nuage. Un dragon entier vu de profil, à cette taille, se lit comme une
-  anguille — c'est pour ça qu'il n'y en a pas.
+Longtemps le site n'a eu qu'**un** décor — un paysage à l'encre en bas de chaque page,
+reteint par `--encre` — et un thème ne changeait donc que des couleurs. Les dix-sept
+maquettes, elles, changeaient trois choses : les couleurs, les polices et **l'image**.
+C'est l'image qui manquait, et c'est elle que `decor.js` rend aux thèmes.
 
-Tout est à `currentColor` : chaque thème et le mode nuit reteignent le décor sans y toucher.
-Les classes du dragon ne disent que la façon de peindre — `dr-plein` à l'encre, `dr-trait` au
-pinceau, `dr-reserve` et `dr-gap` **réservent le papier** (`fill: var(--bg)`) : l'œil, les plis
-de la crinière et le ventre du nuage sont creusés dans l'encre, pas posés dessus.
+**Huit compositions**, reprises des maquettes, dans `COMPOSITIONS` :
+
+| nom | ce qu'on y voit | thèmes |
+| --- | --- | --- |
+| `rond` | la porte ronde, un paysage dedans, la glycine aux deux coins | glycine, brume |
+| `monts` | trois crêtes, une pagode, deux barques, le reflet, un soleil rouge | encre |
+| `lune` | la grosse lune, un avant-toit qui entre par le coin, le prunier | nuit, prunier |
+| `baie` | la baie, les barques, les lanternes d'or au-dessus de l'eau | lanterne, feux |
+| `val` | une gorge, une cascade, deux pagodes perdues dans la brume | jade |
+| `treille` | la glycine en plein jour, la balustrade blanche | glycinejour |
+| `pont` | un pont en dos d'âne, de la brume, et il neige | neige |
+| `branche` | un aplat, une branche d'encre, deux lanternes, des pétales | pivoine, cerisier |
+
+Deux choses à savoir avant d'y toucher :
+
+- **Les scènes sont dessinées pour la forme de la fenêtre.** Les maquettes étaient des
+  écrans de téléphone, 300 × 640. Étirer ce cadre sur un écran large ovalise la lune et
+  écrase les pavillons ; le recadrer en `slice` n'en montre plus qu'une bande. Alors on
+  garde la hauteur (640) et on **recalcule la largeur** : `W = 640 × largeur/hauteur` de la
+  fenêtre, bornée entre 320 et 1500. Les montagnes s'étalent, la lune reste ronde. Tout ce
+  qui est horizontal se place en fraction de `W`, jamais en pixels. Un redimensionnement
+  redessine, mais seulement si `thème|W` a vraiment changé : sur un téléphone, la barre
+  d'adresse qui se replie envoie un `resize` à chaque scroll.
+- **Les couleurs ne sont pas dans le code.** Chaque thème donne sept variables — `--d-ciel`,
+  `--d-loin`, `--d-pres`, `--d-eau`, `--d-lune`, `--d-fleur`, `--d-trait` — et les
+  compositions ne connaissent qu'elles. Une même scène tient donc dans une nuit violette
+  comme dans un papier crème, et le mode nuit la reteint sans qu'on y pense. Si tu ajoutes
+  un thème, ce sont ces sept-là qu'il ne faut pas oublier, avec `--sur-accent`.
+
+Les pièces se redessinent au lieu d'être copiées : `dCrete` (n sommets tirés au sort, mais
+toujours les mêmes — même graine, même montagne), `dFleur` (cinq pétales ronds, jamais une
+étoile), `dBranche`, `dPavillon`, `dLanterne`, `dGrappe`, `dCachet`, `dPoussiere`, `dOndes`.
+
+**Le voile** fait le reste du travail. Il couvre la peinture partout, qui ne reste qu'en
+lavis derrière le texte — lire sur une montagne est un supplice. Sur l'accueil seulement
+il s'ouvre en haut (`html[data-vue=""]`, posé par `route()`) : c'est là qu'on regarde
+l'image, et c'est là que les maquettes la montraient.
+
+**Le dragon** est rangé une seule fois dans `<template id="tplDragon">`. Il ne hante plus le
+fond des pages — depuis que chaque thème a sa peinture, il s'y battait avec les montagnes ;
+il reste en filigrane dans le coin du sceau de l'accueil. C'est un 神龙见首不见尾, « du dragon
+divin on voit la tête, jamais la queue » : la tête prend toute la place et le corps file dans
+un nuage. Ses classes ne disent que la façon de peindre — `dr-plein` à l'encre, `dr-trait` au
+pinceau, `dr-reserve` et `dr-gap` **réservent le papier** (`fill: var(--bg)`) : l'œil, les
+plis de la crinière et le ventre du nuage sont creusés dans l'encre, pas posés dessus.
+
+### Le sceau : la tête de l'accueil
+
+Les maquettes ne mettaient pas le titre dans une carte. Elles le posaient sur la peinture :
+un **dicton** en petits caractères très espacés, **中文** en grand, la romanisation plus
+espacée encore, un filet de 46 px pour fermer. L'accueil fait pareil (`.sceau`) — plus
+d'encadré, plus de fond, plus de grille à trois colonnes ; le mot du jour descend dans sa
+propre carte en dessous.
+
+Le dicton vient du thème (`DECORS[...].dicton`, avec son sens en `title`) : 笔走龙蛇 sur
+l'encre, 灯火阑珊 sur les feux, 瑞雪兆丰年 sur la neige. C'est lui autant que l'image qui
+donne son ton à l'écran.
+
+Un détail qui n'en est pas un : `.sceau::before` pose un halo couleur papier derrière le
+titre. On ne le voit pas, mais sans lui une branche ou une lune qui passe au mauvais endroit
+rend 中文 illisible. Les maquettes avaient le même.
 
 ## Le poème du jour
 
@@ -595,8 +646,10 @@ leur côté et comptent deux fois dans « mots maîtrisés ».
 
 ### Les thèmes de couleurs
 
-Un thème, ici, n'est pas une image : c'est une ligne de variables dans `style.css`,
-sous `html[data-theme="..."]`, et une entrée dans `PALETTES` (app.js). Rien d'autre.
+Un thème, c'est trois choses : une ligne de variables dans `style.css` sous
+`html[data-theme="..."]`, une entrée dans `PALETTES` (app.js), et une entrée dans
+`DECORS` (decor.js) qui lui donne sa peinture et son dicton. Les sept variables
+`--d-*` de la ligne CSS sont les couleurs de cette peinture (voir « Le décor »).
 Les cinq premiers (encre, lanterne, jade, nuit, pivoine) sont d'origine ; les sept
 suivants — glycine, glycinejour, prunier, feux, neige, cerisier, brume — viennent des
 maquettes de `maquettes.html`, une page à part qui montre dix-sept affiches transposées

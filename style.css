@@ -24,6 +24,9 @@
   --encre: #2f3640;
   --voile: rgba(255, 253, 247, .88);
   --lavis: rgba(146, 132, 104, .10);
+  /* La peinture du thème (decor.js) : ciel, monts du fond, monts du premier plan,
+     eau, la lumière, les fleurs, l'encre des bâtis. Chaque thème les redonne. */
+  --d-ciel: #f3ece1; --d-loin: #b9bdc4; --d-pres: #8d949e; --d-eau: #ece5d8; --d-lune: #fffdf7; --d-fleur: #bf3a2e; --d-trait: #4a4139;
   /* Ce qu'on ecrit PAR-DESSUS l'accent. Blanc tant que l'accent est sombre ;
      les themes sombres ont un accent clair, et doivent donc l'assombrir. */
   --sur-accent: #fff;
@@ -35,24 +38,23 @@
   --t4: #3360c4;
   --t5: #8a8a8a;
 }
-html[data-theme="lanterne"] { --bg: #fcf1e9; --bg2: #f6e3d6; --card: #fffaf6; --line: #eed9c8; --accent: #c6453a; --accent-soft: #fde8e4; --accent-fonce: #96302a; --gold: #e2a33d; --encre: #4a3a33; --voile: rgba(255, 250, 246, .88); --lavis: rgba(170, 120, 90, .10); }
-html[data-theme="jade"] { --bg: #eff5f0; --bg2: #e0ebe3; --card: #fbfefc; --line: #d2e2d7; --accent: #2f8f6a; --accent-soft: #e3f2ea; --accent-fonce: #1f6a4d; --gold: #c9a63f; --encre: #26423a; --voile: rgba(251, 254, 252, .88); --lavis: rgba(80, 130, 105, .10); }
-html[data-theme="nuit"] { --bg: #171c28; --bg2: #121620; --ink: #e9ecf3; --muted: #9aa3b5; --card: #1f2634; --line: #2c3545; --accent: #e8734d; --accent-soft: #33261f; --accent-fonce: #c05435; --gold: #d9b24c; --shadow: 0 10px 30px rgba(0, 0, 0, .35); --encre: #9fb4d6; --voile: rgba(31, 38, 52, .86); --lavis: rgba(120, 150, 200, .10); }
-html[data-theme="pivoine"] { --bg: #fbf0f4; --bg2: #f5e0ea; --card: #fffafc; --line: #eed3e0; --accent: #b5538f; --accent-soft: #fae7f2; --accent-fonce: #8a3a6c; --gold: #d49a4f; --encre: #4a2c3e; --voile: rgba(255, 250, 252, .88); --lavis: rgba(160, 100, 140, .10); }
+html[data-theme="lanterne"] { --bg: #fcf1e9; --bg2: #f6e3d6; --card: #fffaf6; --line: #eed9c8; --accent: #c6453a; --accent-soft: #fde8e4; --accent-fonce: #96302a; --gold: #e2a33d; --encre: #4a3a33; --voile: rgba(255, 250, 246, .88); --lavis: rgba(170, 120, 90, .10); --d-ciel: #f6e3d6; --d-loin: #e8c9b2; --d-pres: #d8ae92; --d-eau: #f3dcca; --d-lune: #fff6ec; --d-fleur: #c6453a; --d-trait: #8a5a44; }
+html[data-theme="jade"] { --bg: #eff5f0; --bg2: #e0ebe3; --card: #fbfefc; --line: #d2e2d7; --accent: #2f8f6a; --accent-soft: #e3f2ea; --accent-fonce: #1f6a4d; --gold: #c9a63f; --encre: #26423a; --voile: rgba(251, 254, 252, .88); --lavis: rgba(80, 130, 105, .10); --d-ciel: #e0ebe3; --d-loin: #c3d9ca; --d-pres: #a5c2ae; --d-eau: #d6e7db; --d-lune: #ffffff; --d-fleur: #2f8f6a; --d-trait: #40614f; }
+html[data-theme="nuit"] { --bg: #171c28; --bg2: #121620; --ink: #e9ecf3; --muted: #9aa3b5; --card: #1f2634; --line: #2c3545; --accent: #e8734d; --accent-soft: #33261f; --accent-fonce: #c05435; --gold: #d9b24c; --shadow: 0 10px 30px rgba(0, 0, 0, .35); --encre: #9fb4d6; --voile: rgba(31, 38, 52, .86); --lavis: rgba(120, 150, 200, .10); --d-ciel: #121620; --d-loin: #26324a; --d-pres: #1b2433; --d-eau: #0f131c; --d-lune: #f3ead6; --d-fleur: #e8734d; --d-trait: #0b0e15; }
+html[data-theme="pivoine"] { --bg: #fbf0f4; --bg2: #f5e0ea; --card: #fffafc; --line: #eed3e0; --accent: #b5538f; --accent-soft: #fae7f2; --accent-fonce: #8a3a6c; --gold: #d49a4f; --encre: #4a2c3e; --voile: rgba(255, 250, 252, .88); --lavis: rgba(160, 100, 140, .10); --d-ciel: #f5e0ea; --d-loin: #ecc6da; --d-pres: #e0acc8; --d-eau: #f7e9f0; --d-lune: #fffafc; --d-fleur: #b5538f; --d-trait: #4a2c3e; }
 /* ---- Les sept thèmes tirés des maquettes (maquettes.html) ----------------
    Chacun est une affiche réduite à ce qui compte : un fond, une carte, un trait
    et un accent. L'accent est toujours la couleur qui dit où cliquer — jamais la
    plus jolie du lot, la plus lisible. Les thèmes sombres redéfinissent aussi
    --ink, --muted et --shadow, sans quoi le texte reste noir sur noir. */
-html[data-theme="glycine"] { --sur-accent: #1d1529; --bg: #120d1c; --bg2: #0b0812; --ink: #f1ecf8; --muted: #9a8fb0; --card: #1e1629; --line: #2f2441; --accent: #b89ad8; --accent-soft: #2a1f3b; --accent-fonce: #8e6fb5; --gold: #ded2b8; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #b3a0cc; --voile: rgba(30, 22, 41, .86); --lavis: rgba(160, 135, 200, .10); }
-html[data-theme="glycinejour"] { --bg: #f3f0fa; --bg2: #e7e0f3; --card: #ffffff; --line: #ded3ef; --accent: #7d5fae; --accent-soft: #efe8fa; --accent-fonce: #5d4486; --gold: #b08a4a; --encre: #4a3d66; --voile: rgba(255, 255, 255, .88); --lavis: rgba(130, 105, 185, .10); }
-html[data-theme="prunier"] { --sur-accent: #0c2538; --bg: #0e2c48; --bg2: #092035; --ink: #eaf4fb; --muted: #93b3cb; --card: #164059; --line: #23536f; --accent: #8fd0f0; --accent-soft: #123b52; --accent-fonce: #5aa8d0; --gold: #e8d9a8; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #bfe3f7; --voile: rgba(22, 64, 89, .86); --lavis: rgba(140, 200, 240, .10); }
-html[data-theme="feux"] { --sur-accent: #2e2208; --bg: #241d2f; --bg2: #1a1524; --ink: #fdf3e3; --muted: #ad9eb6; --card: #332a42; --line: #443958; --accent: #f0c070; --accent-soft: #3a2e22; --accent-fonce: #cf9f4c; --gold: #f0c070; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #c9b0d8; --voile: rgba(51, 42, 66, .86); --lavis: rgba(200, 160, 230, .10); }
-html[data-theme="neige"] { --bg: #e6ecf7; --bg2: #d4dded; --card: #fbfdff; --line: #cbd8ea; --accent: #3f6596; --accent-soft: #e2eaf7; --accent-fonce: #2c4a73; --gold: #b89a4e; --encre: #2c3a58; --voile: rgba(251, 253, 255, .88); --lavis: rgba(90, 120, 170, .10); }
-html[data-theme="cerisier"] { --bg: #fdeef1; --bg2: #f9dde3; --card: #fffafb; --line: #f2d2da; --accent: #c53a52; --accent-soft: #fde4e9; --accent-fonce: #97283c; --gold: #d09a4e; --encre: #4a2730; --voile: rgba(255, 250, 251, .88); --lavis: rgba(190, 110, 135, .10); }
-html[data-theme="brume"] { --sur-accent: #2a1c3c; --bg: #342548; --bg2: #271b38; --ink: #efe4f8; --muted: #a995c0; --card: #432f5d; --line: #564073; --accent: #cbaae2; --accent-soft: #3b2a52; --accent-fonce: #a583c4; --gold: #e0c9a0; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #cbaae2; --voile: rgba(67, 47, 93, .86); --lavis: rgba(180, 150, 220, .10); }
-html[data-nuit="oui"] { --bg: #14171f; --bg2: #0f1218; --ink: #e8ebf1; --muted: #98a0ae; --card: #1c2029; --line: #2a303b; --accent-soft: #2a2420; --shadow: 0 10px 30px rgba(0, 0, 0, .4); --encre: #8fa4c4; --voile: rgba(28, 32, 41, .86); --lavis: rgba(110, 140, 190, .09); }
-html[data-nuit="oui"] .ban-encre { opacity: .25; }
+html[data-theme="glycine"] { --sur-accent: #1d1529; --bg: #120d1c; --bg2: #0b0812; --ink: #f1ecf8; --muted: #9a8fb0; --card: #1e1629; --line: #2f2441; --accent: #b89ad8; --accent-soft: #2a1f3b; --accent-fonce: #8e6fb5; --gold: #ded2b8; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #b3a0cc; --voile: rgba(30, 22, 41, .86); --lavis: rgba(160, 135, 200, .10); --d-ciel: #0c0912; --d-loin: #3a2a54; --d-pres: #170f26; --d-eau: #090611; --d-lune: #f6f0dd; --d-fleur: #b3a0cc; --d-trait: #0e0a18; }
+html[data-theme="glycinejour"] { --bg: #f3f0fa; --bg2: #e7e0f3; --card: #ffffff; --line: #ded3ef; --accent: #7d5fae; --accent-soft: #efe8fa; --accent-fonce: #5d4486; --gold: #b08a4a; --encre: #4a3d66; --voile: rgba(255, 255, 255, .88); --lavis: rgba(130, 105, 185, .10); --d-ciel: #f3f0fa; --d-loin: #cfc3e4; --d-pres: #b9a9d6; --d-eau: #e7e0f3; --d-lune: #ffffff; --d-fleur: #9377c4; --d-trait: #9c8aa8; }
+html[data-theme="prunier"] { --sur-accent: #0c2538; --bg: #0e2c48; --bg2: #092035; --ink: #eaf4fb; --muted: #93b3cb; --card: #164059; --line: #23536f; --accent: #8fd0f0; --accent-soft: #123b52; --accent-fonce: #5aa8d0; --gold: #e8d9a8; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #bfe3f7; --voile: rgba(22, 64, 89, .86); --lavis: rgba(140, 200, 240, .10); --d-ciel: #0e2c48; --d-loin: #2d6089; --d-pres: #0a2238; --d-eau: #092035; --d-lune: #eef7ff; --d-fleur: #f4fbff; --d-trait: #0a2238; }
+html[data-theme="feux"] { --sur-accent: #2e2208; --bg: #241d2f; --bg2: #1a1524; --ink: #fdf3e3; --muted: #ad9eb6; --card: #332a42; --line: #443958; --accent: #f0c070; --accent-soft: #3a2e22; --accent-fonce: #cf9f4c; --gold: #f0c070; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #c9b0d8; --voile: rgba(51, 42, 66, .86); --lavis: rgba(200, 160, 230, .10); --d-ciel: #271f33; --d-loin: #4b3d60; --d-pres: #3b3049; --d-eau: #2b2338; --d-lune: #f8ecd2; --d-fleur: #f0c070; --d-trait: #191322; }
+html[data-theme="neige"] { --bg: #e6ecf7; --bg2: #d4dded; --card: #fbfdff; --line: #cbd8ea; --accent: #3f6596; --accent-soft: #e2eaf7; --accent-fonce: #2c4a73; --gold: #b89a4e; --encre: #2c3a58; --voile: rgba(251, 253, 255, .88); --lavis: rgba(90, 120, 170, .10); --d-ciel: #dae2f2; --d-loin: #c3d2ea; --d-pres: #8fa2c4; --d-eau: #e9eff9; --d-lune: #ffffff; --d-fleur: #ffffff; --d-trait: #5d6b86; }
+html[data-theme="cerisier"] { --bg: #fdeef1; --bg2: #f9dde3; --card: #fffafb; --line: #f2d2da; --accent: #c53a52; --accent-soft: #fde4e9; --accent-fonce: #97283c; --gold: #d09a4e; --encre: #4a2730; --voile: rgba(255, 250, 251, .88); --lavis: rgba(190, 110, 135, .10); --d-ciel: #f9dde3; --d-loin: #f6b9c3; --d-pres: #f2c7cf; --d-eau: #fdeef1; --d-lune: #fffafb; --d-fleur: #d0404f; --d-trait: #2b2326; }
+html[data-theme="brume"] { --sur-accent: #2a1c3c; --bg: #342548; --bg2: #271b38; --ink: #efe4f8; --muted: #a995c0; --card: #432f5d; --line: #564073; --accent: #cbaae2; --accent-soft: #3b2a52; --accent-fonce: #a583c4; --gold: #e0c9a0; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #cbaae2; --voile: rgba(67, 47, 93, .86); --lavis: rgba(180, 150, 220, .10); --d-ciel: #3f2d58; --d-loin: #4b3666; --d-pres: #36274d; --d-eau: #2b1f3e; --d-lune: #e4d4f2; --d-fleur: #cbaae2; --d-trait: #241a34; }
+html[data-nuit="oui"] { --bg: #14171f; --bg2: #0f1218; --ink: #e8ebf1; --muted: #98a0ae; --card: #1c2029; --line: #2a303b; --accent-soft: #2a2420; --shadow: 0 10px 30px rgba(0, 0, 0, .4); --encre: #8fa4c4; --voile: rgba(28, 32, 41, .86); --lavis: rgba(110, 140, 190, .09); --d-ciel: #0f1218; --d-loin: #212938; --d-pres: #161c27; --d-eau: #0c0f14; --d-lune: #e8ebf1; --d-fleur: #8fa4c4; --d-trait: #090b0f; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -230,29 +232,47 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .onglets a { padding: 8px 15px; border-radius: 999px; font-weight: 800; background: var(--card); border: 1px solid var(--line); font-size: .9rem; }
 .onglets a.on { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
 
-/* ============ L'accueil ============ */
-.banniere {
-  position: relative; display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: center;
-  background: linear-gradient(135deg, var(--bg2), var(--card)); border: 1px solid var(--line);
-  border-radius: 22px; padding: 26px; overflow: hidden;
+/* ============ L'accueil : le sceau ============ */
+/* Les maquettes ne mettaient pas le titre dans une carte : elles le posaient sur
+   la peinture, avec un dicton au-dessus, la romanisation très espacée en dessous
+   et un filet pour fermer. C'est ce qu'on fait ici — pas d'encadré, pas de fond. */
+.sceau { position: relative; text-align: center; padding: 26px 16px 20px; }
+/* Un halo couleur papier derrière le titre. Sans lui, une branche ou une lune qui
+   passe au mauvais endroit rend 中文 illisible. On ne le voit pas, il travaille. */
+.sceau::before {
+  content: ''; position: absolute; z-index: -1;
+  left: 50%; transform: translateX(-50%); top: -30px;
+  width: min(820px, 124%); height: 290px;
+  background: radial-gradient(ellipse at 50% 46%, var(--voile) 0 34%, transparent 72%);
 }
-.ban-encre {
-  position: absolute; inset: 0; opacity: .5; pointer-events: none;
-  background:
-    radial-gradient(60px 36px at 12% 78%, rgba(0, 0, 0, .06), transparent 70%),
-    radial-gradient(130px 70px at 78% 18%, rgba(0, 0, 0, .05), transparent 70%),
-    radial-gradient(90px 48px at 45% 96%, rgba(0, 0, 0, .04), transparent 70%);
+.sceau-dicton {
+  font-family: 'Noto Serif SC', serif; font-size: .8rem; letter-spacing: .42em;
+  text-indent: .42em; color: var(--muted); margin: 0 0 14px;
 }
-.ban-txt { position: relative; }
-.banniere h1 { font-size: 3rem; font-family: 'Noto Serif SC', serif; }
-.banniere h1 em { color: var(--accent); font-style: normal; }
-.ban-salut { font-size: 1.05rem; margin: 0 0 4px; }
-.ban-txt small { color: var(--muted); display: block; margin-bottom: 14px; }
-.ban-go { margin-top: 4px; }
-.ban-mot { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; }
-.ban-mot small { text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 800; font-size: .7rem; display: block; margin-bottom: 6px; }
-.ban-mot .hz { display: block; }
-.ban-mot b { display: block; margin: 4px 0 10px; }
+.sceau-titre {
+  font-family: 'Noto Serif SC', serif; font-weight: 600; margin: 0;
+  font-size: clamp(2.8rem, 6.4vw, 4.4rem); letter-spacing: .14em; text-indent: .14em; line-height: 1;
+}
+.sceau-titre em { font-style: normal; color: var(--accent); }
+.sceau-rom {
+  font-family: var(--serif); font-style: italic; font-size: .82rem;
+  letter-spacing: .56em; text-indent: .56em; color: var(--muted); margin: 12px 0 0;
+}
+.sceau-trait { width: 46px; height: 1px; background: var(--line); margin: 16px auto 18px; }
+.sceau-salut { font-size: 1.05rem; margin: 0 0 4px; }
+.sceau-date { color: var(--muted); display: block; margin-bottom: 16px; }
+
+/* Le mot du jour, tel que la maquette le posait : une étiquette en petites
+   capitales espacées, le mot, son sens, et rien autour. */
+.mot-jour { text-align: center; }
+.mot-jour-etiq {
+  font-size: .68rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 12px;
+}
+.mot-jour-etiq span { letter-spacing: .1em; text-transform: none; color: var(--accent); }
+.mot-jour-corps { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.mot-jour-sens { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.35; }
+.mot-jour-sens b { font-size: 1.05rem; }
 
 .taches { display: flex; flex-direction: column; gap: 8px; }
 .tache { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; background: var(--bg2); }
@@ -519,9 +539,7 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
   .rail-avatar { width: 30px; height: 30px; font-size: 1rem; }
   .rail-themes { left: 8px; right: 8px; bottom: auto; top: 62px; }
   .nav-fl { display: none; }
-  .banniere { grid-template-columns: 1fr; padding: 20px; }
-  .ban-dragon { width: 48%; opacity: .34; right: -18px; }
-  .banniere h1 { font-size: 2.3rem; }
+  .sceau { padding: 16px 8px 14px; }
   .top { padding: 8px 12px; }
   main { padding: 16px 12px 70px; }
   .tb > span:first-child { width: 120px; font-size: .82rem; }
@@ -765,43 +783,33 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
    teints par --encre : chaque thème et le mode nuit les suivent.
    ============================================================ */
 .decor {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  color: var(--encre);
+  /* Derrière tout, mais au-dessus du papier : z-index négatif. Le fond du body
+     reste la couleur du thème, la peinture se pose dessus, le texte par-dessus. */
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
 }
-.decor-paysage {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  width: 100%; height: min(44vh, 360px);
+.decor-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Le voile des maquettes. Partout il couvre la peinture, qui ne reste qu'en lavis
+   derrière le texte — sans lui, lire sur une montagne est un supplice. Sur
+   l'accueil seulement il s'ouvre en haut : c'est là qu'on regarde l'image. */
+.decor-voile { position: absolute; inset: 0; background: var(--voile); }
+html[data-vue=""] .decor-voile {
+  background: linear-gradient(to bottom,
+    transparent 0, transparent 20vh, var(--voile) 58vh, var(--voile) 100%);
 }
-.mt-loin { fill: currentColor; opacity: .11; }
-.mt-milieu { fill: currentColor; opacity: .16; }
-.mt-pres { fill: currentColor; opacity: .24; }
-.mt-pres .pins path, .mt-pres .barques path {
-  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+@media (max-width: 760px) {
+  html[data-vue=""] .decor-voile {
+    background: linear-gradient(to bottom, transparent 0, transparent 8vh, var(--voile) 38vh, var(--voile) 100%);
+  }
 }
-.mt-temple { opacity: .34; }
-.mt-temple-loin { opacity: .13; }
-.pagode path { fill: currentColor; }
-.pagode .pag-jour { fill: var(--bg); }
 
 .dragon { display: block; width: 100%; height: auto; }
-/* Le fantôme : à gauche, retourné, assez pâle pour ne jamais gêner une lecture. */
-.decor-dragon {
-  position: absolute; left: -7vw; top: 22vh;
-  width: min(32vw, 340px); opacity: .08; transform: scaleX(-1);
+/* Le dragon ne hante plus le fond : la peinture du thème y est. Il reste sur
+   l'accueil, en filigrane dans le coin du sceau. */
+.sceau-dragon {
+  position: absolute; right: 1%; top: -6px; width: min(240px, 32%);
+  color: var(--encre); opacity: .16; pointer-events: none;
 }
-/* Celui de la bannière, lui, est fait pour être vu. Dès qu'il y a de la place il prend sa
-   propre colonne, entre le titre et le mot du jour ; sur un téléphone il se replie dans le
-   coin, derrière le texte. */
-.ban-dragon {
-  position: absolute; right: -14px; top: -10px; width: min(40%, 215px);
-  color: var(--encre); opacity: .5; pointer-events: none;
-}
-@media (min-width: 880px) {
-  .banniere { grid-template-columns: 1.7fr 170px 1.05fr; }
-  .ban-txt { order: 1; }
-  .ban-dragon { order: 2; position: static; width: 170px; opacity: .75; align-self: center; }
-  .ban-mot { order: 3; }
-}
+@media (max-width: 860px) { .sceau-dragon { display: none; } }
 /* dr-reserve, dr-gap et le ventre du nuage sont peints couleur papier : l'œil, les plis de la
    crinière et la queue avalée se creusent dans l'encre au lieu d'être dessinés par-dessus. */
 .dr-plein { fill: currentColor; stroke: none; }
@@ -811,18 +819,6 @@ body:has(.mot-bar:not([hidden])) .bulle-son { bottom: 92px; }
 .dr-nuage { fill: var(--bg); stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
 .dr-brume { fill: none; stroke: currentColor; stroke-linecap: round; opacity: .5; }
 
-/* Sur un téléphone, le dragon passerait derrière le titre : il remonte dans le coin */
-@media (max-width: 760px) {
-  .decor-dragon { top: 30vh; left: -14vw; width: 58vw; opacity: .07; }
-  .decor-paysage { height: min(30vh, 240px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .decor-dragon { animation: dragon-souffle 26s ease-in-out infinite; }
-}
-@keyframes dragon-souffle {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-14px, 10px, 0); }
-}
 
 /* ============ Le poème du jour ============ */
 .poeme { text-align: center; }

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Serif+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <!-- Les tracés des caractères (1 Mo) : chargés tranquillement en arrière-plan, puis gardés
        hors connexion ; le site ne les lit qu'à la première fiche ouverte (voir tracer.js). -->
   <link rel="prefetch" as="script" href="traces.js?v=15">
@@ -26,65 +26,15 @@
        <template> en fantôme. Tout est à currentColor : les thèmes et le mode nuit le
        reteignent tout seuls. -->
   <div class="decor" aria-hidden="true">
-
-    <svg class="decor-paysage" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <!-- les monts du fond, dans la brume -->
-      <path class="mt-loin" d="M0 300q60-50 110-32 40 14 70-18 35-38 70-4 35 34 70 16 40-20 80 16 40 36 80 12 40-24 80 6 40 30 90 4 50-26 100 2 50 28 100-2 50-30 110-4 60 34 140-4v124H0z"/>
-      <!-- les monts du milieu -->
-      <path class="mt-milieu" d="M0 344q80-42 130-22 40 16 80-20 50-44 90 0 40 44 90 24 40-16 80 16 50 40 100 12 50-28 110-2 60 26 120-6 60-32 120 4 60 36 120-4v110H0z"/>
-      <!-- la rive, le temple et les pins -->
-      <g class="mt-pres">
-        <path d="M0 392q100-22 190-8 90 14 170-4 90-20 180 2 80 18 160-4 80-22 170-4 90 18 180-16h150v62H0z"/>
-        <!-- trois pins au bord de l'eau -->
-        <g class="pins">
-          <path d="M214 392v-34m-16 10q16-6 32 0-14-10-16-14-4 6-16 14zm2-14q14-6 28 0-12-8-14-12-3 5-14 12z"/>
-          <path d="M248 392v-26m-12 8q12-5 24 0-10-8-12-11-3 4-12 11z"/>
-          <path d="M1012 392v-40m-18 12q18-7 36 0-16-11-18-16-5 7-18 16zm3-16q15-6 30 0-13-9-15-13-3 5-15 13z"/>
-        </g>
-        <!-- deux barques sur l'eau -->
-        <g class="barques">
-          <path d="M470 406q14 8 34 8t34-8q-16 4-34 4t-34-4zM494 398v-10h12v10"/>
-          <path d="M660 412q10 6 24 6t24-6q-12 3-24 3t-24-3z"/>
-        </g>
-      </g>
-      <!-- Les temples. Une pagode à cinq étages sur la rive, peinte un peu plus encrée que
-           le reste (sinon elle se fond dans le gris du premier plan), et la même en tout petit
-           sur les monts du fond : la distance se lit à la taille et à la pâleur. -->
-      <g class="mt-temple">
-        <g class="pagode" transform="translate(752,242)">
-          <path d="M18,156h64v6H18zM22,150h56v6H22z"/>
-          <path d="M27,128h46v22h-46z"/>
-          <path d="M14,122C24,129 36,124 50,116C64,124 76,129 86,122C74,132 62,134 50,134C38,134 26,132 14,122Z"/>
-          <path d="M30,102h40v20h-40z"/>
-          <path d="M18,96C28,103 40,98 50,90C60,98 72,103 82,96C70,106 58,108 50,108C42,108 30,106 18,96Z"/>
-          <path d="M33,78h34v18h-34z"/>
-          <path d="M22,72C32,79 44,74 50,66C56,74 68,79 78,72C66,82 54,84 50,84C46,84 34,82 22,72Z"/>
-          <path d="M36,56h28v16h-28z"/>
-          <path d="M26,50C36,57 48,52 50,44C52,52 64,57 74,50C62,60 50,62 50,62C50,62 38,60 26,50Z"/>
-          <path d="M39,36h22v14h-22z"/>
-          <path d="M30,30C40,37 52,32 50,24C48,32 60,37 70,30C58,40 46,42 50,42C54,42 42,40 30,30Z"/>
-          <path class="pag-jour" d="M44,150v-14q6,-6 12,0v14z"/>
-          <path d="M48,36V18h4v18zM50,6l4,10h-8zM46,22h8v3h-8z"/>
-        </g>
-      </g>
-      <g class="mt-temple-loin">
-        <g class="pagode" transform="translate(264,255) scale(.5)">
-          <path d="M18,156h64v6H18zM22,150h56v6H22z"/>
-          <path d="M27,128h46v22h-46z"/>
-          <path d="M14,122C24,129 36,124 50,116C64,124 76,129 86,122C74,132 62,134 50,134C38,134 26,132 14,122Z"/>
-          <path d="M30,102h40v20h-40z"/>
-          <path d="M18,96C28,103 40,98 50,90C60,98 72,103 82,96C70,106 58,108 50,108C42,108 30,106 18,96Z"/>
-          <path d="M33,78h34v18h-34z"/>
-          <path d="M22,72C32,79 44,74 50,66C56,74 68,79 78,72C66,82 54,84 50,84C46,84 34,82 22,72Z"/>
-          <path d="M36,56h28v16h-28z"/>
-          <path d="M26,50C36,57 48,52 50,44C52,52 64,57 74,50C62,60 50,62 50,62C50,62 38,60 26,50Z"/>
-          <path d="M39,36h22v14h-22z"/>
-          <path d="M30,30C40,37 52,32 50,24C48,32 60,37 70,30C58,40 46,42 50,42C54,42 42,40 30,30Z"/>
-          <path class="pag-jour" d="M44,150v-14q6,-6 12,0v14z"/>
-          <path d="M48,36V18h4v18zM50,6l4,10h-8zM46,22h8v3h-8z"/>
-        </g>
-      </g>
-    </svg>
+    <!-- La peinture du thème. decor.js la dessine à la forme de la fenêtre :
+         le viewBox n'est pas fixe, sa largeur se recalcule pour que la lune
+         reste ronde aussi bien sur un téléphone que sur un grand écran. -->
+    <svg id="decorScene" class="decor-scene" preserveAspectRatio="xMidYMid slice"
+         viewBox="0 0 300 640" xmlns="http://www.w3.org/2000/svg"></svg>
+    <!-- Le voile : transparent en haut, pour qu'on voie la peinture derrière le
+         titre, puis opaque dès que le texte commence. C'est exactement ce que
+         faisait le dégradé des maquettes. -->
+    <div class="decor-voile"></div>
   </div>
 
   <!-- Le dragon, dessiné une seule fois : app.js le recopie dans la bannière et dans le décor. -->
@@ -162,7 +112,9 @@
   <script src="histoires.js?v=14"></script>
   <script src="documents.js?v=10"></script>
   <script src="annonces.js?v=2"></script>
-  <script src="app.js?v=21"></script>
+  <!-- Avant app.js : appliquerTheme() y appelle dessinerDecor(). -->
+  <script src="decor.js?v=1"></script>
+  <script src="app.js?v=22"></script>
   <script src="pages.js?v=10"></script>
   <script src="jeux.js?v=1"></script>
   <script src="tracer.js?v=5"></script>
