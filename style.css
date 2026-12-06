@@ -1184,3 +1184,63 @@ html[data-nuit="oui"] {
   .roman-tete { padding: 24px 16px 20px; }
   .roman-resume { text-align: left; font-size: 1.05rem; }
 }
+
+/* ============ À toi de parler ============
+   Le récit dont on décide (parler.js). Trois choses à distinguer d'un coup d'œil :
+   ce que le livre raconte, ce qu'on te dit, ce que tu réponds. Le reste réemploie
+   les classes des histoires — .hist-ph, .hist-py, .hist-fr et leurs .sans-*. */
+.parl-carte {
+  margin: 0 0 .5rem;
+  padding-left: .8rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.6;
+}
+
+.parl-recit {
+  font-family: var(--serif); font-size: 1.05rem; line-height: 1.65;
+  max-width: 58ch; margin: 0 auto 12px; color: var(--ink);
+}
+.parl-recit:last-child { margin-bottom: 0; }
+/* Qui parle : au-dessus de sa phrase, assez discret pour qu'on lise le chinois d'abord */
+.parl-qui {
+  margin: 0 0 2px; color: var(--muted); font-size: .8rem;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+/* Les trois réponses. Un bouton par réponse, le chinois en grand, le pinyin et le
+   français dessous — et c'est là que se joue la montée en difficulté : en juin,
+   .sans-cpy et .sans-cfr les retirent et il ne reste que les caractères. */
+.parl-choix .parl-rep {
+  display: block; width: 100%; text-align: left; white-space: normal;
+  padding: 12px 14px 12px 16px; line-height: 1.4;
+  /* Pas la pilule des boutons : un bloc de trois lignes à qui 999 px de rayon
+     font des bouts de stade. Et une tuile, pas du vide — en ghost sur fond
+     sombre, le filet disparaît et les trois répliques se lisent comme trois
+     paragraphes de plus, alors que tout le tour consiste à en choisir une. */
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  transition: border-left-color .12s;
+}
+/* Le bord gauche s'allume avant qu'on clique : c'est lui qui dit qu'on choisit. */
+.parl-choix .parl-rep:hover:not([disabled]),
+.parl-choix .parl-rep:focus-visible { border-left-color: var(--accent); }
+.parl-rep-hz { display: block; font-size: 1.25rem; line-height: 1.9; }
+.parl-rep-py { display: block; color: var(--muted); font-size: .92rem; }
+.parl-rep-fr { display: block; margin-top: 2px; }
+.sans-cpy .parl-rep-py, .sans-cfr .parl-rep-fr { display: none; }
+/* Celle qu'on a prise reste allumée ; les deux autres s'effacent sans disparaître,
+   parce qu'on doit pouvoir relire ce qu'on n'a pas dit. */
+.parl-rep.prise {
+  background: var(--accent-soft); border-color: var(--accent);
+  color: var(--ink); opacity: 1;
+}
+.parl-rep.ecartee { opacity: .42; }
+.parl-rep[disabled] { cursor: default; }
+.parl-tour .hist-ph { cursor: pointer; }
+@media (max-width: 720px) {
+  .parl-recit { font-size: 1rem; }
+  .parl-rep-hz { font-size: 1.15rem; line-height: 1.8; }
+}

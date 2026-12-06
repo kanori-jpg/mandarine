@@ -1,20 +1,20 @@
 'use strict';
 /* ============ Mon parcours ============
-   Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, cent points
-   de grammaire, soixante-cinq histoires (plus les quarante-deux épisodes des sept
-   feuilletons), les vingt-quatre chapitres du roman, dix-sept documents et quatorze
-   annonces. C'est beaucoup de portes,
-   et la question « je fais quoi, là ? » revient à chaque visite. Le parcours y répond
-   d'une seule façon : un chemin dans l'ordre, une étape à la fois.
+   Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, cent points de
+   grammaire, soixante-cinq histoires (plus les quarante-deux épisodes des sept
+   feuilletons), les vingt-quatre chapitres du roman, les quinze scènes du récit dont
+   on décide, dix-sept documents et quatorze annonces. C'est beaucoup de portes, et la
+   question « je fais quoi, là ? » revient à chaque visite. Le parcours y répond d'une
+   seule façon : un chemin dans l'ordre, une étape à la fois.
 
    Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est
    semé le long d'elles : un thème de cartes, un point de grammaire, une lecture,
    régulièrement, pour qu'on ne fasse jamais dix dialogues d'affilée.
 
    Rien de neuf n'est enregistré ici, sauf les contrôles : on lit la progression qui
-   existe déjà (S.lecons, S.cards, S.gramVues, S.histoires, S.roman, S.docs, S.annonces).
-   Donc
-   tout ce qui est fait ailleurs dans le site compte dans le parcours, et inversement. */
+   existe déjà (S.lecons, S.cards, S.gramVues, S.histoires, S.roman, S.parler, S.docs,
+   S.annonces). Donc tout ce qui est fait ailleurs dans le site compte dans le parcours,
+   et inversement. */
 
 const PC_SEUIL_THEME = 0.8;  // un thème est acquis quand 80 % de ses mots ont été sus une fois
 const PC_CONTENU = 10;       // étapes par palier, avant le contrôle
@@ -42,6 +42,12 @@ function etapesParcours() {
   // Le roman se lit dans l'ordre : ses chapitres gardent le leur, et comme chaque file est
   // étalée sur toute la longueur du chemin, le chapitre 1 tombe au début et le 24 à la fin.
   const chaps = ROMAN.chapitres.map((c) => ({ type: 'chapitre', id: c.n, em: '📕', titre: c.titre, sous: `Le roman · chapitre ${c.n}`, href: `#/roman/${c.n}` }));
+  // Les quinze scènes du récit interactif, dans leur ordre à elles. On ne garde qu'une
+  // version par numéro : les variantes portent le même titre, et le chemin n'a pas à
+  // savoir laquelle le lecteur verra.
+  const scns = AVENTURE.scenes
+    .filter((sc, k, t) => t.findIndex((x) => x.n === sc.n) === k)
+    .map((sc) => ({ type: 'scene', id: sc.n, em: '📣', titre: sc.titre, sous: `À toi de parler · scène ${sc.n}`, href: `#/parler/scene/${sc.n}` }));
   const docs = DOCUMENTS.map((d) => ({ type: 'document', id: d.id, em: d.emoji || '🧾', titre: d.titre, sous: `Dans la vraie vie · ${d.genre}`, href: `#/document/${d.id}` }));
   const ecoutes = PC_ECOUTES.map((seuil, k) => ({
     type: 'ecoute', id: k + 1, seuil, em: '🔊',
@@ -54,7 +60,7 @@ function etapesParcours() {
   // écoutes se retrouvent au sixième, à la moitié et aux cinq sixièmes.
   const rang = (liste, k) => (k + 0.5) / liste.length;
   const etaler = (liste) => liste.map((x, k) => ({ ...x, r: rang(liste, k) }));
-  const lectures = [...etaler(hist), ...etaler(chaps), ...etaler(docs), ...etaler(ecoutes)]
+  const lectures = [...etaler(hist), ...etaler(chaps), ...etaler(scns), ...etaler(docs), ...etaler(ecoutes)]
     .sort((a, b) => a.r - b.r)
     .map(({ r, ...x }) => x);
 
@@ -90,6 +96,7 @@ function etatEtape(e) {
   if (e.type === 'grammaire') { const f = S.gramVues.includes(e.id); return { fait: f, txt: f ? 'point lu' : 'à lire', pct: f ? 1 : 0 }; }
   if (e.type === 'histoire') { const f = !!(S.histoires[e.id] || {}).lu; return { fait: f, txt: f ? 'histoire lue' : 'à lire', pct: f ? 1 : 0 }; }
   if (e.type === 'chapitre') { const f = !!(S.roman[e.id] || {}).lu; return { fait: f, txt: f ? 'chapitre lu' : 'à lire', pct: f ? 1 : 0 }; }
+  if (e.type === 'scene') { const f = !!((S.parler || {}).faites || {})[e.id]; return { fait: f, txt: f ? 'scène jouée' : 'à jouer', pct: f ? 1 : 0 }; }
   if (e.type === 'document') { const f = !!(S.docs[e.id] || {}).fait; return { fait: f, txt: f ? 'document fait' : 'à lire et à comprendre', pct: f ? 1 : 0 }; }
   if (e.type === 'ecoute') {
     const c = ANNONCES.filter((a) => (S.annonces[a.id] || {}).comprise).length;
@@ -163,7 +170,8 @@ function pcMots(e) {
   const src = e.type === 'lecon' ? LECONS.find((l) => l.id === e.id)
     : e.type === 'histoire' ? HISTOIRES.find((h) => h.id === e.id)
       : e.type === 'chapitre' ? ROMAN.chapitres.find((c) => c.n === e.id)
-        : e.type === 'document' ? DOCUMENTS.find((d) => d.id === e.id) : null;
+        : e.type === 'scene' ? AVENTURE.scenes.find((sc) => sc.n === e.id)
+          : e.type === 'document' ? DOCUMENTS.find((d) => d.id === e.id) : null;
   return ((src || {}).mots || []).map(([hz, py, fr]) => ({ hz, py, fr }));
 }
 
@@ -171,6 +179,14 @@ function pcMots(e) {
 function pcPhrases(e) {
   if (e.type === 'histoire') return ((HISTOIRES.find((h) => h.id === e.id) || {}).texte || []).filter((l) => l.hz && l.fr);
   if (e.type === 'chapitre') return ((ROMAN.chapitres.find((c) => c.n === e.id) || {}).texte || []).filter((l) => l.hz && l.fr);
+  // Pour une scène : ce que les gens te disent — la question du tour, et les réponses
+  // que chacune de tes répliques leur arrache. Jamais tes répliques à toi : la question
+  // demande ce qu'une phrase veut dire, pas ce que le lecteur a choisi de dire.
+  if (e.type === 'scene') {
+    const sc = AVENTURE.scenes.find((x) => x.n === e.id) || {};
+    return (sc.tours || []).flatMap((t) => [t, ...(t.choix || []).map((c) => c.rep)])
+      .filter((l) => l && l.hz && l.fr);
+  }
   if (e.type === 'document') return ((DOCUMENTS.find((d) => d.id === e.id) || {}).blocs || []).filter((b) => b.hz && b.fr);
   if (e.type === 'lecon') return ((LECONS.find((l) => l.id === e.id) || {}).dialogue || []).map(([, hz, py, fr]) => ({ hz, py, fr }));
   return [];
@@ -187,7 +203,7 @@ function questionsPalier(contenu) {
     q.push({ cat: `🧩 ${g.titre}`, q: `Comment dit-on « ${esc(fr)} » ?`, ok: hz, opts: [hz, ...faux], hz: true, pourquoi: esc(g.resume || ''), dire: hz });
   });
   // Les lectures : que veut dire cette phrase ?
-  pick(contenu.filter((e) => e.type === 'histoire' || e.type === 'chapitre' || e.type === 'document'), 2).forEach((e) => {
+  pick(contenu.filter((e) => e.type === 'histoire' || e.type === 'chapitre' || e.type === 'scene' || e.type === 'document'), 2).forEach((e) => {
     const lignes = pcUnique(pcPhrases(e), (l) => l.fr);
     if (lignes.length < 4) return;
     const l = lignes[(Math.random() * lignes.length) | 0];

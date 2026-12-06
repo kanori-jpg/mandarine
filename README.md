@@ -27,6 +27,7 @@ hors connexion fonctionnent.
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Le roman** | *Plein sud* 一路向南 : un seul récit en 24 chapitres et 284 phrases, du niveau des premières histoires au vrai chinois. Un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
+| **À toi de parler** | *Doucement* 慢慢来 : une année à Xi’an en 15 scènes, où l’on choisit ce qu’on dit. Trois répliques par tour, la personne en face répond à celle qu’on prend. Le chinois durcit d’acte en acte pendant que les aides se retirent — pinyin et traduction en septembre, caractères seuls en juin — et l’année se termine sur l’une de quatre fins |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
@@ -50,6 +51,7 @@ data.js         tons, initiales, finales, traits, clés, vocabulaire par thème,
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 65 histoires, les 7 feuilletons et les mots de tous les jours (contenu seul)
 roman.js        le roman : ses 4 parties et ses 24 chapitres (contenu seul)
+aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
@@ -58,6 +60,7 @@ pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, c
 jeux.js         les six jeux
 tracer.js       le tracé animé des caractères et l'écriture au doigt
 lire.js         les histoires, les feuilletons, le roman, les documents, « Chercher »
+parler.js       « À toi de parler » : les scènes, les choix, les aides, le journal
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
@@ -332,13 +335,112 @@ sans glose et zéro nombre coupé sur les 284 phrases.
 **Dans le parcours.** Les vingt-quatre chapitres sont semés le long des leçons comme les
 histoires et les documents, dans leur ordre à eux : le chapitre 1 tombe au centième du chemin
 et le 24 à la fin, et vingt-quatre des quarante contrôles de palier peuvent tirer une de leurs
-phrases. Le parcours compte 439 étapes au lieu de 413.
+phrases. Le parcours est passé de 413 à 439 étapes (456 depuis que les scènes s'y sont jointes).
 
 **Le signet.** `S.romanOu` retient le dernier chapitre ouvert, `S.roman` ce qui est lu
 (+8 XP la première fois, comme une histoire). Le bouton de la page renvoie au dernier chapitre
 ouvert s'il n'est pas fini, sinon au premier pas encore lu — et il dit où il mène, ce qui
 n'est pas un détail : un bouton qui annonce « Commencer le chapitre 1 » et ouvre le 9 est
 pire que pas de bouton.
+
+## À toi de parler
+
+**《慢慢来》 — *Doucement*.** Une année à Xi'an en quinze scènes, de septembre à juin. On
+arrive un soir d'orage avec un papier plié dans la poche et trois phrases en tête ; on
+repartira, ou pas. Entre les deux : une concierge, un voisin de palier venu du Gansu, un
+patron de gargote hui, un hiver sans chauffage, et tout ce qu'on aura su dire.
+
+Ce n'est pas un second roman. Le roman se lit ; celui-ci s'écrit en le lisant. **À chaque
+tour quelqu'un te parle, et tu choisis ta réplique parmi trois.** Les trois sont du vrai
+chinois, aucune n'est fausse — et la personne en face répond à *celle que tu prends*. Une
+réplique maladroite ne bloque rien, elle laisse une trace.
+
+| acte | mois | niveau | ce que le site affiche |
+| --- | --- | --- | --- |
+| Les premiers mots | septembre 九月 | 1 | tout : pinyin et traduction, sous les phrases **et** sous les réponses |
+| Se débrouiller | octobre 十月 | 2 | le pinyin reste, la traduction se demande (touche la phrase) |
+| L'hiver | janvier 一月 | 3 | plus rien : touche une phrase pour son pinyin et son sens |
+| Ce qui se dit | avril 四月 | 3 | pareil, mais les trois réponses se ressemblent — c'est le ton qui les sépare |
+| Partir ou rester | juin 六月 | 4 | caractères seuls, tes réponses comprises |
+
+**La difficulté monte des deux côtés à la fois** : le chinois durcit d'acte en acte, et les
+aides se retirent. C'est le seul réglage du récit, et il tient dans un tableau :
+
+```js
+const AV_AIDES = {
+  tout:    { py: true,  fr: true,  choixPy: true,  choixFr: true },
+  pinyin:  { py: true,  fr: false, choixPy: true,  choixFr: true },
+  toucher: { py: false, fr: false, choixPy: true,  choixFr: true },
+  hanzi:   { py: false, fr: false, choixPy: false, choixFr: false },
+};
+```
+
+Quatre classes sur le fil (`sans-py`, `sans-fr`, et `sans-cpy` / `sans-cfr` pour les
+réponses) suffisent à tout faire, et le bouton 👁 les lève d'un coup pour qui cale en juin —
+ce choix-là est gardé (`S.parler.aides`). Il **ne reconstruit pas la page** : rejouer une
+scène en plein milieu recompterait les traits et doublerait le journal.
+
+**On ne perd jamais, mais on ne rejoue rien.** Il n'y a pas de bonne réponse, donc pas de
+score. Chaque réplique ajoute un ou deux points à des traits que le site n'affiche nulle
+part — `poli`, `direct`, `ouvert`, `seul`, `reste`, `part` — et pose parfois un drapeau
+(`lin`, `ma`, `photo`). Les drapeaux changent la scène d'après : le réveillon du Nouvel An a
+trois versions selon qu'on a su se faire un voisin, un patron de gargote, ou personne.
+
+```js
+{ n: 9, si: 'lin',  … }   // tu as laissé entrer le voisin
+{ n: 9, si: 'ma',   … }   // tu es un habitué chez Lao Ma
+{ n: 9, si: '',     … }   // le réveillon tout seul — et cette version-là n'a pas de condition
+```
+
+La version sans condition est toujours la dernière de la liste : comme « La suite » dans la
+grammaire ou le roman, elle garantit qu'un drapeau manquant ne laisse jamais un trou.
+
+**Quatre fins, et deux axes qu'on ne voit pas.** Rester ou partir, seul ou entouré.
+
+```js
+const entoure = avTrait('ouvert') - avTrait('seul') >= 16;
+```
+
+Le seuil n'est pas choisi à vue : en cherchant toujours la réplique la plus chaleureuse on
+finit à +49, en les fuyant toutes à −17, et 16 est le milieu de ce qu'un lecteur peut
+vraiment atteindre. Sur dix mille parties au hasard les quatre fins tombent 35 / 34 / 14 /
+17 % — aucune n'est un coup de chance, aucune n'est le défaut. S'y ajoutent des **cartes
+postales**, une ligne d'épilogue qu'un drapeau allume (`AVENTURE.cartes`) : ce qu'est devenue
+la photo du magasin de vin, le mémoire de Xiao Lin sur les greniers à grain des Tang. Moins
+cher qu'une version de fin par drapeau, et ça rend au lecteur ce qu'il a fait de singulier.
+
+**Le dictionnaire est celui du roman**, cumulatif : la scène *n* se lit avec ses mots plus
+ceux de toutes les scènes d'avant, et un mot glosé une fois le reste jusqu'en juin. Attention
+tout de même : **les versions d'une même scène ne se voient pas entre elles** (`x.n < sc.n`),
+donc un mot qui n'apparaît que dans la version `ma` de la scène 12 doit y être glosé, même
+s'il l'est déjà dans la version par défaut.
+
+**Un piège qu'il vaut mieux connaître.** À la scène 2 on se choisit un nom chinois (安明,
+方远, 高山). Ce nom n'apparaît **jamais dans une ligne chinoise**, seulement en `{nom}` dans
+la narration française : `outils/sons.py` lit les chaînes du fichier et fabriquerait un son
+pour le littéral `{nom}`.
+
+**Relire le récit** : `outils/verif_aventure.py` n'existe pas dans le dépôt, mais la console
+fait la même chose que pour le roman —
+
+```js
+AVENTURE.scenes.forEach((sc) => { const d = avDico(sc);
+  sc.tours.forEach((t) => console.log(sc.n, decouper(t.hz, d).map((m) => m.t).join('|'))); });
+```
+
+368 lignes chinoises passées au peigne : zéro caractère sans glose, zéro nombre coupé. Les
+nombres composés du récit (三十九, 五十九, 九十九) sont allés dans `MOTS_COURANTS` ; 四一二, le
+numéro de ta chambre, est glosé sur place.
+
+**Dans le parcours.** Les quinze scènes sont semées comme les chapitres, dans leur ordre :
+la scène 1 au vingt-cinquième du chemin, la 15 à la fin. Le parcours passe à 456 étapes, et
+un contrôle de palier sur cinq peut tirer une phrase du récit — ce que les gens te disent,
+jamais tes répliques à toi, qui dépendent de ce que tu as choisi.
+
+**Ce qui est gardé** (`S.parler`) : la scène où on en est, les traits, les drapeaux, le nom,
+le journal de tout ce qu'on a dit, et la fin une fois atteinte. Le journal est la page de
+garde du récit : la liste, dans l'ordre, des phrases qu'on a choisi de dire. C'est le seul
+résumé de l'histoire qui existe, et il n'est pareil pour personne.
 
 ## Dans la vraie vie
 
@@ -688,10 +790,10 @@ passent par `outils/sons.py` comme le reste, et chaque exemple neuf fabrique un 
 
 Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, cent points de
 grammaire, les vingt-quatre chapitres du roman, soixante-cinq histoires (plus les
-quarante-deux épisodes des sept feuilletons), dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
-la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
-`parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-439 en tout.
+quarante-deux épisodes des sept feuilletons), les quinze scènes du récit dont on décide,
+dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et la question « je
+fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`, `parcours.js`)
+y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois, 456 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les
