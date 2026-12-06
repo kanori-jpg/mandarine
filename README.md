@@ -564,6 +564,15 @@ est présentée pour ce qu'elle est — un ordre de grandeur, pas une équivalen
 n'étiquette pas ses mots par niveau HSK, et les listes officielles n'appartiennent qu'au
 CTI.
 
+Et **la date se lit dans l'horloge**, pas dans une phrase figée. L'encadré d'alerte
+disait « Depuis le 13 décembre 2026, c'est le HSK 3.0 qui s'applique » dès le jour où il
+a été écrit : pendant des semaines, la page a annoncé au passé une chose qui n'avait pas
+eu lieu. `hskBascule()` compare `HSK_BASCULE` au jour présent et renvoie le titre et la
+phrase qui conviennent — « change … dans 7 jours » avant, « a changé … depuis » après.
+La date du jour se passe en argument (`hskBascule(new Date(2027, 0, 20))`) pour qu'on
+puisse vérifier les deux côtés sans toucher à l'horloge de la machine. Toute autre phrase
+du site qui parle d'une date à venir mérite le même traitement.
+
 **L'exercice 书写** (`#/ordre`) est le seul endroit du site qui entraîne ce que l'examen
 demande à partir du HSK 3 : une phrase coupée en mots, mélangée, à remettre dans
 l'ordre. Les phrases viennent des dialogues et des histoires, découpées par le

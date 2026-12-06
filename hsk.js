@@ -74,8 +74,28 @@ const HSK_MANQUE = [
   ['L’écriture à la main', 'Le tracé au doigt n’est pas la même chose qu’écrire au stylo sur une feuille, de mémoire, sans modèle.'],
 ];
 
+/* Le jour où l'examen change de version. L'encadré en parlait au passé bien avant que la
+   date arrive : pendant des semaines la page a annoncé comme fait accompli ce qui n'avait
+   pas encore eu lieu. Il se lit donc maintenant dans l'horloge, et la page dit « ce sera »
+   avant le 13 décembre 2026, « c'est » après. La date d'aujourd'hui se passe en argument
+   pour qu'on puisse vérifier les deux côtés sans toucher à l'horloge de la machine. */
+const HSK_BASCULE = new Date(2026, 11, 13);   // 13 décembre 2026
+function hskBascule(auj = new Date()) {
+  const jour = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate());
+  const jours = Math.round((HSK_BASCULE - jour) / 864e5);
+  const quand = jours === 1 ? 'demain' : `dans ${jours} jours`;   // à 0 jour, c'est déjà la branche passée
+  return {
+    passee: jours <= 0,
+    titre: `⚠️ L’examen ${jours <= 0 ? 'a changé' : 'change'} le 13 décembre 2026`,
+    phrase: jours <= 0
+      ? 'Depuis le 13 décembre 2026, c’est le <b>HSK 3.0</b> qui s’applique'
+      : `Le 13 décembre 2026, ${quand}, ce sera le <b>HSK 3.0</b>`,
+  };
+}
+
 /* ====== La page ====== */
 function hsk() {
+  const bascule = hskBascule();
   const total = WORDS.length;
   const vus = Object.keys(S.cards).length;
   const sus = mastered();
@@ -95,11 +115,10 @@ function hsk() {
   et il n’y a rien à écrire d’autre que du chinois.</p>
 
   <section class="card hsk-alerte">
-    <h3>⚠️ L’examen a changé le 13 décembre 2026</h3>
+    <h3>${bascule.titre}</h3>
     <p>Jusqu’au 7 novembre 2026, les sessions régulières des niveaux 1 à 6 se passaient dans
-    l’ancienne version, dite <b>HSK 2.0</b>. Depuis le 13 décembre 2026, c’est le <b>HSK 3.0</b>
-    qui s’applique : neuf niveaux au lieu de six, et des listes de vocabulaire plus longues à
-    chaque niveau.</p>
+    l’ancienne version, dite <b>HSK 2.0</b>. ${bascule.phrase} : neuf niveaux au lieu de six,
+    et des listes de vocabulaire plus longues à chaque niveau.</p>
     <p class="sub">Les chiffres du 3.0 qui circulent ne concordent pas tous : ceux donnés ici sont
     ceux de la norme publiée (GF 0025-2021), mais le programme d’examen de novembre 2025 annonce
     des seuils plus bas. Avant de t’inscrire, la seule source qui fasse foi est
