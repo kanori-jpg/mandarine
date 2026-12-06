@@ -31,6 +31,13 @@
      les themes sombres ont un accent clair, et doivent donc l'assombrir. */
   --sur-accent: #fff;
   --serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  /* La police du chinois en grand — le sceau, les proverbes des marges, les
+     cachets. Deux maquettes sur dix-sept la changeaient pour une cursive au
+     pinceau ; les quinze autres gardaient Noto Serif SC, et c'est la valeur par
+     défaut. Elle ne descend jamais jusqu'au chinois des leçons ou des cartes :
+     une cursive est magnifique en grand et illisible quand on apprend encore à
+     reconnaître les traits. */
+  --han-titre: 'Noto Serif SC', 'Songti SC', serif;
   /* Les tons, toujours les mêmes couleurs */
   --t1: #d4322a;
   --t2: #d98a1f;
@@ -54,6 +61,14 @@ html[data-theme="feux"] { --sur-accent: #2e2208; --bg: #241d2f; --bg2: #1a1524; 
 html[data-theme="neige"] { --bg: #e6ecf7; --bg2: #d4dded; --card: #fbfdff; --line: #cbd8ea; --accent: #3f6596; --accent-soft: #e2eaf7; --accent-fonce: #2c4a73; --gold: #b89a4e; --encre: #2c3a58; --voile: rgba(251, 253, 255, .88); --lavis: rgba(90, 120, 170, .10); --d-ciel: #dae2f2; --d-loin: #c3d2ea; --d-pres: #8fa2c4; --d-eau: #e9eff9; --d-lune: #ffffff; --d-fleur: #ffffff; --d-trait: #5d6b86; }
 html[data-theme="cerisier"] { --bg: #fdeef1; --bg2: #f9dde3; --card: #fffafb; --line: #f2d2da; --accent: #c53a52; --accent-soft: #fde4e9; --accent-fonce: #97283c; --gold: #d09a4e; --encre: #4a2730; --voile: rgba(255, 250, 251, .88); --lavis: rgba(190, 110, 135, .10); --d-ciel: #f9dde3; --d-loin: #f6b9c3; --d-pres: #f2c7cf; --d-eau: #fdeef1; --d-lune: #fffafb; --d-fleur: #d0404f; --d-trait: #2b2326; }
 html[data-theme="brume"] { --sur-accent: #2a1c3c; --bg: #342548; --bg2: #271b38; --ink: #efe4f8; --muted: #a995c0; --card: #432f5d; --line: #564073; --accent: #cbaae2; --accent-soft: #3b2a52; --accent-fonce: #a583c4; --gold: #e0c9a0; --shadow: 0 10px 30px rgba(0, 0, 0, .45); --encre: #cbaae2; --voile: rgba(67, 47, 93, .86); --lavis: rgba(180, 150, 220, .10); --d-ciel: #3f2d58; --d-loin: #4b3666; --d-pres: #36274d; --d-eau: #2b1f3e; --d-lune: #e4d4f2; --d-fleur: #cbaae2; --d-trait: #241a34; }
+/* ---- Les deux affiches en cursive -------------------------------------
+   « Aster » posait un texte presque blanc sur un lilas clair : tenable pour une
+   affiche de dix mots, illisible pour une page de paragraphes. L'interface
+   descend donc d'un ton — le lilas pâle de l'affiche reste, mais dans la
+   peinture (--d-*), là où il n'y a rien à lire. L'accent est celui de la
+   maquette : le rose très pâle, pas le rouge, qui ne sert qu'aux cachets. */
+html[data-theme="aster"] { --sur-accent: #46306e; --bg: #5b4583; --bg2: #4b3870; --ink: #f6f1fc; --muted: #cfc0e8; --card: #6a5295; --line: #8368b5; --accent: #ffd9df; --accent-soft: #4a3570; --accent-fonce: #e0b6bf; --gold: #ffe9ec; --shadow: 0 10px 30px rgba(0, 0, 0, .4); --encre: #ded0ef; --voile: rgba(91, 69, 131, .86); --lavis: rgba(217, 201, 239, .12); --lueur: rgba(226, 212, 243, .45); --han-titre: 'Ma Shan Zheng', cursive; --d-ciel: #9376c2; --d-loin: #b7a2d9; --d-pres: #7b5faa; --d-eau: #6b5390; --d-lune: #ffffff; --d-fleur: #e2d4f3; --d-trait: #6b5390; --d-sceau: #c0392b; }
+html[data-theme="zhumo"] { --bg: #f5f2ed; --bg2: #e6e0d6; --ink: #1d1a19; --muted: #857e78; --card: #fffdf9; --line: #ddd6ca; --accent: #cb2a1e; --accent-soft: #fbe6e3; --accent-fonce: #8c1b13; --gold: #b8923c; --encre: #1d1a19; --voile: rgba(245, 242, 237, .9); --lavis: rgba(203, 42, 30, .08); --han-titre: 'Ma Shan Zheng', cursive; --d-ciel: #f5f2ed; --d-loin: #e8554a; --d-pres: #cb2a1e; --d-eau: #ece7de; --d-lune: #ffffff; --d-fleur: #cb2a1e; --d-trait: #1d1a19; --d-sceau: #cb2a1e; }
 html[data-nuit="oui"] { --bg: #14171f; --bg2: #0f1218; --ink: #e8ebf1; --muted: #98a0ae; --card: #1c2029; --line: #2a303b; --accent-soft: #2a2420; --shadow: 0 10px 30px rgba(0, 0, 0, .4); --encre: #8fa4c4; --voile: rgba(28, 32, 41, .86); --lavis: rgba(110, 140, 190, .09); --d-ciel: #0f1218; --d-loin: #212938; --d-pres: #161c27; --d-eau: #0c0f14; --d-lune: #e8ebf1; --d-fleur: #8fa4c4; --d-trait: #090b0f; }
 
 * { box-sizing: border-box; }
@@ -1111,3 +1126,23 @@ html[data-nuit="oui"] { --lueur: rgba(143, 164, 196, .28); }
 .sceau-dragon .dr-reserve, .sceau-dragon .dr-nuage { fill: transparent; }
 .sceau-dragon .dr-gap { stroke: transparent; }
 .sceau-dragon { opacity: .2; }
+
+/* La police de titre du thème. Elle s'arrête ici : le sceau, les proverbes des
+   marges, le chinois des titres de page. Le corps du site — les leçons, les
+   cartes, les histoires — reste en Noto Serif SC quoi qu'il arrive. */
+.sceau-titre, .sceau-dicton, .decor-col, .h2-zh, .pc-tete-hz { font-family: var(--han-titre); }
+/* Ma Shan Zheng monte haut et descend bas : sans un peu d'air, le sceau touche
+   la romanisation. */
+html[data-theme="aster"] .sceau-titre,
+html[data-theme="zhumo"] .sceau-titre { line-height: 1.25; letter-spacing: .1em; text-indent: .1em; }
+
+/* Les tons sur fond sombre. Les cinq couleurs des tons sont faites pour du
+   papier : sur un fond foncé, le premier ton rouge et le quatrième bleu
+   passent sous le seuil de lisibilité, et on ne reconnaît plus le ton — ce qui
+   est exactement ce que la couleur était censée apprendre. Les thèmes sombres
+   en prennent une version éclaircie, les mêmes teintes montées en clarté. */
+html[data-theme="glycine"], html[data-theme="prunier"], html[data-theme="feux"],
+html[data-theme="brume"], html[data-theme="nuit"], html[data-theme="aster"],
+html[data-nuit="oui"] {
+  --t1: #ff8f84; --t2: #f2c069; --t3: #7fd3a0; --t4: #90b9f5; --t5: #b4b2bd;
+}

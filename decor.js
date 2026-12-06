@@ -102,7 +102,7 @@ function dGrappe(x, y, sc, c) {
 // Un cachet rouge, comme la signature d'un peintre.
 const dCachet = (x, y, s, c, t) =>
   `<g transform="translate(${x.toFixed(0)},${y})"><rect width="${s}" height="${s}" rx="2" fill="${c}"/>` +
-  `<text x="${s / 2}" y="${s / 2 + 1}" text-anchor="middle" dominant-baseline="central" font-size="${(s * 0.5).toFixed(0)}" fill="var(--d-ciel)" font-family="'Noto Serif SC',serif">${t}</text></g>`;
+  `<text x="${s / 2}" y="${s / 2 + 1}" text-anchor="middle" dominant-baseline="central" font-size="${(s * 0.5).toFixed(0)}" fill="var(--d-ciel)" font-family="var(--han-titre)">${t}</text></g>`;
 
 // De la poussière lumineuse : pétales, flocons, étincelles.
 function dPoussiere(n, graine, c, rmax, zone) {
@@ -332,6 +332,54 @@ const COMPOSITIONS = {
     }).join('')}
     ${dCachet(26, 448, 20, 'var(--d-fleur)', '春')}`;
   },
+
+  /* L'affiche-typographie : un aplat lilas, quelques lunes pâles, une branche
+     et deux cachets rouges. Presque pas d'image — c'est le titre qui porte tout,
+     et c'est pour ça que celle-ci était en cursive. */
+  aster(W) {
+    const C = W / 2;
+    return `
+    <defs><linearGradient id="d-a" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0%" stop-color="var(--d-loin)"/><stop offset="52%" stop-color="var(--d-ciel)"/>
+      <stop offset="100%" stop-color="var(--d-pres)"/></linearGradient></defs>
+    <rect width="${W}" height="${DECOR_H}" fill="url(#d-a)"/>
+    ${[[.13, 90, 70], [.73, 60, 86], [.40, 200, 96], [.83, 300, 70], [.10, 330, 80]]
+      .map(([fx, y, r]) => `<circle cx="${(W * fx).toFixed(0)}" cy="${y}" r="${r}" fill="var(--d-fleur)" opacity=".2"/>`).join('')}
+    ${dBranche(-20, 150, 6, 1.18, 'var(--d-eau)', 'var(--d-fleur)', 26, 19)}
+    ${dBranche(W + 20, 436, 186, .92, 'var(--d-eau)', 'var(--d-fleur)', 18, 23)}
+    <path d="M${(C - 6).toFixed(0)} 212 L${(C - 6).toFixed(0)} 264 M${(C - 6).toFixed(0)} 212 L${(C + 46).toFixed(0)} 212
+             M${(C + 6).toFixed(0)} 212 L${(C + 6).toFixed(0)} 264 M${(C - 6).toFixed(0)} 252 L${(C + 46).toFixed(0)} 252"
+          stroke="var(--d-lune)" stroke-width="2" fill="none" opacity=".55"/>
+    ${dPoussiere(Math.round(W / 11), 18, 'var(--d-lune)', 1.4, [0, 40, W, 320])}
+    <rect x="${(W * .085).toFixed(0)}" y="140" width="1" height="300" fill="var(--d-lune)" opacity=".3"/>
+    <rect x="${(W * .915).toFixed(0)}" y="110" width="1" height="300" fill="var(--d-lune)" opacity=".3"/>
+    ${dCachet(W * .105, 198, 20, 'var(--d-sceau, var(--d-fleur))', '紫')}
+    ${dCachet(W * .105, 226, 20, 'var(--d-sceau, var(--d-fleur))', '苑')}`;
+  },
+
+  /* Du mouvement : une coulée rouge, un trait noir, des éclaboussures. Le seul
+     décor du lot qui ne représente rien — c'est le geste du pinceau, pas un
+     paysage. Les épaisseurs suivent la largeur du cadre, sinon un trait de 26
+     prévu pour un téléphone n'est plus qu'un fil sur un écran d'ordinateur. */
+  pinceau(W) {
+    const u = (f) => (W * f).toFixed(0);
+    const ep = (f, mini, maxi) => Math.min(maxi, Math.max(mini, W * f)).toFixed(0);
+    const r = dMk(600);
+    return `
+    <rect width="${W}" height="${DECOR_H}" fill="var(--d-ciel)"/>
+    <path d="M${u(.74)} -20 Q ${u(.50)} 60 ${u(.70)} 134 Q ${u(.89)} 200 ${u(.61)} 274 Q ${u(.39)} 330 ${u(.59)} 410"
+      stroke="var(--d-pres)" stroke-width="${ep(.05, 22, 72)}" fill="none" opacity=".5" stroke-linecap="round"/>
+    <path d="M${u(.78)} 6 Q ${u(.59)} 72 ${u(.74)} 138 Q ${u(.90)} 198 ${u(.66)} 264"
+      stroke="var(--d-loin)" stroke-width="${ep(.021, 9, 30)}" fill="none" opacity=".45" stroke-linecap="round"/>
+    <path d="M${u(.19)} 30 Q ${u(.37)} 126 ${u(.21)} 222 Q ${u(.08)} 304 ${u(.31)} 390"
+      stroke="var(--d-trait)" stroke-width="${ep(.035, 16, 50)}" fill="none" opacity=".66" stroke-linecap="round"/>
+    <path d="M${u(.26)} 96 Q ${u(.14)} 162 ${u(.29)} 232"
+      stroke="var(--d-trait)" stroke-width="${ep(.014, 6, 20)}" fill="none" opacity=".44" stroke-linecap="round"/>
+    ${Array.from({ length: Math.round(W / 11) }, (_, i) =>
+      `<circle cx="${(W * .06 + r() * W * .86).toFixed(0)}" cy="${(40 + r() * 390).toFixed(0)}" r="${(1 + r() * 4.4).toFixed(1)}" fill="${i % 3 ? 'var(--d-pres)' : 'var(--d-trait)'}" opacity="${(.3 + r() * .4).toFixed(2)}"/>`).join('')}
+    ${dCachet(W * .105, 232, 22, 'var(--d-sceau, var(--d-fleur))', '朱')}
+    ${dCachet(W * .105, 264, 22, 'var(--d-sceau, var(--d-fleur))', '墨')}`;
+  },
 };
 
 /* ====== Qui porte quoi ======
@@ -350,6 +398,8 @@ const DECORS = {
   neige: { scene: 'pont', dicton: '瑞 雪 兆 丰 年', sens: 'neige de bon augure, année de récolte', cols: [['踏雪寻梅', 'marcher dans la neige chercher les pruniers en fleur'], ['冰雪聪明', 'vif comme glace et neige']] },
   cerisier: { scene: 'branche', dicton: '花 好 月 圆', sens: 'les fleurs sont belles, la lune est pleine', cols: [['暗香疏影', 'parfum caché, ombres clairsemées'], ['一枝独秀', 'une seule branche en fleur']] },
   brume: { scene: 'rond', dicton: '高 山 流 水', sens: 'haute montagne, eau qui court', cols: [['山高水长', 'la montagne est haute, la rivière est longue'], ['行云流水', 'comme le nuage passe et l’eau court']] },
+  aster: { scene: 'aster', dicton: '花 好 月 圆', sens: 'les fleurs sont belles, la lune est pleine', cols: [['一念花开', 'une seule pensée, et la fleur s’ouvre'], ['风花雪月', 'vent, fleurs, neige et lune']] },
+  zhumo: { scene: 'pinceau', dicton: '笔 走 龙 蛇', sens: 'le pinceau court comme un dragon', cols: [['入木三分', 'l’encre entre de trois doigts dans le bois'], ['力透纸背', 'la force traverse le papier']] },
 };
 
 /* ====== On peint ====== */

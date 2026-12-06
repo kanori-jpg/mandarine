@@ -384,6 +384,53 @@ Un détail qui n'en est pas un : `.sceau::before` pose un halo couleur papier de
 titre. On ne le voit pas, mais sans lui une branche ou une lune qui passe au mauvais endroit
 rend 中文 illisible. Les maquettes avaient le même.
 
+### Les deux affiches en cursive, et la police de titre
+
+Il restait une chose des maquettes : les polices. Vérification faite, elles ne
+variaient presque pas — **quinze** des dix-sept affiches étaient en Noto Serif
+SC, et les **dix-sept** en Cormorant Garamond. Deux seulement portaient une
+cursive au pinceau, Ma Shan Zheng : « Aster » (紫苑) et « Encre rouge » (朱墨).
+Et ce sont justement les deux que le site n'avait jamais reprises.
+
+Donc « transposer les polices » ne voulait pas dire douze polices : ça voulait
+dire ajouter ces deux affiches-là, puisque c'est tout ce que la variation de
+police recouvrait. L'ajouter à un thème existant aurait été inventer.
+
+`--han-titre` est la police du chinois en grand. Elle vaut Noto Serif SC
+partout, et Ma Shan Zheng sur ces deux thèmes. Elle s'arrête au sceau, aux
+proverbes des marges, aux cachets et au chinois des titres de page : **jamais**
+au chinois des leçons, des cartes ou des histoires. Une cursive est magnifique
+en grand et illisible quand on apprend encore à reconnaître les traits — et le
+site sert à ça avant de servir à être beau.
+
+Les deux compositions correspondantes dans `decor.js` :
+
+- **`aster`** — un aplat lilas en dégradé, cinq lunes pâles, une branche à
+  chaque bord, deux cachets rouges. Presque pas d'image : c'est le titre qui
+  porte tout, et c'est bien pour ça que celle-ci était en cursive.
+- **`pinceau`** — le seul décor du lot qui ne représente rien : une coulée
+  rouge, un trait noir, des éclaboussures. C'est le geste, pas un paysage. Les
+  épaisseurs suivent la largeur du cadre, sinon un trait de 26 prévu pour un
+  téléphone n'est plus qu'un fil sur un écran d'ordinateur.
+
+Deux choses apprises en les posant :
+
+- **« Aster » a dû descendre d'un ton.** L'affiche posait un texte presque blanc
+  sur un lilas clair : tenable pour dix mots, illisible pour une page de
+  paragraphes. Le lilas pâle de l'affiche reste, mais dans la peinture
+  (`--d-*`), là où il n'y a rien à lire ; l'interface est plus sombre. L'accent
+  est celui de la maquette — le rose très pâle, pas le rouge, qui ne sert qu'aux
+  cachets (`--d-sceau`, la huitième variable de peinture, ajoutée pour eux).
+- **Rien ne se place en pixels près du bord gauche.** Le rail couvre les 92
+  premiers pixels : les deux cachets, posés à 22 comme dans la maquette,
+  disparaissaient dessous. Ils sont maintenant à `W * .105`.
+
+Enfin, **les tons sur fond sombre**. Les cinq couleurs des tons sont faites pour
+du papier : sur « Aster » et les autres thèmes sombres, le premier ton rouge et
+le quatrième bleu passaient sous le seuil de lisibilité — on ne reconnaissait
+plus le ton, ce que la couleur était pourtant censée apprendre. Les thèmes
+sombres en prennent une version éclaircie, les mêmes teintes montées en clarté.
+
 ### Le liseré, les marges, et le langage des briques
 
 La peinture et le sceau donnent le fond et la tête de page. Il manquait encore
