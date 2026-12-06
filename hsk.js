@@ -62,9 +62,9 @@ const HSK_NIVEAUX = [
 // la plus utile des deux : c'est elle qui dit où tu seras surprise le jour de l'épreuve.
 const HSK_COUVRE = [
   ['Le vocabulaire', 'Les cartes, le dictionnaire, les thèmes. C’est la partie la mieux servie.'],
-  ['La grammaire', '31 points, chacun avec son piège de francophone.'],
+  ['La grammaire', `${GRAMMAIRE.length} points, chacun avec son piège de francophone.`],
   ['L’écoute', 'Chaque phrase du site se dit à voix haute, et « À l’oreille » passe des annonces sans rien montrer.'],
-  ['La lecture', '21 histoires et 17 documents, dont des textes denses écrits comme dehors.'],
+  ['La lecture', `${HISTOIRES.length} histoires et ${DOCUMENTS.length} documents, dont des textes denses écrits comme dehors.`],
   ['Les caractères', 'L’ordre des traits, les clés, le tracé au doigt.'],
 ];
 const HSK_MANQUE = [
