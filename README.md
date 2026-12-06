@@ -42,7 +42,7 @@ hors connexion fonctionnent.
 ```
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
 parcours.js     le chemin dans l'ordre, ses paliers et leurs contrôles
-hsk.js          l'examen HSK : les niveaux, où en est le site, 书写, le blanc d'épreuve
+hsk.js          l'examen HSK : les niveaux, la date visée, 书写, le blanc d'épreuve
 style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
@@ -414,6 +414,28 @@ l'ordre. Les phrases viennent des dialogues et des histoires, découpées par le
 On ne garde que les phrases de quatre à huit morceaux, et on écarte celles qui ont une
 virgule au milieu : à deux propositions, l'ordre se devine à tâtons et l'exercice ne
 prouve plus rien. `hsk.js` se charge après `lire.js` pour cette raison.
+
+### Viser une date
+
+`S.hskCible = { niv, date }` — un niveau et une date d'examen. Dès qu'elle est posée, la
+page remplace son formulaire par un compte à rebours et trois nombres : les mots du
+niveau qui ne sont pas encore sûrs (`mastered()` sur les thèmes jusqu'à ce niveau), les
+leçons qui restent, et **ce que ça fait par jour**. C'est ce dernier chiffre qui sert :
+au-delà de quinze mots par jour, la page dit de viser le niveau en dessous ou de
+repousser la date, parce qu'un HSK 3 obtenu vaut mieux qu'un HSK 4 manqué.
+
+La seule mesure de rythme que le site puisse donner honnêtement est le nombre de **jours
+travaillés sur les quatorze derniers** (`S.days`) : l'historique des mots appris jour par
+jour n'est pas gardé, donc la page ne prétend pas le connaître. Elle met les deux
+chiffres côte à côte et laisse conclure.
+
+### Les ratés du blanc repartent en cartes
+
+Sur la copie rendue, les questions qui portaient sur **un mot précis** (听力 · un mot,
+选词填空, 选字填空) portent ce mot dans leur objet. À la fin, un bouton les verse dans
+`S.cards` avec `box: 0` et `due: null` — donc à revoir dès maintenant. Les questions de
+compréhension n'y sont pas : une phrase mal comprise ne se range pas dans une boîte, et
+faire semblant du contraire remplirait les cartes de bruit.
 
 ### Le blanc d'épreuve
 

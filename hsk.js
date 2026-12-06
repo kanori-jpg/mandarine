@@ -123,6 +123,8 @@ function hsk() {
     ${LECONS.length} leçons, ${GRAMMAIRE.length} points de grammaire.</p>
   </section>
 
+  ${hskBlocCible()}
+
   <section class="card mt">
     <h3>Les six niveaux</h3>
     <p class="sub">La colonne de gauche est l’ancien programme, celle de droite la norme de 2021.
@@ -186,8 +188,106 @@ function hsk() {
     mais tenu comme là-bas.</p>
     <a class="btn" href="#/blanc">Passer un blanc</a>
   </section>`;
+  hskBrancherCible();
 }
 routes.hsk = hsk;
+
+/* ====== Viser une date ====== */
+
+// La matière d'un niveau, du point de vue de la révision : les mots des thèmes jusqu'à
+// ce niveau, et les leçons jusqu'au rang prévu. C'est la même découpe que le blanc, pour
+// que la page et l'examen blanc parlent du même ensemble.
+function hskCibleEtat(niv) {
+  const nivTheme = {};
+  THEMES.forEach((t) => { nivTheme[t.id] = t.niveau || 2; });
+  const mots = WORDS.filter((w) => (nivTheme[w.theme] || 2) <= niv);
+  const lecons = LECONS.filter((l) => l.id <= HSK_BLANC[niv].lecon);
+  return {
+    mots: mots.length, sus: mastered(mots),
+    lecons: lecons.length, faites: lecons.filter((l) => S.lecons[l.id]).length,
+  };
+}
+
+// Les jours travaillés sur les quatorze derniers : la seule mesure honnête du rythme que
+// le site ait. On ne garde pas l'historique des mots sus, donc on ne prétend pas le savoir.
+function hskJoursActifs(n = 14) {
+  let k = 0;
+  for (let j = 0; j < n; j++) {
+    const d = new Date(); d.setDate(d.getDate() - j);
+    if (S.days[dayKey(d)]) k++;
+  }
+  return k;
+}
+
+function hskBlocCible() {
+  const c = S.hskCible;
+  if (!c || !HSK_BLANC[c.niv]) {
+    return `
+    <section class="card mt">
+      <h3>Viser une date</h3>
+      <p class="sub">Dis quand tu passes l’examen et à quel niveau : la page calcule ce qu’il reste
+      à savoir et à quel rythme. Les sessions ont lieu une fois par mois environ — la date exacte
+      et l’inscription sont sur chinesetest.cn.</p>
+      <div class="hsk-cible-form">
+        <label>Niveau
+          <select id="cibleNiv">${[1, 2, 3, 4].map((n) => `<option value="${n}">HSK ${n}</option>`).join('')}</select>
+        </label>
+        <label>Date de l’examen
+          <input type="date" id="cibleDate" min="${dayKey()}">
+        </label>
+        <button class="btn" id="cibleOk">Fixer l’objectif</button>
+      </div>
+    </section>`;
+  }
+
+  const e = hskCibleEtat(c.niv);
+  const jours = Math.max(0, Math.round((new Date(c.date + 'T12:00:00') - new Date()) / 86400000));
+  const resteMots = Math.max(0, e.mots - e.sus);
+  const resteLecons = Math.max(0, e.lecons - e.faites);
+  const parJour = jours ? Math.ceil(resteMots / jours) : resteMots;
+  const actifs = hskJoursActifs();
+  const passe = jours === 0;
+
+  return `
+  <section class="card mt hsk-cible">
+    <div class="row entre">
+      <h3>HSK ${c.niv} — ${passe ? 'c’est aujourd’hui' : `dans ${jours} jour${jours > 1 ? 's' : ''}`}</h3>
+      <button class="btn ghost petit" id="cibleEnlever">Changer</button>
+    </div>
+    <p class="sub">Examen le ${new Date(c.date + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+    <div class="hsk-etat mt">
+      <div><b>${resteMots}</b><small>mots pas encore sûrs</small><div class="jauge fine"><i style="width:${Math.round((e.sus / e.mots) * 100)}%"></i></div><small class="sub">${e.sus} sur ${e.mots}</small></div>
+      <div><b>${resteLecons}</b><small>leçons à faire</small><div class="jauge fine"><i style="width:${Math.round((e.faites / e.lecons) * 100)}%"></i></div><small class="sub">${e.faites} sur ${e.lecons}</small></div>
+      <div><b>${passe ? '—' : parJour}</b><small>mots par jour</small><small class="sub">pour y être</small></div>
+    </div>
+    <p class="mt">${passe
+      ? 'Bonne chance. Pense à ta pièce d’identité et à arriver en avance : on ne rentre pas après le début de l’écoute.'
+      : parJour <= 5
+        ? `Le rythme est tenable : ${parJour} mot${parJour > 1 ? 's' : ''} par jour. Tu as travaillé ${actifs} jour${actifs > 1 ? 's' : ''} sur les quatorze derniers.`
+        : parJour <= 15
+          ? `${parJour} mots par jour, c’est soutenu mais faisable. Tu as travaillé ${actifs} jour${actifs > 1 ? 's' : ''} sur les quatorze derniers — c’est ce chiffre-là qui décide, pas la bonne volonté.`
+          : `${parJour} mots par jour, c’est beaucoup. Soit tu vises le niveau en dessous, soit tu repousses la date : mieux vaut un HSK ${Math.max(1, c.niv - 1)} obtenu qu’un HSK ${c.niv} manqué.`}</p>
+    <div class="row mt">
+      <a class="btn" href="#/cartes">Réviser maintenant</a>
+      <a class="btn ghost" href="#/blanc/${c.niv}">Passer un blanc HSK ${c.niv}</a>
+    </div>
+  </section>`;
+}
+
+function hskBrancherCible() {
+  const ok = $('#cibleOk');
+  if (ok) {
+    ok.onclick = () => {
+      const d = $('#cibleDate').value;
+      if (!d) { toast('Choisis d’abord une date.'); return; }
+      S.hskCible = { niv: +$('#cibleNiv').value, date: d };
+      save();
+      hsk();
+    };
+  }
+  const x = $('#cibleEnlever');
+  if (x) x.onclick = () => { S.hskCible = null; save(); hsk(); };
+}
 
 /* ====== 书写 : remettre la phrase dans l'ordre ====== */
 
@@ -380,7 +480,7 @@ function hskBlancQuestions(niv) {
     } else if (genre === 1) {
       const w = mEc[k];
       q.push({ sec: 0, kind: 'choix', type: '听力 · un mot', consigne: 'Écoute le mot, puis choisis son sens.',
-        say: w.hz, auto: true, muet: true, opts: sensDe(w.fr, mots), bonne: w.fr, corrige: `${w.hz} ${w.py} — ${w.fr}` });
+        say: w.hz, auto: true, muet: true, opts: sensDe(w.fr, mots), bonne: w.fr, mot: w, corrige: `${w.hz} ${w.py} — ${w.fr}` });
     } else {
       const p = pEc[k];
       const vrai = Math.random() < 0.5;
@@ -400,7 +500,7 @@ function hskBlancQuestions(niv) {
       const t = hskATrou(phrases, mots, dico);
       if (t) {
         q.push({ sec: 1, kind: 'choix', type: '阅读 · 选词填空', consigne: 'Choisis le mot qui manque.',
-          hz: t.hz, opts: t.opts, bonne: t.bonne, chinois: true, corrige: `${t.entier} — ${t.fr}` });
+          hz: t.hz, opts: t.opts, bonne: t.bonne, chinois: true, mot: mots.find((m) => m.hz === t.bonne), corrige: `${t.entier} — ${t.fr}` });
         continue;
       }
     }
@@ -442,7 +542,7 @@ function hskBlancQuestions(niv) {
         const autres = [...leurres, ...pick(tous.filter((c) => !leurres.includes(c)), 3 - leurres.length)];
         q.push({ sec: 2, kind: 'choix', type: '书写 · 选字填空', consigne: 'Quel caractère manque ?',
           hz: w.hz.slice(0, pos) + '＿' + w.hz.slice(pos + 1), sous: `${w.py} — ${w.fr}`,
-          opts: shuffle([bonne, ...autres]), bonne, chinois: true, corrige: `${w.hz} ${w.py} — ${w.fr}` });
+          opts: shuffle([bonne, ...autres]), bonne, chinois: true, mot: w, corrige: `${w.hz} ${w.py} — ${w.fr}` });
       }
     }
   }
@@ -506,6 +606,9 @@ function hskBlanc(niv) {
     addXP(Math.round(total / 10));
     if (recu) confetti();
     const rates = donnees.filter((d) => !d.juste);
+    // Les questions qui portaient sur un mot : ce sont les seules qu'une carte peut
+    // rattraper. Une phrase mal comprise ne se range pas dans une boîte.
+    const ratesMots = [...new Map(rates.filter((d) => d.mot).map((d) => [d.mot.hz, d.mot])).values()];
     app.innerHTML = `
     <section class="card center">
       <p class="grand-em">${recu ? '🏮' : '🌱'}</p>
@@ -525,6 +628,9 @@ function hskBlanc(niv) {
     </section>
     ${rates.length ? `<section class="card mt">
       <h3>Ce qui est tombé à côté</h3>
+      ${ratesMots.length ? `<p class="sub">${ratesMots.length} de ces questions portaient sur un mot
+      précis. Tu peux les remettre dans tes cartes : ils reviendront demain.</p>
+      <button class="btn" id="rejouer">Remettre ${ratesMots.length} mot${ratesMots.length > 1 ? 's' : ''} dans mes cartes</button>` : ''}
       <div class="pc-ratees">
         ${rates.map((d) => `<div class="pc-ratee">
           <small>${esc(d.type)}</small>
@@ -534,6 +640,15 @@ function hskBlanc(niv) {
       </div>
     </section>` : ''}`;
     $('#encore').onclick = () => hskBlanc(niv);
+    const rej = $('#rejouer');
+    if (rej) rej.onclick = () => {
+      // due: null, donc à revoir dès maintenant ; la boîte repart de zéro.
+      ratesMots.forEach((w) => { const c = cardOf(w); c.box = 0; c.due = null; });
+      save();
+      rej.disabled = true;
+      rej.textContent = `${ratesMots.length} mot${ratesMots.length > 1 ? 's' : ''} dans tes cartes`;
+      toast('🃏 À revoir dès maintenant.');
+    };
     verifierBadges();
   };
 
@@ -551,7 +666,7 @@ function hskBlanc(niv) {
   };
 
   const noterQ = (p, juste, donne) => {
-    donnees.push({ sec: p.sec, juste, donne, type: p.type, corrige: p.corrige });
+    donnees.push({ sec: p.sec, juste, donne, type: p.type, corrige: p.corrige, mot: p.mot });
   };
   const suivant = () => { i++; afficher(); };
 

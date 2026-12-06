@@ -78,7 +78,7 @@ const defaults = () => ({
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
   sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
-  voixHumaines: true, voixRefusees: {},
+  voixHumaines: true, voixRefusees: {}, hskCible: null,
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
