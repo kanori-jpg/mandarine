@@ -1,7 +1,7 @@
 'use strict';
 /* ============ Mon parcours ============
-   Le site a cent leçons, quatorze thèmes de cartes, vingt et un points de grammaire,
-   quinze histoires, treize documents et quatorze annonces. C'est beaucoup de portes,
+   Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, trente-trois points
+   de grammaire, vingt et une histoires, dix-sept documents et quatorze annonces. C'est beaucoup de portes,
    et la question « je fais quoi, là ? » revient à chaque visite. Le parcours y répond
    d'une seule façon : un chemin dans l'ordre, une étape à la fois.
 
@@ -18,7 +18,7 @@ const PC_CONTENU = 10;       // étapes par palier, avant le contrôle
 const PC_Q_NB = 10, PC_Q_SEUIL = 7; // le contrôle : dix questions, sept justes pour passer
 const PC_ECOUTES = [5, 10, 14];     // les trois paliers d'annonces comprises
 
-/* Semer une liste le long des cent leçons. Le 0.6 au lieu de 1 fait tomber le premier
+/* Semer une liste le long des leçons. Le 0.6 au lieu de 1 fait tomber le premier
    élément plus tôt : sans lui, on enchaînerait sept leçons avant de voir autre chose. */
 const pcSemer = (liste, total) => liste.map((e, k) => ({
   ...e, apres: Math.min(total, Math.max(1, Math.round(((k + 0.6) * total) / liste.length))),

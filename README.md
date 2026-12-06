@@ -23,7 +23,7 @@ hors connexion fonctionnent.
 
 | Page | Ce qu’elle contient |
 | --- | --- |
-| **Les leçons** | 112 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze derniers (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
+| **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 15 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
@@ -492,14 +492,14 @@ point, écris-le, ou n'ajoute pas le point.
 
 ### Mon parcours
 
-Le site a cent douze leçons, vingt-quatre thèmes de cartes, trente et un points de grammaire,
-vingt et une histoires, dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
+Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, trente-trois points de
+grammaire, vingt et une histoires, dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-229 en tout.
+245 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
-le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les cent
+le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les
 leçons : on ne fait jamais dix dialogues d'affilée. Ajouter une histoire ou un point de
 grammaire suffit à le replacer tout seul, il n'y a aucun ordre écrit à la main.
 
@@ -685,6 +685,38 @@ leçons dans le thème « Mots des leçons » sans les dédoublonner
 deuxième carte, qui se révise de son côté et compte deux fois. Sur ces douze leçons, 44
 des 93 mots candidats ont été écartés pour cette raison — presque la moitié, parce que
 les thèmes de niveau 4 les avaient déjà.
+
+### Le troisième cycle de leçons (113 à 124)
+
+Jusqu'à 112, les deux personnes qui parlent sont les deux seules concernées : elles
+font une chose ensemble, ou elles ne sont pas d'accord. Les douze dernières font entrer
+**quelqu'un qui n'est pas là**. C'est tout ce qui change, et ça change beaucoup : on
+transmet un mot de la part d'un tiers, on demande à la place de quelqu'un, on rapporte
+ce qui se dit sans en être sûr, on défait un malentendu sur ce qu'on avait dit, on met
+deux personnes en relation, on prend un message au téléphone, on remonte une parole
+jusqu'à sa source, on s'excuse pour un autre, on rapporte un refus, on s'interpose
+entre deux versions, on demande de ne pas répéter. Et la 124, 让他自己说, dit quand
+s'arrêter : qui parle toujours pour un autre finit par lui prendre la parole.
+
+Deux points de grammaire manquaient pour ça, et ont été ajoutés à la fin de `GRAMMAIRE` :
+
+| point | ce qu'il porte |
+| --- | --- |
+| `rapporter` | 说 suivi de la phrase telle quelle, sans « que » ni concordance ; 听说 et 据说 en tête, qui rapportent sans nommer de source |
+| `faire-faire` | 让 / 叫 / 请 + quelqu'un + verbe, et la différence entre 帮 (t'aider à faire) et 替 (faire à ta place) |
+
+Les `note` de ce cycle portent sur ce que le français ne distingue pas : 转告 contre
+转达, 替 contre 帮, 弄错 contre 听错, 来不了 contre 不来, 咱们 contre 我们. Chaque fois,
+le chinois demande de choisir ce que le français laisse dans l'ombre.
+
+**Les 44 mots nouveaux ont tous été vérifiés un par un** contre le reste du site —
+`THEMES`, `EXPRESSIONS`, `MOTS_COURANTS`, les `mots` des 112 leçons précédentes, les
+histoires, les documents et les annonces — à cause du piège décrit juste au-dessus. Sur
+les 127 formes envisagées, 55 étaient déjà ailleurs et ont été écartées ; aucun des 44
+retenus ne fait de carte en double.
+
+Le niveau 4 du HSK a suivi : `HSK_BLANC[4].lecon` passe de 112 à 124, donc le blanc
+d'épreuve tire désormais ses phrases d'écoute et de lecture dans ces douze leçons aussi.
 
 ### Le niveau 4 : lire pour suivre un raisonnement
 

@@ -42,7 +42,7 @@ const HSK_NIVEAUX = [
     n: 4, mots20: 1200, mots30: 3245, hanzi30: 1200,
     items: 100, min: 105, sur: 300, recu: 180, parties: '听力 45 · 阅读 40 · 书写 15',
     peut: 'Discuter d’un sujet un peu abstrait, donner son avis, nuancer, défendre une idée.',
-    ou: 'Les leçons 86 à 112, les thèmes de niveau 4, les histoires « Du vrai chinois ».',
+    ou: 'Les leçons 86 à 124, les thèmes de niveau 4, les histoires « Du vrai chinois ».',
   },
   {
     n: 5, mots20: 2500, mots30: 4316, hanzi30: 1500,
@@ -427,7 +427,7 @@ const HSK_BLANC = {
   1: { min: 15, sur: 200, recu: 120, lecon: 20, parts: [['听力', 'Écoute', 16], ['阅读', 'Lecture', 14]] },
   2: { min: 20, sur: 200, recu: 120, lecon: 50, parts: [['听力', 'Écoute', 16], ['阅读', 'Lecture', 14]] },
   3: { min: 30, sur: 300, recu: 180, lecon: 85, parts: [['听力', 'Écoute', 12], ['阅读', 'Lecture', 11], ['书写', 'Écrit', 7]] },
-  4: { min: 35, sur: 300, recu: 180, lecon: 112, parts: [['听力', 'Écoute', 12], ['阅读', 'Lecture', 11], ['书写', 'Écrit', 7]] },
+  4: { min: 35, sur: 300, recu: 180, lecon: 124, parts: [['听力', 'Écoute', 12], ['阅读', 'Lecture', 11], ['书写', 'Écrit', 7]] },
 };
 
 // La matière du niveau demandé : les mots des thèmes jusqu'à ce niveau, les phrases des

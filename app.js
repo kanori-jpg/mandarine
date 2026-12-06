@@ -147,7 +147,7 @@ const BADGES = [
   { id: 'lecons5', em: '🧭', nom: 'Cinq leçons', desc: 'Finir cinq leçons', ok: () => Object.keys(S.lecons).length >= 5 },
   { id: 'lecons10', em: '🎓', nom: 'Dix leçons', desc: 'Finir dix leçons', ok: () => Object.keys(S.lecons).length >= 10 },
   { id: 'lecons50', em: '🏅', nom: 'À mi-chemin', desc: 'Finir cinquante leçons', ok: () => Object.keys(S.lecons).length >= 50 },
-  { id: 'lecons100', em: '🏆', nom: 'Toutes les leçons', desc: 'Finir les cent leçons', ok: () => Object.keys(S.lecons).length >= LECONS.length },
+  { id: 'lecons100', em: '🏆', nom: 'Toutes les leçons', desc: 'Finir toutes les leçons', ok: () => Object.keys(S.lecons).length >= LECONS.length },
   { id: 'cles', em: '🗝️', nom: 'Trousseau', desc: 'Voir 20 clés', ok: () => (S.clesVues || []).length >= 20 },
   { id: 'pinyin', em: '🔤', nom: 'Pinyin en main', desc: 'Parcourir toutes les initiales', ok: () => (S.pinyinVu || []).length >= INITIALES.length },
   { id: 'chrono', em: '⏱️', nom: 'Vif d’esprit', desc: '15 bonnes réponses au chrono', ok: () => S.best.chrono >= 15 },
