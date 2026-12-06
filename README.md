@@ -384,6 +384,42 @@ Un détail qui n'en est pas un : `.sceau::before` pose un halo couleur papier de
 titre. On ne le voit pas, mais sans lui une branche ou une lune qui passe au mauvais endroit
 rend 中文 illisible. Les maquettes avaient le même.
 
+### Le liseré, les marges, et le langage des briques
+
+La peinture et le sceau donnent le fond et la tête de page. Il manquait encore
+les trois choses qu'une maquette a et qu'on ne regarde jamais directement.
+
+**Le liseré** : un filet à 9 px du bord avec ses quatre coins, qui n'entoure que
+la page et pas le rail — le rail a déjà son propre bord. En dessous de 900 px il
+disparaît : sur un téléphone, un cadre si près du bord ne se lit pas comme un
+encadrement mais comme un défaut d'affichage.
+
+**Les deux proverbes debout dans les marges.** Chaque thème en porte deux, dans
+`DECORS[thème].cols`, avec leur sens en français dans le `title` : on le lit en
+survolant, sans que la marge devienne une leçon de vocabulaire. Aucun ne répète
+le dicton du sceau, sinon la page dit deux fois la même chose. Ils ne s'affichent
+qu'au-delà de 1280 px : le rail fait 92 px et la colonne de lecture 1000, en
+dessous il n'y a plus de marge et ils passeraient derrière une carte.
+
+**Le langage des briques**, enfin. C'est la partie la moins spectaculaire et la
+plus présente, puisqu'elle vaut sur toutes les pages et sur tous les thèmes, y
+compris les anciens :
+
+- l'étiquette en petites capitales serif italiques très espacées (`.poeme-chapeau`,
+  `.carte-genre`, `.etiq`) ;
+- la carte avec un dégradé très court au lieu d'un aplat — on ne le voit pas, on
+  voit que la carte est posée sur quelque chose ;
+- la pastille en filet et en vide, plus en pavé plein ;
+- le bouton en pilule, dont le relief vient d'une lueur (`--lueur`, transparente
+  sur les thèmes clairs) et non d'une ombre dure de trois pixels ;
+- `.filet`, une séparation qui s'éteint aux deux bouts au lieu de buter contre le
+  bord de la carte.
+
+Le dragon du sceau, lui, passe désormais devant une peinture et non plus sur du
+papier uni : ses réserves — l'œil, les plis de la crinière, le ventre du nuage —
+étaient peintes couleur de fond et perçaient un trou dans la lune. Au-dessus de
+la peinture, il ne garde que son trait.
+
 ## Le poème du jour
 
 Six quatrains des Tang (`POEMES` dans `data.js`), un par jour, au bas de l'accueil : 静夜思,

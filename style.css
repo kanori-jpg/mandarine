@@ -995,3 +995,119 @@ body.avec-pc-bandeau { padding-bottom: 74px; }
 .hsk-r-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .hsk-r-txt small { color: var(--muted); font-size: .85rem; }
 .hsk-r-fleche { flex: none; color: var(--accent); font-size: 1.1rem; }
+
+/* ===========================================================================
+   Le liseré, les marges, et le langage des briques
+
+   La peinture et le sceau viennent des maquettes ; il y manquait encore trois
+   choses, qui sont celles qu'on voit sans les regarder.
+
+   Le liseré avec ses quatre coins, d'abord : c'est lui qui fait qu'un écran
+   ressemble à une estampe montée plutôt qu'à une page web. Les deux proverbes
+   debout dans les marges ensuite. Et enfin le langage des briques — une
+   étiquette en petites capitales serif, une carte qui a de l'épaisseur, une
+   pastille en filet, un bouton en pilule. Les maquettes ne changeaient pas que
+   le fond : elles changeaient la façon dont chaque petit objet est dessiné.
+   =========================================================================== */
+
+/* ---- La lueur des titres et des boutons. Transparente par défaut : sur du
+   papier clair, un titre qui rayonne fait sale. Les thèmes sombres l'allument. */
+:root { --lueur: transparent; }
+html[data-theme="glycine"] { --lueur: rgba(186, 160, 222, .5); }
+html[data-theme="prunier"] { --lueur: rgba(191, 227, 247, .4); }
+html[data-theme="feux"] { --lueur: rgba(240, 192, 112, .38); }
+html[data-theme="brume"] { --lueur: rgba(203, 170, 226, .4); }
+html[data-theme="nuit"] { --lueur: rgba(232, 115, 77, .32); }
+html[data-nuit="oui"] { --lueur: rgba(143, 164, 196, .28); }
+.sceau-titre { text-shadow: 0 0 26px var(--lueur), 0 0 72px var(--lueur); }
+
+/* ============ Le liseré ============ */
+/* En dessous de 900 px il disparaît : sur un téléphone, un cadre à 9 px du bord
+   ne se lit pas comme un encadrement, il se lit comme une erreur d'affichage. */
+.decor-cadre { display: none; }
+@media (min-width: 900px) {
+  .decor-cadre {
+    display: block; position: absolute; top: 9px; right: 9px; bottom: 9px;
+    left: calc(var(--rail) + 9px); border: 1px solid var(--line);
+    border-radius: 18px; pointer-events: none; opacity: .85;
+  }
+  .decor-cadre i { position: absolute; width: 15px; height: 15px; border: 1px solid var(--encre); opacity: .6; }
+  .decor-cadre i:nth-child(1) { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+  .decor-cadre i:nth-child(2) { top: -1px; right: -1px; border-left: 0; border-bottom: 0; border-radius: 0 6px 0 0; }
+  .decor-cadre i:nth-child(3) { bottom: -1px; left: -1px; border-right: 0; border-top: 0; border-radius: 0 0 0 6px; }
+  .decor-cadre i:nth-child(4) { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+}
+
+/* ============ Les proverbes des marges ============ */
+/* Ils ne tiennent que là où il reste vraiment de la place à côté du texte : le
+   rail fait 92 px, la colonne de lecture 1000, donc en dessous de 1280 il n'y a
+   plus de marge et ils s'en vont plutôt que de passer derrière une carte. */
+.decor-col { display: none; }
+@media (min-width: 1280px) {
+  .decor-col {
+    display: block; position: absolute; top: 50%; transform: translateY(-50%);
+    writing-mode: vertical-rl; letter-spacing: .4em; font-size: .78rem; font-weight: 400;
+    color: var(--encre); opacity: .65;
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 13px 4px; background: var(--voile);
+  }
+  .decor-col.g { left: calc(var(--rail) + 22px); }
+  .decor-col.d { right: 22px; }
+  .decor-col:empty { display: none; }
+}
+
+/* ============ Le langage des briques ============ */
+/* L'étiquette des maquettes : petites capitales très espacées, en serif
+   italique. Elle sert partout où un bloc dit ce qu'il est avant de le dire. */
+.poeme-chapeau, .carte-genre, .etiq {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .17em; font-size: .75rem;
+}
+
+/* Les cartes : un dégradé très court au lieu d'un aplat. C'est ce qui donne aux
+   maquettes leur épaisseur — on ne le voit pas, on voit que la carte est posée. */
+.card, .tuile {
+  background-image: linear-gradient(165deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .05));
+}
+.card { box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .06); }
+
+/* Les pastilles : un filet et du vide, plus un pavé plein. */
+.pastille, .puce, .stats span {
+  background: var(--voile); border: 1px solid var(--line); font-weight: 600;
+}
+
+/* Les boutons : la pilule des maquettes, dont le relief vient de la lumière et
+   non d'une ombre dure de trois pixels. */
+.btn {
+  border-radius: 999px; font-weight: 700;
+  border: 1px solid var(--accent-fonce);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, .18), rgba(0, 0, 0, .12));
+  box-shadow: 0 2px 16px -3px var(--lueur), 0 1px 3px rgba(0, 0, 0, .16);
+}
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+.btn.ghost {
+  border-color: var(--line); background: transparent; background-image: none;
+  color: var(--ink); box-shadow: none; font-weight: 600;
+}
+.btn.ghost:hover { background: var(--bg2); }
+.btn.gold { border-color: #8e6c22; }
+.btn.green { border-color: #2a6e4c; }
+.btn.red { border-color: #a23a32; }
+.say { border: 1px solid var(--line); }
+.onglets a { font-weight: 600; }
+.onglets a.on { font-weight: 700; }
+
+/* Un filet, pas une bordure : la séparation des maquettes s'éteint aux deux
+   bouts au lieu de buter contre le bord de la carte. */
+.filet {
+  display: block; height: 1px; border: 0; margin: 14px 0;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+/* Le dragon du sceau passe maintenant devant une peinture, et non plus sur du
+   papier uni. Ses réserves — l'œil, les plis, le ventre du nuage — étaient
+   peintes couleur de fond : elles perçaient un trou dans la lune. Au-dessus de
+   la peinture il ne garde que son trait. */
+.sceau-dragon .dr-reserve, .sceau-dragon .dr-nuage { fill: transparent; }
+.sceau-dragon .dr-gap { stroke: transparent; }
+.sceau-dragon { opacity: .2; }

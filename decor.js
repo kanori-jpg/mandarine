@@ -338,18 +338,18 @@ const COMPOSITIONS = {
    Le dicton est celui que la maquette portait. Il s'affiche au-dessus du titre
    sur l'accueil : c'est lui qui donne son ton à l'écran, pas seulement l'image. */
 const DECORS = {
-  encre: { scene: 'monts', dicton: '笔 走 龙 蛇', sens: 'le pinceau court comme un dragon' },
-  lanterne: { scene: 'baie', dicton: '灯 火 可 亲', sens: 'la lumière des lampes est amicale' },
-  jade: { scene: 'val', dicton: '云 深 不 知 处', sens: 'les nuages sont épais, on ne sait plus où' },
-  nuit: { scene: 'lune', dicton: '月 白 风 清', sens: 'lune claire, vent pur' },
-  pivoine: { scene: 'branche', dicton: '心 旷 神 怡', sens: 'le cœur au large, l’esprit content' },
-  glycine: { scene: 'rond', dicton: '千 里 之 行', sens: 'mille lieues commencent sous un pas' },
-  glycinejour: { scene: 'treille', dicton: '春 暖 花 开', sens: 'le printemps tiédit, les fleurs s’ouvrent' },
-  prunier: { scene: 'lune', dicton: '月 明 星 稀', sens: 'lune pleine, étoiles rares' },
-  feux: { scene: 'baie', dicton: '灯 火 阑 珊', sens: 'là où les lumières s’espacent' },
-  neige: { scene: 'pont', dicton: '瑞 雪 兆 丰 年', sens: 'neige de bon augure, année de récolte' },
-  cerisier: { scene: 'branche', dicton: '花 好 月 圆', sens: 'les fleurs sont belles, la lune est pleine' },
-  brume: { scene: 'rond', dicton: '高 山 流 水', sens: 'haute montagne, eau qui court' },
+  encre: { scene: 'monts', dicton: '笔 走 龙 蛇', sens: 'le pinceau court comme un dragon', cols: [['温故知新', 'revoir l’ancien, apprendre le neuf'], ['水滴石穿', 'la goutte perce la pierre']] },
+  lanterne: { scene: 'baie', dicton: '灯 火 可 亲', sens: 'la lumière des lampes est amicale', cols: [['其乐融融', 'on y est bien, tous ensemble'], ['温故知新', 'revoir l’ancien, apprendre le neuf']] },
+  jade: { scene: 'val', dicton: '云 深 不 知 处', sens: 'les nuages sont épais, on ne sait plus où', cols: [['行云流水', 'comme le nuage passe et l’eau court'], ['云深不知处', 'les nuages sont épais, on ne sait plus où']] },
+  nuit: { scene: 'lune', dicton: '月 白 风 清', sens: 'lune claire, vent pur', cols: [['更深人静', 'la nuit avance, tout se tait'], ['夜以继日', 'la nuit prend la suite du jour']] },
+  pivoine: { scene: 'branche', dicton: '心 旷 神 怡', sens: 'le cœur au large, l’esprit content', cols: [['姹紫嫣红', 'pourpres éclatants, rouges ravissants'], ['花好月圆', 'les fleurs sont belles, la lune est pleine']] },
+  glycine: { scene: 'rond', dicton: '千 里 之 行', sens: 'mille lieues commencent sous un pas', cols: [['温故知新', 'revoir l’ancien, apprendre le neuf'], ['水滴石穿', 'la goutte perce la pierre']] },
+  glycinejour: { scene: 'treille', dicton: '春 暖 花 开', sens: 'le printemps tiédit, les fleurs s’ouvrent', cols: [['春华秋实', 'fleurs au printemps, fruits à l’automne'], ['日就月将', 'un peu chaque jour, un peu chaque mois']] },
+  prunier: { scene: 'lune', dicton: '月 明 星 稀', sens: 'lune pleine, étoiles rares', cols: [['披星戴月', 'on part sous les étoiles, on rentre sous la lune'], ['不积跬步', 'sans petits pas, pas de mille lieues']] },
+  feux: { scene: 'baie', dicton: '灯 火 阑 珊', sens: 'là où les lumières s’espacent', cols: [['火树银花', 'arbres de feu, fleurs d’argent'], ['灯火可亲', 'la lumière des lampes est amicale']] },
+  neige: { scene: 'pont', dicton: '瑞 雪 兆 丰 年', sens: 'neige de bon augure, année de récolte', cols: [['踏雪寻梅', 'marcher dans la neige chercher les pruniers en fleur'], ['冰雪聪明', 'vif comme glace et neige']] },
+  cerisier: { scene: 'branche', dicton: '花 好 月 圆', sens: 'les fleurs sont belles, la lune est pleine', cols: [['暗香疏影', 'parfum caché, ombres clairsemées'], ['一枝独秀', 'une seule branche en fleur']] },
+  brume: { scene: 'rond', dicton: '高 山 流 水', sens: 'haute montagne, eau qui court', cols: [['山高水长', 'la montagne est haute, la rivière est longue'], ['行云流水', 'comme le nuage passe et l’eau court']] },
 };
 
 /* ====== On peint ====== */
@@ -376,6 +376,15 @@ function dessinerDecor() {
   decorPeint = signature;
   hote.setAttribute('viewBox', `0 0 ${W} ${DECOR_H}`);
   hote.innerHTML = COMPOSITIONS[d.scene](W);
+  // Les deux proverbes des marges. Le français est dans le title : on le lit en
+  // survolant, sans que la marge devienne une leçon de vocabulaire.
+  [['decorColG', 0], ['decorColD', 1]].forEach(([id, n]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    const p = (d.cols || [])[n];
+    b.textContent = p ? p[0] : '';
+    if (p) b.title = p[1];
+  });
 }
 
 // Le redimensionnement : on attend que ça se calme. Et on ne bouge que si la
