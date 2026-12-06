@@ -23,7 +23,7 @@ hors connexion fonctionnent.
 
 | Page | Ce qu’elle contient |
 | --- | --- |
-| **Les leçons** | 100 dialogues, du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Chacun avec ses mots nouveaux, son point de grammaire et son test |
+| **Les leçons** | 112 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze derniers (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **Les histoires** | 15 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
@@ -356,11 +356,11 @@ point, écris-le, ou n'ajoute pas le point.
 
 ### Mon parcours
 
-Le site a cent leçons, vingt-quatre thèmes de cartes, trente et un points de grammaire,
+Le site a cent douze leçons, vingt-quatre thèmes de cartes, trente et un points de grammaire,
 vingt et une histoires, dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-216 en tout.
+229 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les cent
@@ -382,6 +382,29 @@ Et un **bandeau** en bas de l'écran suit l'étape en cours dès qu'on l'ouvre d
 parcours : sans lui, on ouvre une leçon et on oublie qu'on était sur un chemin. Il se
 range tout seul quand on va ailleurs, et la croix le fait taire jusqu'à ce que l'étape
 change d'état.
+
+### Le deuxième cycle de leçons (101 à 112)
+
+La leçon 100 est un adieu — 别说再见，说下次见 — et c'en était bien une fin. Les douze
+suivantes ouvrent autre chose. Jusqu'à 100, un dialogue montre comment on fait une
+chose : commander, demander son chemin, prendre rendez-vous. À partir de 101, les deux
+personnes **ne sont pas d'accord**, ou l'une doit faire admettre quelque chose à
+l'autre : peser une offre de travail, refuser poliment une idée, expliquer un retard,
+proposer une autre façon de faire, se plaindre du bruit du voisin, choisir entre deux
+options, consoler, expliquer un usage chinois, décaler un rendez-vous, raconter un
+changement, parler du caractère de quelqu'un, défendre une idée.
+
+Les `note` y portent moins sur la langue que sur l'usage, parce que c'est là que ça se
+joue : pourquoi 我不太同意 et jamais 我不同意 tout sec, pourquoi une excuse qui s'arrête à
+对不起 paraît inachevée, pourquoi on console en disant qu'on est passé par là puis en
+proposant d'aller manger.
+
+**Un piège à connaître avant d'ajouter une leçon** : `app.js` verse tous les `mots` des
+leçons dans le thème « Mots des leçons » sans les dédoublonner
+(`THEMES.push … LECONS.flatMap`). Un mot déjà ailleurs dans le site y fait donc une
+deuxième carte, qui se révise de son côté et compte deux fois. Sur ces douze leçons, 44
+des 93 mots candidats ont été écartés pour cette raison — presque la moitié, parce que
+les thèmes de niveau 4 les avaient déjà.
 
 ### Le niveau 4 : lire pour suivre un raisonnement
 
