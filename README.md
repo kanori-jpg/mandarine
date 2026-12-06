@@ -563,6 +563,24 @@ le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur le
 leçons : on ne fait jamais dix dialogues d'affilée. Ajouter une histoire ou un point de
 grammaire suffit à le replacer tout seul, il n'y a aucun ordre écrit à la main.
 
+**Les lectures s'étalent par proportion, pas index par index.** Histoires, documents et
+écoutes forment une seule file avant d'être semés. Tant que les trois listes avaient à
+peu près la même longueur, les mêler un par un suffisait ; avec soixante et onze
+histoires pour dix-sept documents, le dernier document tombait aux deux cinquièmes du
+chemin et toute la fin n'était plus que des histoires. Chaque liste reçoit donc un rang
+entre 0 et 1 — `(k + 0.5) / liste.length` — et la file est triée là-dessus : les
+documents vont maintenant de 3 % à 97 % du parcours, et les trois paliers d'écoute
+tombent au sixième, à la moitié et aux cinq sixièmes. **C'est à revoir chaque fois qu'une
+des trois listes grossit beaucoup plus vite que les autres** : la façon de mesurer est
+d'ouvrir le site et de demander la position de chaque type.
+
+```js
+const e = etapesParcours();
+const ou = (t) => e.map((x, i) => (x.type === t ? Math.round((i / e.length) * 100) : null))
+  .filter((x) => x !== null);
+console.log(ou('document'), ou('ecoute'));
+```
+
 **Rien de neuf n'est enregistré**, sauf les contrôles. L'état d'une étape se lit dans ce
 qui existe déjà : `S.lecons`, `S.cards`, `S.gramVues`, `S.histoires`, `S.docs`,
 `S.annonces`. Donc ce qui est fait ailleurs dans le site compte dans le parcours, et

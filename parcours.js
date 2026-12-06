@@ -42,13 +42,16 @@ function etapesParcours() {
     type: 'ecoute', id: k + 1, seuil, em: '🔊',
     titre: `À l’oreille : ${seuil} annonces comprises`, sous: 'Écouter', href: '#/ecouter',
   }));
-  const lectures = [];
-  for (let k = 0; k < Math.max(hist.length, docs.length); k++) {
-    if (hist[k]) lectures.push(hist[k]);
-    if (docs[k]) lectures.push(docs[k]);
-    if (k === 3 || k === 8 || k === 12) lectures.push(ecoutes.shift());
-  }
-  lectures.push(...ecoutes);
+  // Mêler les trois files index par index les tasserait : avec 71 histoires pour 17
+  // documents, le dernier document tombait aux deux cinquièmes du chemin et toute la
+  // fin n'était plus que des histoires. Chaque file est donc étalée sur toute la
+  // longueur — un rang entre 0 et 1 par élément, et on trie là-dessus. Les trois
+  // écoutes se retrouvent au sixième, à la moitié et aux cinq sixièmes.
+  const rang = (liste, k) => (k + 0.5) / liste.length;
+  const etaler = (liste) => liste.map((x, k) => ({ ...x, r: rang(liste, k) }));
+  const lectures = [...etaler(hist), ...etaler(docs), ...etaler(ecoutes)]
+    .sort((a, b) => a.r - b.r)
+    .map(({ r, ...x }) => x);
 
   const n = lecons.length;
   const semees = [...pcSemer(themes, n), ...pcSemer(gram, n), ...pcSemer(lectures, n)];
