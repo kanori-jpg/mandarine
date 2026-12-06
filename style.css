@@ -962,3 +962,21 @@ body.avec-pc-bandeau { padding-bottom: 74px; }
 }
 .ordre-bout:hover:not(:disabled) { transform: translateY(-2px); }
 .ordre-bout.pris { background: var(--accent-soft); border-color: var(--accent); box-shadow: none; }
+
+/* Le blanc d'épreuve */
+.hsk-barre { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.hsk-barre .pastille:last-child { margin-left: auto; }
+.pastille.chrono { font-variant-numeric: tabular-nums; }
+/* La dernière minute se voit : c'est le seul moment où le chronomètre doit distraire. */
+.pastille.chrono.presse { color: var(--sur-accent); background: var(--red); }
+
+.hsk-haut-parleur { font-size: 2.6rem; text-align: center; margin: 10px 0; }
+
+.hsk-notes { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 14px; }
+.hsk-notes > div { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.hsk-notes b { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.hsk-notes small { font-size: .8rem; }
+
+/* 排列顺序 : des phrases entières, pas des mots — elles vont les unes sous les autres. */
+.ordre-ligne.phrases, .ordre-bouts.phrases { flex-direction: column; align-items: stretch; }
+.ordre-bouts.phrases .ordre-bout, .ordre-ligne.phrases .ordre-bout { text-align: left; font-size: 1.1rem; }

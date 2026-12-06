@@ -24,7 +24,7 @@ hors connexion fonctionnent.
 | Page | Ce qu’elle contient |
 | --- | --- |
 | **Les leçons** | 112 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze derniers (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
-| **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire — et l’exercice 书写 que l’examen demande : remettre une phrase en désordre dans le bon ordre, chronométré |
+| **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 15 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
@@ -42,7 +42,7 @@ hors connexion fonctionnent.
 ```
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
 parcours.js     le chemin dans l'ordre, ses paliers et leurs contrôles
-hsk.js          l'examen HSK : les niveaux, où en est le site, l'exercice 书写
+hsk.js          l'examen HSK : les niveaux, où en est le site, 书写, le blanc d'épreuve
 style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
@@ -414,6 +414,37 @@ l'ordre. Les phrases viennent des dialogues et des histoires, découpées par le
 On ne garde que les phrases de quatre à huit morceaux, et on écarte celles qui ont une
 virgule au milieu : à deux propositions, l'ordre se devine à tâtons et l'exercice ne
 prouve plus rien. `hsk.js` se charge après `lire.js` pour cette raison.
+
+### Le blanc d'épreuve
+
+`#/blanc` fabrique un examen entier à partir du contenu du site, pour le niveau demandé
+(1 à 4). Trente questions au lieu de quatre-vingts, mais **les proportions du vrai
+examen** entre les épreuves, et la note qui va avec : chaque épreuve vaut 100, donc 300
+au total et reçu à 180 — sauf aux niveaux 1 et 2, où il n'y a pas d'épreuve d'écrit et
+où la note est sur 200. C'est le vrai examen qui est ainsi.
+
+Ce qui est tenu comme là-bas, et qui compte plus que les questions elles-mêmes :
+l'enregistrement **ne passe qu'une fois** (il n'y a pas de bouton pour réécouter), on ne
+**revient pas en arrière**, la lecture ne donne **aucune traduction**, et à zéro le
+chronomètre ramasse la copie — ce qui reste compte faux.
+
+Les huit sortes de questions sont engendrées depuis `data.js`, `contenu.js` et
+`histoires.js`, filtrées par niveau (`hskMatiere`) :
+
+| Épreuve | Type | D'où ça vient |
+| --- | --- | --- |
+| 听力 | comprendre une phrase · un mot · 判断对错 | phrases des leçons et des histoires, mots des thèmes |
+| 阅读 | 选词填空 · comprendre · 排列顺序 | un mot retiré par `decouper()` ; trois phrases consécutives d'une histoire |
+| 书写 | 完成句子 · 选字填空 | les phrases de 4 à 8 morceaux ; un caractère retiré d'un mot |
+
+Deux détails qui font la différence entre un exercice et un entraînement :
+
+- **Les leurres de 选字填空 ne sont pas tirés au hasard.** On cherche d'abord des
+  caractères qui partagent une partie avec le bon, par `piecesDe()` de `tracer.js` :
+  认 contre 议 (même 讠), pas 认 contre 足. C'est le piège du vrai examen. Et les mots
+  redoublés sont écartés — dans 爸爸, le caractère caché se lit dans celui qui reste.
+- **Une différence assumée** : au vrai HSK 4, on écrit le caractère à la main. Ici on le
+  choisit parmi quatre, parce qu'un clavier ne permet pas l'autre. La page le dit.
 
 ### Le deuxième cycle de leçons (101 à 112)
 

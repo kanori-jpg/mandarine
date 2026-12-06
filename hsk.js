@@ -177,6 +177,14 @@ function hsk() {
     première partie de l’écrit, à partir du HSK 3. Chronométré, comme là-bas.</p>
     ${S.best && S.best.hsk ? `<p class="sub">Ton record : <b>${S.best.hsk}</b> / 10</p>` : ''}
     <a class="btn" href="#/ordre">Commencer</a>
+  </section>
+
+  <section class="card mt center">
+    <h3>Un blanc d’épreuve</h3>
+    <p class="sub">Les trois épreuves d’affilée, chronométrées, l’écoute qui ne passe qu’une fois
+    et une note sur ${HSK_NIVEAUX[2].sur} avec la barre de reçu à ${HSK_NIVEAUX[2].recu}. Raccourci,
+    mais tenu comme là-bas.</p>
+    <a class="btn" href="#/blanc">Passer un blanc</a>
   </section>`;
 }
 routes.hsk = hsk;
@@ -301,3 +309,329 @@ function hskOrdre() {
   afficher();
 }
 routes.ordre = hskOrdre;
+
+/* ============ Le blanc d'épreuve ============
+   Un examen pour de faux, mais tenu comme le vrai : un chronomètre qui tourne,
+   l'écoute qui ne passe qu'une fois, aucun retour en arrière, et une note sur 300
+   avec la barre de reçu à 180. C'est raccourci — trente questions au lieu de
+   quatre-vingts — mais les proportions entre les trois épreuves sont celles du HSK,
+   et la note veut donc dire quelque chose.
+
+   Aux niveaux 1 et 2 il n'y a pas d'épreuve d'écrit : c'est le vrai examen qui est
+   ainsi, et la note y est sur 200. */
+const HSK_BLANC = {
+  1: { min: 15, sur: 200, recu: 120, lecon: 20, parts: [['听力', 'Écoute', 16], ['阅读', 'Lecture', 14]] },
+  2: { min: 20, sur: 200, recu: 120, lecon: 50, parts: [['听力', 'Écoute', 16], ['阅读', 'Lecture', 14]] },
+  3: { min: 30, sur: 300, recu: 180, lecon: 85, parts: [['听力', 'Écoute', 12], ['阅读', 'Lecture', 11], ['书写', 'Écrit', 7]] },
+  4: { min: 35, sur: 300, recu: 180, lecon: 112, parts: [['听力', 'Écoute', 12], ['阅读', 'Lecture', 11], ['书写', 'Écrit', 7]] },
+};
+
+// La matière du niveau demandé : les mots des thèmes jusqu'à ce niveau, les phrases des
+// leçons jusqu'au rang prévu, et les histoires de ce niveau ou en dessous.
+function hskMatiere(niv) {
+  const nivTheme = {};
+  THEMES.forEach((t) => { nivTheme[t.id] = t.niveau || 2; });
+  const mots = WORDS.filter((w) => (nivTheme[w.theme] || 2) <= niv && w.hz.length <= 3);
+  const lim = HSK_BLANC[niv].lecon;
+  const phrases = [
+    ...LECONS.filter((l) => l.id <= lim).flatMap((l) => l.dialogue.map(([, hz, py, fr]) => ({ hz, py, fr }))),
+    ...HISTOIRES.filter((h) => (h.niveau || 1) <= niv).flatMap((h) => h.texte.map((p) => ({ ...p }))),
+  ].filter((p) => p.hz.length >= 5 && p.hz.length <= 22);
+  // Des suites de trois phrases qui se tiennent : seules les histoires en donnent
+  const suites = [];
+  HISTOIRES.filter((h) => (h.niveau || 1) <= niv && h.texte.length >= 4).forEach((h) => {
+    for (let k = 0; k + 3 <= h.texte.length; k += 3) suites.push(h.texte.slice(k, k + 3));
+  });
+  return { mots, phrases, suites };
+}
+
+// Une phrase dont on peut retirer un mot : il faut que le découpage en trouve un d'au
+// moins deux caractères, et qu'on ait de quoi proposer trois autres mots de même taille.
+function hskATrou(phrases, mots, dico) {
+  for (const p of shuffle(phrases)) {
+    const bouts = decouper(p.hz.replace(HSK_PONCT, ''), dico).map((m) => m.t);
+    const cible = shuffle(bouts.filter((t) => t.length >= 2 && mots.some((m) => m.hz === t)))[0];
+    if (!cible) continue;
+    const leurres = pick(mots.filter((m) => m.hz.length === cible.length && m.hz !== cible).map((m) => m.hz), 3);
+    if (leurres.length < 3) continue;
+    return { hz: p.hz.replace(cible, '＿＿'), bonne: cible, opts: shuffle([cible, ...leurres]), py: p.py, fr: p.fr, entier: p.hz };
+  }
+  return null;
+}
+
+function hskBlancQuestions(niv) {
+  const { mots, phrases, suites } = hskMatiere(niv);
+  const dico = dicoHistoire();
+  const ordres = hskPhrases().filter((p) => p.bouts.length <= (niv <= 2 ? 6 : 8));
+  const q = [];
+  const sensDe = (bonne, source) => shuffle([bonne, ...pick(source.map((x) => x.fr).filter((f) => f !== bonne), 3)]);
+  const parts = HSK_BLANC[niv].parts;
+
+  /* 听力 — l'enregistrement part tout seul et ne se rejoue pas */
+  const nEcoute = parts[0][2];
+  const pEc = shuffle(phrases).slice(0, nEcoute);
+  const mEc = shuffle(mots).slice(0, nEcoute);
+  for (let k = 0; k < nEcoute; k++) {
+    const genre = k % 3;
+    if (genre === 0) {
+      const p = pEc[k];
+      q.push({ sec: 0, kind: 'choix', type: '听力 · comprendre une phrase', consigne: 'Écoute, puis choisis ce qui a été dit.',
+        say: p.hz, auto: true, muet: true, opts: sensDe(p.fr, phrases), bonne: p.fr, corrige: `${p.hz} — ${p.fr}` });
+    } else if (genre === 1) {
+      const w = mEc[k];
+      q.push({ sec: 0, kind: 'choix', type: '听力 · un mot', consigne: 'Écoute le mot, puis choisis son sens.',
+        say: w.hz, auto: true, muet: true, opts: sensDe(w.fr, mots), bonne: w.fr, corrige: `${w.hz} ${w.py} — ${w.fr}` });
+    } else {
+      const p = pEc[k];
+      const vrai = Math.random() < 0.5;
+      const dit = vrai ? p.fr : pick(phrases.map((x) => x.fr).filter((f) => f !== p.fr), 1)[0];
+      q.push({ sec: 0, kind: 'choix', type: '听力 · 判断对错', consigne: 'Écoute, puis dis si la phrase écrite correspond.',
+        say: p.hz, auto: true, muet: true, ecrit: dit, opts: ['对 — oui, c’est ça', '错 — non'], bonne: vrai ? '对 — oui, c’est ça' : '错 — non',
+        corrige: `${p.hz} — ${p.fr}` });
+    }
+  }
+
+  /* 阅读 — rien ne se dit à voix haute, et il n'y a pas de traduction */
+  const nLire = parts[1][2];
+  const pLi = shuffle(phrases).slice(0, nLire);
+  for (let k = 0; k < nLire; k++) {
+    const genre = k % 3;
+    if (genre === 0) {
+      const t = hskATrou(phrases, mots, dico);
+      if (t) {
+        q.push({ sec: 1, kind: 'choix', type: '阅读 · 选词填空', consigne: 'Choisis le mot qui manque.',
+          hz: t.hz, opts: t.opts, bonne: t.bonne, chinois: true, corrige: `${t.entier} — ${t.fr}` });
+        continue;
+      }
+    }
+    if (genre === 2 && suites.length) {
+      const s = pick(suites, 1)[0];
+      q.push({ sec: 1, kind: 'ordre', type: '阅读 · 排列顺序', consigne: 'Remets les trois phrases dans l’ordre du texte.',
+        bouts: s.map((x) => x.hz), bonne: s.map((x) => x.hz).join(''), phrases: true,
+        corrige: s.map((x) => x.fr).join(' ') });
+      continue;
+    }
+    const p = pLi[k];
+    q.push({ sec: 1, kind: 'choix', type: '阅读 · comprendre', consigne: 'Lis la phrase, puis choisis ce qu’elle veut dire.',
+      hz: p.hz, opts: sensDe(p.fr, phrases), bonne: p.fr, corrige: `${p.hz} — ${p.fr}` });
+  }
+
+  /* 书写 — seulement à partir du HSK 3 */
+  if (parts[2]) {
+    const nEcrire = parts[2][2];
+    const ord = shuffle(ordres).slice(0, nEcrire);
+    for (let k = 0; k < nEcrire; k++) {
+      if (k < nEcrire - 2 && ord[k]) {
+        const p = ord[k];
+        q.push({ sec: 2, kind: 'ordre', type: '书写 · 完成句子', consigne: 'Remets les mots dans l’ordre.',
+          bouts: p.bouts, bonne: p.hz, indice: p.fr, corrige: `${p.hz} — ${p.fr}` });
+      } else {
+        // 选字填空 : un caractère manque, le pinyin le dit — c'est l'adaptation de
+        // l'épreuve où l'on écrit le caractère de mémoire, qu'un clavier ne permet pas.
+        // Pas de mot redoublé : dans 爸爸, le caractère caché se lit dans celui qui reste.
+        const w = shuffle(mots.filter((m) => m.hz.length >= 2 && new Set(m.hz).size === m.hz.length))[0];
+        const pos = Math.floor(Math.random() * w.hz.length);
+        const bonne = w.hz[pos];
+        // Les leurres ne sont pas pris au hasard : on cherche d'abord des caractères qui
+        // partagent une partie avec le bon (tracer.js sait de quoi ils sont faits). C'est
+        // le piège du vrai examen — 照 contre 熟, pas 照 contre 足.
+        const tous = [...new Set(mots.flatMap((m) => m.hz.split('')))].filter((c) => c !== bonne);
+        const parties = piecesDe(bonne);
+        const proches = parties.length ? tous.filter((c) => piecesDe(c).some((x) => parties.includes(x))) : [];
+        const leurres = pick(proches, 2);
+        const autres = [...leurres, ...pick(tous.filter((c) => !leurres.includes(c)), 3 - leurres.length)];
+        q.push({ sec: 2, kind: 'choix', type: '书写 · 选字填空', consigne: 'Quel caractère manque ?',
+          hz: w.hz.slice(0, pos) + '＿' + w.hz.slice(pos + 1), sous: `${w.py} — ${w.fr}`,
+          opts: shuffle([bonne, ...autres]), bonne, chinois: true, corrige: `${w.hz} ${w.py} — ${w.fr}` });
+      }
+    }
+  }
+  return q;
+}
+
+/* ====== Le choix du niveau, puis la copie ====== */
+function hskBlanc(niv) {
+  if (!HSK_BLANC[niv]) {
+    app.innerHTML = `
+    <a class="retour" href="#/hsk">← L’examen HSK</a>
+    <h2>Un blanc d’épreuve <span lang="zh-CN" class="h2-zh">模拟考试</span></h2>
+    <p class="sub">Trente questions au lieu de quatre-vingts, mais les mêmes proportions entre les
+    épreuves, le même chronomètre et la même barre de reçu. Choisis ton niveau — le site a de quoi
+    tenir jusqu’au HSK 4.</p>
+    <div class="grille mt">
+      ${[1, 2, 3, 4].map((n) => { const b = HSK_BLANC[n]; return `
+        <a class="tuile" href="#/blanc/${n}" style="--c:#a8452f">
+          <span class="tuile-em">${n}</span>
+          <span><b>HSK ${n}</b>
+          <small>${b.parts.map((p) => `${p[0]} ${p[2]}`).join(' · ')}<br>${b.min} minutes · reçu à ${b.recu}/${b.sur}</small>
+          ${S.best && S.best['blanc' + n] ? `<small class="marques"><i class="marque">meilleure note : ${S.best['blanc' + n]}/${b.sur}</i></small>` : ''}</span>
+        </a>`; }).join('')}
+    </div>
+    <section class="card mt">
+      <h3>Les règles, les mêmes que là-bas</h3>
+      <ul class="hsk-liste manque">
+        <li><b>L’écoute ne passe qu’une fois.</b> Pas de bouton pour réécouter : c’est ce qui surprend le plus.</li>
+        <li><b>Pas de retour en arrière.</b> Une question répondue est répondue.</li>
+        <li><b>Le chronomètre tourne.</b> À zéro, la copie est ramassée et ce qui reste compte faux.</li>
+        <li><b>Aucune traduction en lecture.</b> L’épreuve 阅读 ne donne pas le français : ici non plus.</li>
+      </ul>
+      <p class="sub mt">Une différence assumée : à l’épreuve d’écrit du vrai HSK 4, on écrit le
+      caractère à la main. Ici on le choisit parmi quatre — un clavier ne permet pas l’autre.</p>
+    </section>`;
+    return;
+  }
+
+  const reg = HSK_BLANC[niv];
+  const q = hskBlancQuestions(niv);
+  let i = 0;
+  const donnees = [];
+  const fin = Date.now() + reg.min * 60000;
+  let horloge = null;
+
+  const resultat = (ramassee) => {
+    if (horloge) clearInterval(horloge);
+    const notes = reg.parts.map((p, n) => {
+      const dans = q.filter((x) => x.sec === n);
+      const ok = donnees.filter((d) => d.sec === n && d.juste).length;
+      return { nom: p[0], fr: p[1], ok, sur: dans.length, note: Math.round((ok / dans.length) * 100) };
+    });
+    const total = notes.reduce((a, b) => a + b.note, 0);
+    const recu = total >= reg.recu;
+    S.best = S.best || {};
+    const record = total > (S.best['blanc' + niv] || 0);
+    if (record) S.best['blanc' + niv] = total;
+    S.stats.q += donnees.length;
+    S.stats.ok += donnees.filter((d) => d.juste).length;
+    save();
+    addXP(Math.round(total / 10));
+    if (recu) confetti();
+    const rates = donnees.filter((d) => !d.juste);
+    app.innerHTML = `
+    <section class="card center">
+      <p class="grand-em">${recu ? '🏮' : '🌱'}</p>
+      <h2>${total} / ${reg.sur}</h2>
+      <p class="${recu ? 'bon' : 'mauvais'}">${recu ? `Reçu — il fallait ${reg.recu}.` : `Pas encore : il faut ${reg.recu}.`}</p>
+      ${ramassee ? '<p class="sub">Le temps est écoulé : la copie a été ramassée.</p>' : ''}
+      ${record ? '<p class="sub">Nouvelle meilleure note.</p>' : ''}
+      <div class="hsk-notes">
+        ${notes.map((n) => `<div><b>${n.note}</b><small lang="zh-CN">${n.nom}</small><small class="sub">${n.ok}/${n.sur} · ${esc(n.fr)}</small></div>`).join('')}
+      </div>
+      <p class="sub mt">Au HSK, aucune épreuve n’a de note minimale à elle seule : seul le total
+      compte. Une bonne lecture rattrape une écoute moyenne.</p>
+      <div class="row centre mt">
+        <button class="btn" id="encore">Refaire un blanc</button>
+        <a class="btn ghost" href="#/hsk">L’examen HSK</a>
+      </div>
+    </section>
+    ${rates.length ? `<section class="card mt">
+      <h3>Ce qui est tombé à côté</h3>
+      <div class="pc-ratees">
+        ${rates.map((d) => `<div class="pc-ratee">
+          <small>${esc(d.type)}</small>
+          <span>${esc(d.corrige)}</span>
+          ${d.donne ? `<span class="sub">ta réponse : ${esc(d.donne)}</span>` : '<span class="sub">sans réponse</span>'}
+        </div>`).join('')}
+      </div>
+    </section>` : ''}`;
+    $('#encore').onclick = () => hskBlanc(niv);
+    verifierBadges();
+  };
+
+  const tete = () => {
+    const p = q[i];
+    const reste = Math.max(0, Math.round((fin - Date.now()) / 1000));
+    const part = reg.parts[p.sec];
+    return `
+    <div class="hsk-barre">
+      <span class="pastille" lang="zh-CN">${part[0]} <b>${esc(part[1])}</b></span>
+      <span class="pastille">${i + 1} / ${q.length}</span>
+      <span class="pastille chrono" id="blancTemps">⏱ ${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}</span>
+    </div>
+    <div class="jauge fine"><i style="width:${Math.round((i / q.length) * 100)}%"></i></div>`;
+  };
+
+  const noterQ = (p, juste, donne) => {
+    donnees.push({ sec: p.sec, juste, donne, type: p.type, corrige: p.corrige });
+  };
+  const suivant = () => { i++; afficher(); };
+
+  const afficher = () => {
+    if (i >= q.length) { resultat(false); return; }
+    const p = q[i];
+
+    if (p.kind === 'ordre') {
+      let melange = shuffle(p.bouts.map((t, n) => ({ t, n })));
+      if (melange.every((m, n) => m.n === n)) melange = melange.reverse();
+      const choisis = [];
+      app.innerHTML = `${tete()}
+      <section class="card">
+        <small class="carte-genre">${esc(p.type)}</small>
+        <p class="sub">${esc(p.consigne)}</p>
+        ${p.indice ? `<p class="carte-q">${esc(p.indice)}</p>` : ''}
+        <div class="ordre-ligne${p.phrases ? ' phrases' : ''}" id="ordreLigne"></div>
+        <div class="ordre-bouts${p.phrases ? ' phrases' : ''}" id="ordreBouts"></div>
+        <button class="btn" id="ordreOk" disabled>Valider</button>
+      </section>`;
+      const dessiner = () => {
+        $('#ordreLigne').innerHTML = choisis.length
+          ? choisis.map((c, n) => `<button class="ordre-bout pris" data-pris="${n}" lang="zh-CN">${esc(c.t)}</button>`).join('')
+          : `<span class="sub">Touche ${p.phrases ? 'les phrases' : 'les mots'} dans l’ordre.</span>`;
+        $('#ordreBouts').innerHTML = melange.map((m, n) => `<button class="ordre-bout" data-bout="${n}" ${choisis.includes(m) ? 'hidden' : ''} lang="zh-CN">${esc(m.t)}</button>`).join('');
+        $('#ordreOk').disabled = choisis.length !== p.bouts.length;
+        $$('[data-bout]').forEach((b) => (b.onclick = () => { choisis.push(melange[+b.dataset.bout]); dessiner(); }));
+        $$('[data-pris]').forEach((b) => (b.onclick = () => { choisis.splice(+b.dataset.pris, 1); dessiner(); }));
+      };
+      dessiner();
+      $('#ordreOk').onclick = () => {
+        const donne = choisis.map((c) => c.t).join('');
+        noterQ(p, donne === p.bonne, donne);
+        suivant();
+      };
+      return;
+    }
+
+    app.innerHTML = `${tete()}
+    <section class="card quiz">
+      <small class="carte-genre">${esc(p.type)}</small>
+      <p class="sub">${esc(p.consigne)}</p>
+      ${p.muet ? '<p class="hsk-haut-parleur">🔊</p>' : ''}
+      ${p.hz ? `<div class="center">${HZ(p.hz, 'moyen')}</div>` : ''}
+      ${p.sous ? `<p class="sub center">${esc(p.sous)}</p>` : ''}
+      ${p.ecrit ? `<p class="carte-q">${esc(p.ecrit)}</p>` : ''}
+      <div class="opts">
+        ${p.opts.map((o, n) => `<button class="opt" data-o="${esc(o)}"><b>${n + 1}</b><span class="${p.chinois ? 'hz moyen' : ''}" ${p.chinois ? 'lang="zh-CN"' : ''}>${esc(o)}</span></button>`).join('')}
+      </div>
+    </section>`;
+    if (p.auto) later(() => speak(p.say), 400);
+    $$('.opt').forEach((b) => (b.onclick = () => {
+      noterQ(p, b.dataset.o === p.bonne, b.dataset.o);
+      suivant();
+    }));
+    onKey((e) => { const n = +e.key; if (n >= 1 && n <= p.opts.length) $$('.opt')[n - 1]?.click(); });
+  };
+
+  // L'écran d'avant : on ne lance pas un chronomètre dans le dos de quelqu'un.
+  app.innerHTML = `
+  <a class="retour" href="#/blanc">← Les niveaux</a>
+  <section class="card center">
+    <p class="grand-em">📝</p>
+    <h2>Blanc d’épreuve — HSK ${niv}</h2>
+    <p>${q.length} questions · ${reg.min} minutes · reçu à ${reg.recu} sur ${reg.sur}</p>
+    <p class="sub">${reg.parts.map((p) => `${p[0]} ${p[1].toLowerCase()} : ${p[2]}`).join(' · ')}</p>
+    <p class="sub mt">L’écoute ne passe qu’une fois, on ne revient pas en arrière, et le
+    chronomètre part dès que tu touches le bouton.</p>
+    <button class="btn" id="partir">Commencer</button>
+  </section>`;
+  $('#partir').onclick = () => {
+    horloge = setInterval(() => {
+      const el = $('#blancTemps');
+      if (!el) { clearInterval(horloge); return; }
+      const reste = Math.round((fin - Date.now()) / 1000);
+      if (reste <= 0) { clearInterval(horloge); resultat(true); return; }
+      el.textContent = `⏱ ${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}`;
+      el.classList.toggle('presse', reste <= 60);
+    }, 1000);
+    afficher();
+  };
+}
+routes.blanc = hskBlanc;
