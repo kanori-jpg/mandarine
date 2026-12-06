@@ -400,6 +400,14 @@ function route() {
   (routes[vue] || accueil)(...args);
   const actif = ['quiz', 'tons', 'memoire', 'chrono', 'clavier', 'jour'].includes(vue) ? 'jeux' : ['lecon'].includes(vue) ? 'lecons' : vue === 'tracer' ? 'caracteres' : vue === 'histoire' ? 'histoires' : vue === 'document' ? 'documents' : vue;
   $$('#nav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#/' + actif));
+  // Sur téléphone le rail n'est plus une colonne mais une bande qui défile, et on n'en voit
+  // que trois liens sur quatorze : on amène celui de la page où l'on est sous les yeux,
+  // sinon rien ne dit où l'on se trouve — ni qu'il y a d'autres pages à côté.
+  const ici = $('#nav a.on');
+  if (ici) ici.scrollIntoView({
+    block: 'nearest', inline: 'center',
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  });
   header(); majRail();
 }
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });

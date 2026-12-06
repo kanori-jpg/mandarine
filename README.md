@@ -467,6 +467,29 @@ papier uni : ses réserves — l'œil, les plis de la crinière, le ventre du nu
 étaient peintes couleur de fond et perçaient un trou dans la lune. Au-dessus de
 la peinture, il ne garde que son trait.
 
+### Sur un téléphone
+
+Tout ce qui précède a été regardé en 375 × 812, page par page. La mise en page tient :
+le rail passe de colonne à bande horizontale (`@media (max-width: 900px)`), le voile du
+décor s'ouvre plus tôt (8vh/38vh au lieu de 20vh/58vh), le dragon du sceau disparaît
+sous 860 px, rien ne déborde de la largeur de l'écran.
+
+Une seule chose ne marchait pas : **le rail en bande**. Quatorze liens font 992 px, la
+fenêtre en laisse voir 217 — trois. Rien ne disait qu'on pouvait faire glisser la
+bande, et le lien de la page où l'on se trouvait restait hors de vue : sur
+`#/progres`, la bande montrait toujours « Accueil · Mon parcours · Les leçons ».
+
+Deux corrections, toutes deux dans le code existant :
+
+- `route()` amène le lien actif sous les yeux (`scrollIntoView` avec `inline: 'center'`,
+  et `behavior: 'auto'` si l'appareil demande moins d'animation). Le mouvement lui-même
+  apprend que la bande glisse. Sur un écran large, où le rail est une colonne, le même
+  appel fait descendre la colonne quand elle est trop haute — et `block: 'nearest'`
+  l'empêche de faire bouger la page.
+- un fondu de 10 px aux deux bouts de la bande (`mask-image`), pour qu'elle continue au
+  lieu de couper un mot net. Dix pixels et pas davantage : le lien actif se retrouve
+  souvent collé à un bord, et un fondu large le mangerait.
+
 ## Le poème du jour
 
 Six quatrains des Tang (`POEMES` dans `data.js`), un par jour, au bas de l'accueil : 静夜思,

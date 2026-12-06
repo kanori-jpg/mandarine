@@ -546,7 +546,15 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
   }
   .rail-ruban { flex-direction: row; align-items: center; gap: 8px; height: auto; }
   .rail-logo { width: 40px; height: 40px; font-size: 1.4rem; margin: 0; }
-  .nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 4px; padding-bottom: 2px; }
+  /* La bande des pages déborde toujours : quatorze liens pour la largeur d'un téléphone.
+     Un fondu aux deux bouts dit qu'elle continue, au lieu de couper un mot net. */
+  .nav {
+    flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 4px; padding-bottom: 2px;
+    scroll-behavior: smooth;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  }
+  .nav::-webkit-scrollbar { height: 0; }
   .rail-lien { flex: none; min-width: 62px; padding: 6px 4px; }
   .rail-sep { display: none; }
   .rail-bas { flex-direction: row; padding: 0; }
