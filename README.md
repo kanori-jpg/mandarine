@@ -24,8 +24,8 @@ hors connexion fonctionnent.
 | Page | Ce qu’elle contient |
 | --- | --- |
 | **Les leçons** | 100 dialogues, du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Chacun avec ses mots nouveaux, son point de grammaire et son test |
-| **Les histoires** | 9 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Dans la vraie vie** | 13 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
+| **Les histoires** | 15 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
+| **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
@@ -44,7 +44,7 @@ parcours.js     le chemin dans l'ordre, ses paliers et leurs contrôles
 style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
-histoires.js    les 9 histoires, le feuilleton et les mots de tous les jours (contenu seul)
+histoires.js    les 15 histoires, le feuilleton et les mots de tous les jours (contenu seul)
 documents.js    les 13 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
@@ -158,8 +158,8 @@ et n'est lu qu'à la première fiche ouverte. Provenance et licence : voir `LICE
 
 ## Les histoires
 
-Neuf textes courts qui se lisent seuls, de « Ma journée » au chengyu 画蛇添足, plus un feuilleton
-en six épisodes, le tout classé en trois niveaux. Le lecteur
+Quinze textes courts qui se lisent seuls, de « Ma journée » au chengyu 塞翁失马, plus un feuilleton
+en six épisodes, le tout classé en quatre niveaux. Le lecteur
 découpe chaque phrase en mots — il prend le plus long mot connu, de quatre caractères à un — et
 toucher un mot ouvre la barre du bas : pinyin, sens, 🔊, ✍️ tracé, ➕ mes cartes. Le pinyin et la
 traduction sont cachés par défaut (deux boutons les montrent, et toucher une phrase ouvre la
@@ -357,10 +357,10 @@ point, écris-le, ou n'ajoute pas le point.
 ### Mon parcours
 
 Le site a cent leçons, vingt-quatre thèmes de cartes, trente et un points de grammaire,
-quinze histoires, treize documents et quatorze annonces. Ça fait beaucoup de portes, et
+vingt et une histoires, dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-205 en tout.
+216 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les cent
@@ -382,6 +382,29 @@ Et un **bandeau** en bas de l'écran suit l'étape en cours dès qu'on l'ouvre d
 parcours : sans lui, on ouvre une leçon et on oublie qu'on était sur un chemin. Il se
 range tout seul quand on va ailleurs, et la croix le fait taire jusqu'à ce que l'étape
 change d'état.
+
+### Le niveau 4 : lire pour suivre un raisonnement
+
+Les trois premiers niveaux de lecture décrivent une scène : on comprend le texte si on
+reconnaît les choses nommées. Les six histoires de `niveau: 4` demandent autre chose —
+suivre qui pense quoi, pourquoi quelqu'un se fâche, ce qui change entre le début et la
+fin. L'entretien d'embauche, le malentendu entre deux collègues, 塞翁失马 (le chengyu de
+la chance qu'on ne sait pas reconnaître), le déménagement, le renvoi d'un achat, le
+village qu'on ne reconnaît plus. Elles emploient en contexte le vocabulaire abstrait des
+thèmes de niveau 4 : c'est là qu'il s'installe, pas dans les cartes.
+
+Quatre documents suivent la même pente : une offre d'emploi, un bulletin de consultation
+d'hôpital, un message de la banque, une brève de journal. Ils apportent ce que les douze
+premiers n'avaient pas — les tournures de l'écrit administratif et journalistique (据…消息,
+将, 此次, 如, 以上, 不限) et les formules qui ne nomment personne, comme 有关部门.
+
+**La vérification qui compte** : refaire le découpage de `lire.js` hors du navigateur
+(le plus long mot connu d'abord, quatre caractères puis trois, deux, un) sur chaque
+phrase neuve, contre le vocabulaire du site — `THEMES`, `EXPRESSIONS`, les `mots` des
+leçons, `MOTS_COURANTS` — et lister ce qui ressort sans glose. Un caractère oublié
+s'affiche en gris pâle dans la page et ne dit rien quand on le touche. Dans l'autre
+sens, un mot glosé **qui est déjà dans le site** s'affiche à tort comme nouveau : les
+deux listes sont à regarder.
 
 ### Le vocabulaire
 

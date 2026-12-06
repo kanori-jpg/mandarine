@@ -45,7 +45,7 @@ document.addEventListener('click', (e) => {
   e.stopPropagation();
   montrerMot(b.dataset.mot, dicoCourant);
 }, true);
-const NIVEAUX = { 1: 'Débutant', 2: 'Ça avance', 3: 'Plus costaud' };
+const NIVEAUX = { 1: 'Débutant', 2: 'Ça avance', 3: 'Plus costaud', 4: 'Du vrai chinois' };
 
 // Les histoires qui se lisent seules, et les épisodes du feuilleton, dans l'ordre
 const SEULES = HISTOIRES.filter((h) => !h.serie);
