@@ -24,6 +24,7 @@ hors connexion fonctionnent.
 | Page | Ce qu’elle contient |
 | --- | --- |
 | **Les leçons** | 112 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze derniers (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
+| **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire — et l’exercice 书写 que l’examen demande : remettre une phrase en désordre dans le bon ordre, chronométré |
 | **Les histoires** | 15 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
@@ -41,11 +42,12 @@ hors connexion fonctionnent.
 ```
 index.html      la coquille : le menu, l'en-tête, l'ordre de chargement (?v=)
 parcours.js     le chemin dans l'ordre, ses paliers et leurs contrôles
+hsk.js          l'examen HSK : les niveaux, où en est le site, l'exercice 书写
 style.css       tout le style, 12 thèmes de couleurs + mode nuit, le décor à l'encre
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 15 histoires, le feuilleton et les mots de tous les jours (contenu seul)
-documents.js    les 13 documents de « Dans la vraie vie » et leurs questions (contenu seul)
+documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
@@ -382,6 +384,36 @@ Et un **bandeau** en bas de l'écran suit l'étape en cours dès qu'on l'ouvre d
 parcours : sans lui, on ouvre une leçon et on oublie qu'on était sur un chemin. Il se
 range tout seul quand on va ailleurs, et la croix le fait taire jusqu'à ce que l'étape
 change d'état.
+
+### La page HSK
+
+`hsk.js` tient deux sortes de chiffres, et les tient séparées exprès.
+
+Les **chiffres officiels** sont écrits en dur dans `HSK_NIVEAUX`, parce qu'ils ne se
+devinent pas : vocabulaire cumulé, format de l'épreuve, note de passage. Il y en a deux
+jeux, parce qu'il y a deux examens — le **HSK 2.0** (150 / 300 / 600 / 1200 / 2500 /
+5000 mots), celui des sessions régulières jusqu'au 7 novembre 2026, et le **HSK 3.0**
+(norme GF 0025-2021 : 500 / 1272 / 2245 / 3245 / 4316 / 5456 mots, et 300 à 1800
+caractères), celui des sessions à partir du **13 décembre 2026**. Les chiffres du 3.0
+qui circulent ne concordent pas : le programme d'examen de novembre 2025 annonce des
+seuils plus bas que la norme de 2021. La page le dit au lieu de choisir, et renvoie à
+chinesetest.cn. Le format d'épreuve donné est celui du 2.0, le seul documenté
+précisément — ne pas inventer celui du 3.0.
+
+Tout le reste **se calcule** : `WORDS.length`, `LECONS.length`, `GRAMMAIRE.length`,
+`mastered()`, `S.cards`, `S.lecons`. Aucun nombre parlant du site n'est écrit à la main,
+pour qu'ajouter du contenu mette la page à jour toute seule. La comparaison aux seuils
+est présentée pour ce qu'elle est — un ordre de grandeur, pas une équivalence : le site
+n'étiquette pas ses mots par niveau HSK, et les listes officielles n'appartiennent qu'au
+CTI.
+
+**L'exercice 书写** (`#/ordre`) est le seul endroit du site qui entraîne ce que l'examen
+demande à partir du HSK 3 : une phrase coupée en mots, mélangée, à remettre dans
+l'ordre. Les phrases viennent des dialogues et des histoires, découpées par le
+`decouper()` de `lire.js` — donc jamais en morceaux que le site ne saurait pas gloser.
+On ne garde que les phrases de quatre à huit morceaux, et on écarte celles qui ont une
+virgule au milieu : à deux propositions, l'ordre se devine à tâtons et l'exercice ne
+prouve plus rien. `hsk.js` se charge après `lire.js` pour cette raison.
 
 ### Le deuxième cycle de leçons (101 à 112)
 

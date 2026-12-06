@@ -915,3 +915,50 @@ body.avec-pc-bandeau { padding-bottom: 74px; }
   .pc-suite { flex-wrap: wrap; }
   .pc-etat { display: none; }
 }
+
+/* ============ L'examen HSK ============ */
+.hsk-alerte { border-left: 5px solid var(--gold); }
+.hsk-alerte h3 { margin-bottom: 6px; }
+.hsk-alerte p + p { margin-top: 8px; }
+
+.hsk-etat { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 12px; }
+.hsk-etat > div { display: flex; flex-direction: column; gap: 2px; }
+.hsk-etat b { font-size: 1.9rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.hsk-etat small { font-size: .82rem; color: var(--muted); }
+
+.hsk-niveaux { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.hsk-niv { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg2); }
+/* Le niveau que le contenu du site permet d'atteindre : c'est le repère le plus utile
+   de la page, donc il se voit sans qu'on le cherche. */
+.hsk-niv.ici { border-color: var(--accent); background: var(--accent-soft); }
+.hsk-niv > summary {
+  display: grid; grid-template-columns: 84px 1fr; gap: 4px 12px;
+  padding: 11px 14px; cursor: pointer; list-style: none; align-items: baseline;
+}
+.hsk-niv > summary::-webkit-details-marker { display: none; }
+.hsk-n { font-weight: 800; color: var(--accent); }
+.hsk-mots { font-size: .86rem; }
+.hsk-mots small { color: var(--muted); }
+.hsk-peut { grid-column: 2; font-size: .84rem; color: var(--muted); }
+.hsk-detail { padding: 0 14px 12px; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 10px; }
+.hsk-detail p { font-size: .88rem; }
+
+.hsk-liste { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+.hsk-liste li { padding-left: 20px; position: relative; font-size: .9rem; }
+.hsk-liste li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.hsk-liste.manque li::before { content: '→'; color: var(--gold); }
+
+/* 书写 : les mots à remettre dans l'ordre */
+.ordre-ligne {
+  min-height: 56px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 10px; margin: 14px 0; border-bottom: 2px solid var(--line); background: var(--bg2);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.ordre-bouts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.ordre-bout {
+  font-size: 1.25rem; padding: 8px 13px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: var(--shadow); transition: transform .12s;
+}
+.ordre-bout:hover:not(:disabled) { transform: translateY(-2px); }
+.ordre-bout.pris { background: var(--accent-soft); border-color: var(--accent); box-shadow: none; }
