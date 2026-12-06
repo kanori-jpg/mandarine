@@ -25,13 +25,13 @@ hors connexion fonctionnent.
 | --- | --- |
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
-| **Les histoires** | 15 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
+| **Les histoires** | 65 textes gradués et un feuilleton en 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
-| **Grammaire** | 21 points, du « pas de conjugaison » au 比 de la comparaison |
+| **Grammaire** | 33 points, du « pas de conjugaison » au 比 de la comparaison |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
-| **Dictionnaire** | 1173 mots et phrases, cherchables en français, en pinyin ou en caractères |
+| **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
 | **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |
@@ -47,7 +47,7 @@ decor.js        la peinture de chaque thème : huit compositions en SVG, redessi
 style.css       tout le style, 12 thèmes (couleurs + couleurs de décor) + mode nuit
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
-histoires.js    les 15 histoires, le feuilleton et les mots de tous les jours (contenu seul)
+histoires.js    les 65 histoires, le feuilleton et les mots de tous les jours (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
@@ -161,13 +161,49 @@ et n'est lu qu'à la première fiche ouverte. Provenance et licence : voir `LICE
 
 ## Les histoires
 
-Quinze textes courts qui se lisent seuls, de « Ma journée » au chengyu 塞翁失马, plus un feuilleton
-en six épisodes, le tout classé en quatre niveaux. Le lecteur
+Soixante-cinq textes courts qui se lisent seuls, de « Ma journée » au chengyu 塞翁失马, plus un
+feuilleton en six épisodes, le tout classé en quatre niveaux (dix-huit, dix-huit, dix-sept,
+dix-huit en comptant les épisodes). Le lecteur
 découpe chaque phrase en mots — il prend le plus long mot connu, de quatre caractères à un — et
 toucher un mot ouvre la barre du bas : pinyin, sens, 🔊, ✍️ tracé, ➕ mes cartes. Le pinyin et la
 traduction sont cachés par défaut (deux boutons les montrent, et toucher une phrase ouvre la
 sienne seule). « ▶ Tout écouter » lit l'histoire phrase après phrase. La question de fin vaut
 +8 XP la première fois.
+
+### Les cinquante de plus
+
+Les cinquante histoires ajoutées après coup (`id` 22 à 71) sont réparties à peu près également
+sur les quatre niveaux : douze au niveau 1, treize au niveau 2, treize au niveau 3, douze au
+niveau 4. L'idée était de donner à chaque niveau assez de textes pour qu'on puisse en lire
+plusieurs de suite sans monter d'un cran.
+
+Les deux premiers niveaux restent dans ce qu'on peut nommer : ma chambre, la pluie, le chien qui
+s'est sauvé, une tasse de thé, le bus, chez le médecin, chez le coiffeur, la poste, la fête de la
+lune, les tomates aux œufs, la danse sur la place, la première neige. Le niveau 3 ajoute trois
+chengyu de plus (守株待兔 attendre le lièvre au pied de l'arbre, 刻舟求剑 marquer la barque pour
+retrouver l'épée, 愚公移山 le vieux Yu qui déplace la montagne) et des scènes de ville — Shanghai
+la nuit, le train à grande vitesse, la maison de thé, le marché de nuit, la vieille librairie. Le
+niveau 4 suit la pente des six histoires d'avant : les heures supplémentaires, la colocation, la
+demande d'un collègue, l'après-midi à l'hôpital, la dispute en ligne, le livreur, la vieille
+lettre, le métier du grand-père, l'embouteillage, deux versions d'un même souvenir. On n'y
+comprend le texte qu'en suivant qui pense quoi.
+
+**Ce que la vérification a trouvé.** Le découpage de `lire.js` refait hors du navigateur (voir
+« La vérification qui compte », plus bas) a sorti deux familles de manques. D'abord des mots
+coupés en plein milieu : 公共汽车 se lisait 公|共|汽|车, 消息 se lisait 消|息 — soixante-cinq
+entrées de plus dans `MOTS_COURANTS`. Ensuite, et c'est le piège que
+les vingt et une premières histoires évitaient sans le dire, **treize phrases où un nombre se
+coupait en deux** : 八十七 rendu 八十|七, qui se lit « quatre-vingts, sept ». Neuf nombres composés
+rejoignent donc `MOTS_COURANTS` (qui passe en tout de 152 à 226 mots), et les deux années
+(一九八七, 一九九三) vont dans les `mots` de leur histoire, avec la glose qui dit qu'une année se
+lit chiffre à chiffre. Après correction : aucun caractère sans glose et aucun nombre coupé sur les
+soixante et onze histoires, vérifié deux fois — par le découpage refait en Python, puis dans la
+page, en comptant les `.mot.inconnu` de chaque histoire ouverte l'une après l'autre.
+
+Un mot déjà dans le site **peut** être repris dans les `mots` d'une histoire : la glose de
+l'histoire gagne, et aucune carte en double n'est créée, parce que les `mots` des histoires ne
+sont pas versés dans `THEMES`. C'est l'inverse des `mots` des leçons (voir le piège des doublons,
+plus bas), et les vingt et une premières histoires le faisaient déjà.
 
 ### Le feuilleton
 
@@ -516,10 +552,11 @@ point, écris-le, ou n'ajoute pas le point.
 ### Mon parcours
 
 Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, trente-trois points de
-grammaire, vingt et une histoires, dix-sept documents et quatorze annonces. Ça fait beaucoup de portes, et
+grammaire, soixante-cinq histoires (plus les six épisodes du feuilleton), dix-sept documents et
+quatorze annonces. Ça fait beaucoup de portes, et
 la question « je fais quoi, là ? » revient à chaque visite. **Mon parcours** (`#/parcours`,
 `parcours.js`) y répond d'une seule façon : un chemin dans l'ordre, une étape à la fois,
-245 en tout.
+300 en tout.
 
 Les leçons en sont la colonne vertébrale — elles sont déjà graduées. Le reste est *semé*
 le long d'elles par `pcSemer`, qui répartit chaque liste régulièrement sur les
@@ -753,7 +790,7 @@ d'épreuve tire désormais ses phrases d'écoute et de lecture dans ces douze le
 ### Le niveau 4 : lire pour suivre un raisonnement
 
 Les trois premiers niveaux de lecture décrivent une scène : on comprend le texte si on
-reconnaît les choses nommées. Les six histoires de `niveau: 4` demandent autre chose —
+reconnaît les choses nommées. Les six histoires de `niveau: 4` du départ demandent autre chose —
 suivre qui pense quoi, pourquoi quelqu'un se fâche, ce qui change entre le début et la
 fin. L'entretien d'embauche, le malentendu entre deux collègues, 塞翁失马 (le chengyu de
 la chance qu'on ne sait pas reconnaître), le déménagement, le renvoi d'un achat, le
