@@ -605,6 +605,15 @@ papier uni : ses réserves — l'œil, les plis de la crinière, le ventre du nu
 étaient peintes couleur de fond et perçaient un trou dans la lune. Au-dessus de
 la peinture, il ne garde que son trait.
 
+**La page de titre du roman.** Le roman est le seul texte du site qui soit un
+livre : la carte de tête de `#/roman` prend donc l'habit d'une page de titre
+plutôt que d'une tuile de plus — titre en serif, han dans la police de titre du
+thème, un filet, puis le résumé en italique comme une quatrième de couverture
+(`.roman-tete`, `.roman-resume`). Le reste de la page garde l'habit des
+histoires, et c'est voulu : seule l'entrée change de registre. En dessous de
+720 px le résumé revient à gauche, parce qu'un texte centré dans 375 px se
+hache en lignes de cinq mots.
+
 ### Sur un téléphone
 
 Tout ce qui précède a été regardé en 375 × 812, page par page. La mise en page tient :

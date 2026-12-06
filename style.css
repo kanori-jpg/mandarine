@@ -1154,3 +1154,33 @@ html[data-theme="brume"], html[data-theme="nuit"], html[data-theme="aster"],
 html[data-nuit="oui"] {
   --t1: #ff8f84; --t2: #f2c069; --t3: #7fd3a0; --t4: #90b9f5; --t5: #b4b2bd;
 }
+
+/* ============ La page de titre du roman ============ */
+/* Vingt-quatre chapitres d'un seul récit : la carte de tête n'est pas une tuile
+   de plus, c'est la page de titre d'un livre. Centrée, le titre en serif, un
+   filet dessous, le résumé en italique comme une quatrième de couverture. Le
+   reste de la page — les parties, les chapitres — garde l'habit des histoires,
+   et c'est voulu : seule l'entrée change de registre. */
+.roman-tete { text-align: center; padding: 30px 26px 24px; }
+.roman-tete h3 {
+  font-family: var(--serif); font-weight: 500; font-size: 1.55rem;
+  letter-spacing: .02em; margin: 0 0 8px;
+}
+.roman-tete .hz.moyen { font-family: var(--han-titre); margin: 0; }
+.roman-tete .jauge { max-width: 30ch; margin-inline: auto; }
+/* Le filet qui sépare le titre du livre de ce que le livre raconte. Il est
+   porté par le résumé et non posé à part : pas de balise de plus dans lire.js. */
+.roman-resume::before {
+  content: ''; display: block; height: 1px; width: 66%; margin: 18px auto 16px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+.roman-resume {
+  font-family: var(--serif); font-style: italic; font-size: 1.1rem;
+  line-height: 1.5; max-width: 52ch; margin: 0 auto 16px;
+}
+/* Sur un téléphone, les grandes marges d'une page de titre hachent le résumé
+   en lignes de cinq mots. On les rend, et le texte revient à gauche. */
+@media (max-width: 720px) {
+  .roman-tete { padding: 24px 16px 20px; }
+  .roman-resume { text-align: left; font-size: 1.05rem; }
+}
