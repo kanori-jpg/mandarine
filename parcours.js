@@ -1,7 +1,7 @@
 'use strict';
 /* ============ Mon parcours ============
    Le site a cent vingt-quatre leçons, vingt-quatre thèmes de cartes, trente-trois points
-   de grammaire, soixante-cinq histoires (plus les vingt-quatre épisodes des quatre
+   de grammaire, soixante-cinq histoires (plus les quarante-deux épisodes des sept
    feuilletons), dix-sept documents et quatorze annonces. C'est beaucoup de portes,
    et la question « je fais quoi, là ? » revient à chaque visite. Le parcours y répond
    d'une seule façon : un chemin dans l'ordre, une étape à la fois.
