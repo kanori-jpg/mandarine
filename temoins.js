@@ -27,6 +27,13 @@
    se lit avec ses mots plus ceux des chapitres 1 à n-1 — et la règle est la même : un mot se
    glose au chapitre où il paraît pour la première fois, jamais plus tard.
 
+   Une seule porte dans cet ordre, et c'est elle qui rend vrai le point 1 : quand une voix a
+   parlé une fois, ses chapitres suivants s'ouvrent. Suivre le gardien, c'est 1 puis 7 puis
+   13, sans traverser les cinq autres. Rien ne devient illisible pour autant — le fond du
+   dictionnaire couvre tous les chapitres d'avant, lus ou non — on croise seulement quelques
+   mots donnés sans être signalés neufs : six pour le gardien, deux pour le voisin du 1102,
+   dix-huit au pire pour l'avocate, qui est aussi celle dont le lecteur en sait le plus.
+
    Un chapitre : { n, voix, tour, titre, zh, py, niveau, resume, texte [{hz,py,fr}], mots,
    question }. `voix` renvoie à un id de TEMOINS.voix. */
 

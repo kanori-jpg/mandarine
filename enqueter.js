@@ -55,12 +55,52 @@ const enqDico = (c) => dicoHistoire(
   ENQ_CHAPS.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
 );
 
-// L'ordre imposé. Un chapitre s'ouvre si le précédent a été ouvert ; le premier d'un tour
-// attend l'accusation du tour d'avant.
+/* Le chapitre d'avant de la même voix, et celui d'après. C'est par là qu'on suit quelqu'un :
+   une fois que le gardien a parlé au chapitre 1, ses chapitres 7 et 13 s'ouvrent l'un après
+   l'autre sans qu'on ait à traverser les cinq autres voix. */
+function enqMemeVoix(c, pas) {
+  const v = enqVoix(c.voix);
+  if (!v) return null;
+  const i = v.chapitres.indexOf(c.n);
+  return i < 0 ? null : enqChap(v.chapitres[i + pas]) || null;
+}
+const enqSuitSaVoix = (c) => { const a = enqMemeVoix(c, -1); return !!a && enqOuvert(a); };
+
+/* L'ordre imposé, avec une porte. Un chapitre s'ouvre si le précédent a été ouvert — et,
+   en tête de tour, si l'accusation du tour d'avant est donnée. OU BIEN si la personne qui
+   parle a déjà parlé juste avant : c'est la seule façon de tenir ce que la page promet,
+   qu'une débutante lise les trois chapitres du gardien dès le premier jour sans passer par
+   l'avocate du 9e. Le dictionnaire reste celui du livre, cumulatif sur tous les chapitres
+   d'avant, donc rien ne devient illisible : les mots des chapitres sautés sont donnés sans
+   être signalés neufs — six pour le gardien, dix-huit au pire pour l'avocate. */
 function enqOuvrable(c) {
+  // Rien ne se referme derrière soi : un chapitre déjà ouvert le reste.
+  if (enqOuvert(c)) return true;
+  // L'accusation est due dès qu'elle est possible. Sans ça, suivre les voix une à une
+  // ouvrirait le deuxième tour en entier et l'accusation du premier se sauterait toute
+  // seule — alors qu'elle est la moitié du livre.
+  const avant = c.tour > 1 && enqTour(c.tour - 1);
+  if (avant && enqAccusable(avant) && !enqQui(avant.n)) return false;
+  if (enqSuitSaVoix(c)) return true;
+  // L'ordre du livre demande TOUT ce qui précède, pas seulement le chapitre d'avant : sans
+  // ça, suivre le gardien jusqu'au 7 ouvrirait le 8, et on lirait le deuxième chapitre de
+  // 林阿姨 sans avoir lu le premier.
+  if (!ENQ_CHAPS.every((x) => x.n >= c.n || enqOuvert(x))) return false;
   const t = enqTour(c.tour);
-  if (c.n === t.de) return c.tour === 1 || !!enqQui(c.tour - 1);
-  return enqOuvert(enqChap(c.n - 1));
+  return c.n !== t.de || c.tour === 1 || !!enqQui(c.tour - 1);
+}
+// Ce qui ouvrirait un chapitre encore fermé, pour le dire au lecteur plutôt que de le laisser
+// deviner : le chapitre d'avant, ou celui d'avant de la même voix quand il y en a un.
+function enqCequiOuvre(c) {
+  const avant = c.tour > 1 && enqTour(c.tour - 1);
+  // Quand l'accusation du tour d'avant est due, c'est la seule chose à dire
+  if (avant && enqAccusable(avant) && !enqQui(avant.n)) return `accusé après le chapitre ${avant.a}`;
+  const sien = enqMemeVoix(c, -1);
+  const t = enqTour(c.tour);
+  const parOrdre = c.n === t.de
+    ? `accusé après le chapitre ${enqTour(c.tour - 1).a}`
+    : `lu le chapitre ${c.n - 1}`;
+  return sien ? `${parOrdre}, ou lu le chapitre ${sien.n} pour suivre ${enqVoix(c.voix).nom}` : parOrdre;
 }
 // On accuse quand les six du tour ont été ouverts
 const enqAccusable = (t) => enqOuvert(enqChap(t.a));
@@ -78,6 +118,19 @@ function enqSignet() {
     if (!enqQui(t.n)) return { href: `#/enquete/accuser/${t.n}`, txt: `▶ Accuser — ${t.titre.toLowerCase()}` };
   }
   return { href: '#/enquete/fin', txt: enqEtat().fin ? '▶ Revoir le chapitre 19' : '▶ Le chapitre 19' };
+}
+
+/* Le pied d'un portrait : où en est cette voix, et par où la suivre. Trois cas — ses trois
+   chapitres sont lus, le prochain est à portée, ou il faut encore arriver jusqu'à elle. */
+function enqSuivre(v) {
+  const siens = v.chapitres.map(enqChap);
+  const prochain = siens.find((c) => !enqLu(c));
+  if (!prochain) return '<p class="sub">✅ Ses trois chapitres sont lus.</p>';
+  if (enqOuvrable(prochain)) {
+    const premier = prochain.n === v.chapitres[0];
+    return `<p class="row centre"><a class="btn ghost petit" href="#/enquete/ch/${prochain.n}">${premier ? '▶ Suivre cette voix' : `▶ La suivre au chapitre ${prochain.n}`}</a></p>`;
+  }
+  return `<p class="sub">Son chapitre ${prochain.n} s’ouvre quand tu auras ${esc(enqCequiOuvre(prochain))}.</p>`;
 }
 
 /* ============ La page de tête ============ */
@@ -103,7 +156,7 @@ function enqueteListe() {
   </section>
 
   <h3 class="mt">Les six <span lang="zh-CN" class="h2-zh">六个人</span></h3>
-  <p class="sub">Leur niveau ne bouge pas d’un tour à l’autre : c’est la personne qui parle comme ça, pas le livre qui monte. Si tu débutes, les trois chapitres du gardien se lisent dès le premier jour.</p>
+  <p class="sub">Leur niveau ne bouge pas d’un tour à l’autre : c’est la personne qui parle comme ça, pas le livre qui monte. Les chapitres se lisent dans l’ordre, à une porte près — <b>quand quelqu’un a parlé une fois, tu peux le suivre</b> et lire ses deux autres chapitres sans attendre les autres voix. Si tu débutes, les trois chapitres du gardien se lisent donc dès le premier jour.</p>
   <div class="enq-voix">
     ${ENQ.voix.map((v) => `<article class="card enq-t">
       <p class="enq-t-tete"><b lang="zh-CN" class="hz">${esc(v.nom)}</b> ${PY(v.py)}</p>
@@ -111,6 +164,7 @@ function enqueteListe() {
       <p class="enq-t-ou">${esc(v.ou)}</p>
       <p class="enq-t-port">${esc(v.portrait)}</p>
       <p class="sub">${NIVEAUX[v.niveau]} · chapitres ${v.chapitres.join(', ')}</p>
+      ${enqSuivre(v)}
     </article>`).join('')}
   </div>
 
@@ -135,7 +189,7 @@ function enqueteListe() {
         </span>`;
         return `<li>${enqOuvrable(c)
           ? `<a class="ep-case${enqLu(c) ? ' lue' : ''}" href="#/enquete/ch/${c.n}">${dedans}</a>`
-          : `<span class="ep-case fermee" aria-disabled="true" title="À lire après le chapitre ${c.n - 1}">${dedans}</span>`}</li>`;
+          : `<span class="ep-case fermee" aria-disabled="true" title="Il s’ouvre quand tu auras ${esc(enqCequiOuvre(c))}">${dedans}</span>`}</li>`;
       }).join('')}
     </ol>
     <section class="card mt enq-acc-case">
@@ -164,7 +218,7 @@ function enqueteChapitre(n) {
   const c = enqChap(n);
   if (!c) { location.hash = '#/enquete'; return; }
   if (!enqOuvrable(c)) {
-    toast(`Le chapitre ${c.n} s’ouvre quand tu as lu le ${c.n - 1}.`);
+    toast(`Le chapitre ${c.n} s’ouvre quand tu auras ${enqCequiOuvre(c)}.`);
     location.hash = '#/enquete'; return;
   }
   const v = enqVoix(c.voix);
@@ -176,6 +230,8 @@ function enqueteChapitre(n) {
   const avant = enqChap(c.n - 1);
   const apres = enqChap(c.n + 1);
   const finDeTour = c.n === t.a;
+  // La même personne reparle-t-elle plus loin ? C'est la porte « suivre une voix ».
+  const sienApres = enqMemeVoix(c, 1);
   const vus = ENQ_CHAPS.filter((x) => x.n < c.n).reduce((t2, x) => t2 + x.mots.length, 0);
   app.innerHTML = `
   <a class="retour" href="#/enquete">← L’enquête</a>
@@ -211,6 +267,7 @@ function enqueteChapitre(n) {
         : `<a class="btn petit" href="#/enquete/accuser/${t.n}">⚖ Les six ont parlé — accuser →</a>`)
       : `<a class="btn petit" href="#/enquete/ch/${apres.n}">Chapitre ${apres.n} : ${esc(apres.titre)} →</a>`}
   </div>
+  ${sienApres ? `<p class="sub centre">Ou suis la même voix : <a href="#/enquete/ch/${sienApres.n}">${esc(v.nom)} reparle au chapitre ${sienApres.n}</a>.</p>` : ''}
   ${barreMot()}`;
 
   enqueteBrancher(c, dico, etat);

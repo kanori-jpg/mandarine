@@ -478,17 +478,61 @@ lit avec ses mots plus ceux des chapitres 1 à *n* − 1. Un chapitre s'ouvre qu
 a été **ouvert** — ouvert, pas réussi. Se tromper à la question ne doit jamais fermer la
 suite ; elle ne commande que les 8 XP.
 
-```js
-function enqOuvrable(c) {
-  const t = enqTour(c.tour);
-  if (c.n === t.de) return c.tour === 1 || !!enqQui(c.tour - 1);   // le 7 attend l'accusation du tour 1
-  return enqOuvert(enqChap(c.n - 1));
-}
-```
-
 L'ordre à l'intérieur d'un tour **est** l'échelle des niveaux : 1, 2, 2, 3, 3, 4. Chaque tour
 commence par le gardien et finit par l'avocate, et la difficulté refait le même escalier trois
 fois.
+
+**Une seule porte dans cet ordre, et elle était nécessaire.** La page promettait qu'une
+débutante lise les trois chapitres du gardien dès le premier jour, et l'ordre strict le lui
+interdisait : pour atteindre le 7 il fallait avoir ouvert 2 à 6 *et* accusé une fois, pour le
+13 avoir accusé deux fois — c'est-à-dire traverser deux fois l'avocate du 9ᵉ, exactement ce
+qu'on lui disait d'éviter. **Quand une voix a parlé une fois, ses chapitres suivants
+s'ouvrent.**
+
+```js
+function enqOuvrable(c) {
+  if (enqOuvert(c)) return true;                        // rien ne se referme derrière soi
+  const avant = c.tour > 1 && enqTour(c.tour - 1);
+  if (avant && enqAccusable(avant) && !enqQui(avant.n)) return false;    // l'accusation est due dès qu'elle est possible
+  if (enqSuitSaVoix(c)) return true;                    // le 7 une fois le 1 ouvert
+  if (!ENQ_CHAPS.every((x) => x.n >= c.n || enqOuvert(x))) return false; // TOUT ce qui précède, pas que le chapitre d'avant
+  const t = enqTour(c.tour);
+  return c.n !== t.de || c.tour === 1 || !!enqQui(c.tour - 1);
+}
+```
+
+Rien ne devient illisible : le fond du dictionnaire couvre **tous** les chapitres d'avant, lus
+ou non. On croise seulement quelques mots donnés sans être signalés neufs, et c'est peu :
+
+| suivre… | ses chapitres | mots à elle | croisés sans les avoir vus |
+| --- | --- | --- | --- |
+| 周师傅 le gardien | 1, 7, 13 | 12 | **6** (一〇〇一 一般 为 加拿大 林阿姨 男) |
+| 小刘 le voisin | 3, 9, 15 | 21 | 2 |
+| 林阿姨 la retraitée | 2, 8, 14 | 18 | 6 |
+| 阿芳 | 4, 10, 16 | 22 | 8 |
+| 小雨 | 5, 11, 17 | 22 | 12 |
+| 郑律师 l'avocate | 6, 12, 18 | 46 | 18 |
+
+**Deux garde-fous que la porte a rendus nécessaires**, et ni l'un ni l'autre n'était là au
+premier jet :
+
+- l'ordre du livre demande **tout** ce qui précède, pas seulement le chapitre d'avant. Sans
+  ça, suivre le gardien jusqu'au 7 ouvrait le 8 au passage, et on lisait le deuxième chapitre
+  de 林阿姨 sans avoir lu le premier ;
+- **l'accusation est due dès qu'elle est possible.** Sans ça, lire les six du premier tour
+  ouvrait le deuxième en entier — les six ayant parlé, chacune pouvait être suivie — et
+  l'accusation du tour 1 se sautait toute seule, alors qu'elle est la moitié du livre. Dès que
+  les six d'un tour ont parlé, plus rien du tour suivant ne s'ouvre tant qu'on n'a pas répondu.
+
+Le `enqOuvert(c)` en tête compte aussi : une lectrice qui suit le gardien jusqu'au 13 puis
+revient lire les chapitres 2 à 6 rend l'accusation du tour 1 possible, donc due — et ses
+chapitres 7 et 13, déjà lus, doivent rester ouverts. Rien ne se referme derrière soi.
+
+La porte ne s'ouvre qu'**après** la première prise de parole : on ne peut pas commencer par
+l'avocate au chapitre 6, il faut y arriver. Et elle ne touche pas aux accusations — pour
+accuser, il faut toujours que les six du tour aient parlé. Un chapitre encore fermé dit
+maintenant les deux chemins : « il s'ouvre quand tu auras lu le chapitre 6, ou lu le chapitre
+1 pour suivre 周师傅 ».
 
 **On accuse trois fois**, après les chapitres 6, 12 et 18. Les six sont tous accusables et le
 coupable est parmi eux — accuser n'aurait pas de sens autrement. « Je ne sais pas » est une
