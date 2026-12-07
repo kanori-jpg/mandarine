@@ -1333,3 +1333,18 @@ html[data-nuit="oui"] {
 @media (max-width: 720px) {
   .enq-un-nom { font-size: 1.1rem; line-height: 1.7; }
 }
+
+/* ============ La provenance, sous les mots du dictionnaire ============ */
+/* La seconde grille du dictionnaire, « Rencontrés dans les lectures », met sous
+   chaque mot l'endroit où on l'a croisé. Ces textes vont jusqu'à soixante-dix-huit
+   caractères là où un nom de thème en faisait quinze : dans une case de 155 px ils
+   prennent quatre lignes, étirent toute la rangée — la grille aligne les cases sur
+   la plus haute — et pour finir ils pesaient plus lourd que la traduction qu'on
+   était venu chercher. Deux lignes au plus, donc ; la fiche du mot, elle, donne la
+   provenance en entier sous « Où tu l'as rencontré ». Sans effet sur la première
+   grille, dont les noms de thème tiennent sur une ligne. */
+.dico-case .dico-theme {
+  line-height: 1.35;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
