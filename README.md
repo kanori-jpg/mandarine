@@ -34,7 +34,7 @@ hors connexion fonctionnent.
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 100 points rangés en 9 familles, du « pas de conjugaison » au 连…都 de l’insistance |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
-| **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères |
+| **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères — et 1092 de plus que seules les lectures glosent, cherchables aussi, chacun avec l’endroit où on l’a rencontré |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
 | **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |
@@ -57,6 +57,7 @@ temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seu
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
+lexique.js      récolté au démarrage : tous les mots que les lectures glosent, et d'où ils viennent
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
@@ -74,6 +75,34 @@ outils/         scripts non publiés : sons.py (la synthèse), voix.py (les vrai
                 traces.py (les tracés), faire_icones.py
 LICENCES.md     d'où viennent les tracés et les voix
 ```
+
+## Le lexique des lectures
+
+Le dictionnaire, c'est `data.js` : 1266 mots rangés par thème, chacun avec sa fiche, ses cartes, son
+tracé. Mais les lectures en glosent bien d'autres — un mot présenté au chapitre 12 du roman, une
+tournure du marché de nuit, le mot que l'avocate est seule à dire. Ces mots-là n'existaient qu'à
+l'endroit où ils tombaient : touchés dans la phrase ils donnaient leur sens, cherchés au dictionnaire
+le lendemain ils ne donnaient rien. **1092 mots** étaient dans ce cas, et pas des mots rares : 起床,
+每天, 时候, 热闹.
+
+`lexique.js` les récolte au démarrage — leçons, histoires, feuilletons, roman, scènes, enquête,
+documents — en retenant d'où chacun vient. Il garde **tout** ce qui est glosé, y compris les mots qui
+sont déjà dans les thèmes : un mot versé dans « Mes mots » change de camp sans perdre sa provenance.
+
+- La recherche du dictionnaire répond sur les deux. Les mots du site d'abord, puis une seconde
+  liste, **« Rencontrés dans les lectures »**, où chaque case dit son origine au lieu de son thème.
+  Elle ne se déroule qu'à la recherche : la page, au repos, reste le vocabulaire du site.
+- La fiche d'un mot gagne un bloc **« Où tu l'as rencontré »**, avec le lien vers chaque endroit.
+  Il apparaît aussi sur les mots du vocabulaire : 早起 renvoie à la leçon 80.
+- Un mot de lecture n'a pas de thème. Son bouton l'inscrit d'abord dans « Mes mots » — sans ça sa
+  carte n'appartiendrait à rien, et ni les révisions ni le compte des mots sus ne la verraient.
+- Dans les lectures, la barre du mot touché offre désormais **📔 Sa fiche** à ces mots aussi.
+
+Deux endroits sont nommés sans être montrés : **le dernier chapitre de l'enquête** et **les quatre
+fins** de « À toi de parler ». Leurs mots sont cherchables comme les autres, mais le lien ramène à la
+page de tête de l'œuvre — un dictionnaire n'a pas à vendre la mèche.
+
+Rien à fabriquer et rien à tenir à jour : une histoire ajoutée entre dans le lexique toute seule.
 
 ## Les conventions
 

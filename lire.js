@@ -259,14 +259,17 @@ function montrerMot(hz, dico) {
   if (!barre) return;
   const info = dico.get(hz) || {};
   const connu = WORDS.find((w) => w.hz === hz);
+  // Un mot que les thèmes ignorent a quand même sa fiche depuis que les lectures ont leur
+  // lexique (lexique.js) : on peut le rouvrir plus tard au lieu de le perdre avec la page.
+  const fiche = connu || (typeof lexDe === 'function' && lexDe(hz));
   $('#motHz').innerHTML = info.py ? HZ(hz, '', info.py) : esc(hz);
   $('#motPy').innerHTML = info.py ? PY(info.py, 'gros') : '';
   $('#motFr').textContent = info.fr || 'Pas dans le vocabulaire du site — écoute-le et regarde son tracé.';
   $('#motActions').innerHTML = `
     <button class="btn petit" data-say="${esc(hz)}">🔊 Écouter</button>
     ${[...hz].length === 1 ? `<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(hz)}">✍️ Tracé</a>` : ''}
-    ${connu ? `<a class="btn ghost petit" href="#/dictionnaire/${encodeURIComponent(hz)}">📔 Sa fiche</a>`
-      : info.py ? `<button class="btn ghost petit" id="motCarte">➕ Mes cartes</button>` : ''}`;
+    ${fiche ? `<a class="btn ghost petit" href="#/dictionnaire/${encodeURIComponent(hz)}">📔 Sa fiche</a>` : ''}
+    ${!connu && info.py ? '<button class="btn ghost petit" id="motCarte">➕ Mes cartes</button>' : ''}`;
   $('#motCredit').innerHTML = creditVoix(hz);
   const carte = $('#motCarte');
   if (carte) carte.onclick = () => { if (ajouterMesMots([hz, info.py, info.fr])) { toast('Ajouté à tes cartes.'); majRail(); } };

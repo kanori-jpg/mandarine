@@ -624,14 +624,23 @@ function serieCartes(theme, liste) {
 
 /* ============ Le dictionnaire ============ */
 function dictionnaire(cherche = '') {
-  const fiche = cherche && motDe(cherche);
+  // Un mot du site, sinon un mot rencontré dans une lecture. Quand il est les deux, la fiche
+  // du vocabulaire gagne en plus les endroits où la lecture l'a présenté (lexique.js).
+  const base = cherche && motDe(cherche);
+  const lex = cherche && typeof lexDe === 'function' ? lexDe(cherche) : null;
+  const fiche = base ? (lex ? Object.assign({}, base, { lieux: lex.lieux }) : base) : lex;
   if (fiche) return ficheMot(fiche);
   const q = (cherche || '').toLowerCase();
   const filtre = (w) => !q || w.hz.includes(q) || sansAccents(w.py).includes(sansAccents(q)) || w.fr.toLowerCase().includes(q);
   const trouves = WORDS.filter(filtre);
+  // Les mots que seules les lectures glosent. On ne les déroule qu'à la recherche : la page
+  // reste le vocabulaire du site, et la recherche, elle, va chercher partout.
+  const lus = q && typeof lexChercher === 'function' ? lexChercher(q) : [];
+  const horsSite = typeof lexHors === 'function' ? lexHors().length : 0;
   app.innerHTML = `
   <h2>Dictionnaire <span lang="zh-CN" class="h2-zh">词典</span></h2>
-  <p class="sub">${WORDS.length} mots et phrases. Cherche en français, en pinyin (avec ou sans accents) ou en caractères.</p>
+  <p class="sub">${WORDS.length} mots et phrases, et ${horsSite} de plus rencontrés dans les lectures.
+  Cherche en français, en pinyin (avec ou sans accents) ou en caractères : les deux répondent.</p>
   <div class="row">
     <input id="dicoQ" placeholder="Chercher…" value="${esc(cherche || '')}" size="24">
     <label class="coche"><input type="checkbox" id="dicoTrad" ${S.trad ? 'checked' : ''}> Montrer le traditionnel</label>
@@ -648,8 +657,21 @@ function dictionnaire(cherche = '') {
         ${S.trad && TRAD[w.hz] ? `<small class="trad" lang="zh-TW">${esc(TRAD[w.hz])}</small>` : ''}
         <small class="dico-theme">${esc(themeName(w.theme))}</small>
       </a>`;
-    }).join('') || '<p>Aucun mot ne correspond.</p>'}
-  </div>`;
+    }).join('') || (lus.length ? '' : '<p>Aucun mot ne correspond.</p>')}
+  </div>
+  ${lus.length ? `
+  <h3 class="mt">Rencontrés dans les lectures</h3>
+  <p class="sub">${lus.length} mot${lus.length > 1 ? 's' : ''} qui ${lus.length > 1 ? 'ne sont' : 'n’est'} pas dans les thèmes :
+  ${lus.length > 1 ? 'ils viennent' : 'il vient'} d’une histoire, d’un chapitre, d’une scène ou d’un document.</p>
+  <div class="dico">
+    ${lus.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">
+      ${HZ(w.hz, '', w.py)}
+      ${PY(w.py)}
+      <b>${esc(w.fr)}</b>
+      ${S.trad && TRAD[w.hz] ? `<small class="trad" lang="zh-TW">${esc(TRAD[w.hz])}</small>` : ''}
+      <small class="dico-theme">${esc(w.lieux[0].titre)}</small>
+    </a>`).join('')}
+  </div>` : ''}`;
   const q2 = $('#dicoQ');
   q2.oninput = () => { clearTimeout(q2._t); q2._t = setTimeout(() => { const v = q2.value; dictionnaire(v); $('#dicoQ').focus(); }, 250); };
   $('#dicoTrad').onchange = (e) => { S.trad = e.target.checked; save(); dictionnaire(cherche); };
@@ -662,11 +684,16 @@ function creditVoix(hz) {
   return v ? `<p class="credit-voix">🎙️ Dit par <a href="${esc(v.source)}" target="_blank" rel="noopener">${esc(v.auteur)}</a> · ${esc(v.licence)}</p>` : '';
 }
 
+/* La fiche d'un mot. Elle sert à deux sortes de mots : ceux du vocabulaire du site, qui ont
+   un thème et des voisins, et ceux que seules les lectures glosent (lexique.js), qui ont à la
+   place l'endroit où on les a rencontrés. Un mot de lecture n'a pas encore de carte : le
+   bouton l'inscrit dans « Mes mots », et à partir de là c'est un mot comme un autre. */
 function ficheMot(w) {
+  const lu = !!w.lieux && !motDe(w.hz);   // un mot de lecture, pas encore dans le vocabulaire
   const c = S.cards[w.hz];
   const chars = [...w.hz].filter((x) => /[一-鿿]/.test(x));
   const cles = chars.map((ch) => CLES.find((k) => k[0] === ch || (k[3] && k[3][0] === ch))).filter(Boolean);
-  const voisins = WORDS.filter((x) => x !== w && x.theme === w.theme).slice(0, 8);
+  const voisins = lu ? [] : WORDS.filter((x) => x.hz !== w.hz && x.theme === w.theme).slice(0, 8);
   const dansLecons = LECONS.filter((l) => l.dialogue.some((d) => d[1].includes(w.hz)) || (l.mots || []).some((m) => m[0] === w.hz));
   app.innerHTML = `
   <a class="retour" href="#/dictionnaire">← Le dictionnaire</a>
@@ -674,8 +701,8 @@ function ficheMot(w) {
     ${HZ(w.hz, 'enorme', w.py)}
     ${PY(w.py, 'gros')}
     <h2>${esc(w.fr)}</h2>
-    <div class="row centre">${sayBtn(w.hz, '🔊 Écouter')}<button class="btn ghost petit" id="ficheCarte">${c ? 'Revoir maintenant' : 'Mettre dans mes cartes'}</button></div>
-    <p class="sub">${esc(themeName(w.theme))}${TRAD[w.hz] ? ` · traditionnel : <span lang="zh-TW">${esc(TRAD[w.hz])}</span>` : ''}</p>
+    <div class="row centre">${sayBtn(w.hz, '🔊 Écouter')}<button class="btn ghost petit" id="ficheCarte">${lu ? '➕ Mettre dans mes cartes' : c ? 'Revoir maintenant' : 'Mettre dans mes cartes'}</button></div>
+    <p class="sub">${lu ? 'Mot d’une lecture' : esc(themeName(w.theme))}${TRAD[w.hz] ? ` · traditionnel : <span lang="zh-TW">${esc(TRAD[w.hz])}</span>` : ''}</p>
     ${creditVoix(w.hz)}
     ${c ? `<p class="sub">Vue ${c.vus} fois · boîte ${(c.box || 0) + 1}/${BOITES.length}${c.due ? ` · prochaine revue le ${c.due}` : ''}</p>` : ''}
   </section>
@@ -690,9 +717,17 @@ function ficheMot(w) {
     <div class="row centre">${chars.map((ch) => `<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(ch)}">✍️ Tracer <span lang="zh-CN">${esc(ch)}</span></a>`).join('')}</div>
     ${cles.length ? `<p class="sub">Clés repérées : ${cles.map((k) => `<b lang="zh-CN">${esc(k[0])}</b> (${esc(k[2])})`).join(' · ')}</p>` : ''}
   </section>
+  ${w.lieux && typeof lexProvenance === 'function' ? lexProvenance(w) : ''}
   ${dansLecons.length ? `<section class="card mt"><h3>On le rencontre dans</h3><div class="row">${dansLecons.map((l) => `<a class="btn ghost petit" href="#/lecon/${l.id}">${l.emoji} Leçon ${l.id} · ${esc(l.titre)}</a>`).join('')}</div></section>` : ''}
   ${voisins.length ? `<section class="card mt"><h3>Dans le même thème</h3><div class="dico">${voisins.map((v) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(v.hz)}">${HZ(v.hz, '', v.py)}${PY(v.py)}<b>${esc(v.fr)}</b></a>`).join('')}</div></section>` : ''}`;
-  $('#ficheCarte').onclick = () => { cardOf(w); S.cards[w.hz].due = dayKey(); save(); toast('Ce mot est dans tes cartes du jour.'); majRail(); };
+  $('#ficheCarte').onclick = () => {
+    // Un mot de lecture entre d'abord dans « Mes mots » : sans ça sa carte n'appartiendrait
+    // à aucun thème, et ni les révisions ni le compte des mots sus ne la verraient.
+    if (lu && !ajouterMesMots([w.hz, w.py, w.fr])) return;
+    cardOf(w); S.cards[w.hz].due = dayKey(); save();
+    toast('Ce mot est dans tes cartes du jour.'); majRail();
+    if (lu) dictionnaire(w.hz);
+  };
 }
 
 /* ============ Départ ============
