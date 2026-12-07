@@ -253,13 +253,26 @@ function parlerScene(n) {
     const apres = sc.n + 1;
     const bout = document.createElement('section');
     bout.className = 'card mt';
+    /* Les mots de la scène d'un coup dans les cartes. Les histoires, le roman, les documents
+       et l'enquête l'offraient depuis le début ; ici il manquait, et le vocabulaire d'une
+       scène ne se ramassait qu'un mot à la fois dans la barre du bas. C'est à la fin qu'il a
+       sa place : avant, la scène n'a pas encore dit la moitié de ce qu'elle apporte. */
+    const neufs = (sc.mots || []).filter((m) => !WORDS.some((w) => w.hz === m[0]));
     bout.innerHTML = `${recit(sc.cloture)}
       <div class="row centre mt">
         ${apres > AV_FIN
           ? `<a class="btn" href="#/parler/fin" id="avSuite">Juin · la fin de ton année →</a>`
           : `<a class="btn" href="#/parler/scene/${apres}" id="avSuite">Scène ${apres} : ${esc((avScene(apres) || {}).titre || '')} →</a>`}
+        ${neufs.length ? `<button class="btn ghost" id="avCartes">➕ Ses ${neufs.length} mots dans mes cartes</button>` : ''}
       </div>`;
     fil.appendChild(bout);
+    const bCartes = bout.querySelector('#avCartes');
+    if (bCartes) bCartes.onclick = () => {
+      const pris = neufs.filter(ajouterMesMots).length;
+      toast(pris ? `${pris} mot${pris > 1 ? 's' : ''} ajouté${pris > 1 ? 's' : ''} à tes cartes.` : 'Ils y sont déjà tous.');
+      bCartes.disabled = true;
+      majRail();
+    };
     bout.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     if (premiere) {
       e.faites[sc.n] = true;

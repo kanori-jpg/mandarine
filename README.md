@@ -33,11 +33,11 @@ hors connexion fonctionnent.
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 100 points rangés en 9 familles, du « pas de conjugaison » au 连…都 de l’insistance |
-| **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger |
+| **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger, et une série à part pour **les mots qui résistent** — ceux qu’on rate le plus, tous thèmes mêlés |
 | **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères — et 1092 de plus que seules les lectures glosent, cherchables aussi, chacun avec l’endroit où on l’a rencontré |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
-| **Mes progrès** | niveau, série, badges, statistiques, sauvegarde dans un fichier |
+| **Mes progrès** | niveau, série, badges, statistiques, les mots qui résistent (avec le bouton qui les reprend), sauvegarde dans un fichier |
 | **Le poème du jour** | 6 quatrains des Tang au bas de l’accueil, chaque vers à écouter |
 
 ## Les fichiers
@@ -115,6 +115,35 @@ Rien à fabriquer et rien à tenir à jour : une histoire ajoutée entre dans le
 - **Le pinyin s’écrit avec ses accents de ton.** C’est lui qui colore les caractères : le découpage en
   syllabes (`syllabes()` dans `app.js`) s’appuie dessus.
 - **Caractères simplifiés**, forme traditionnelle indiquée quand elle diffère (table `TRAD`).
+
+## Ce qui ramène au travail
+
+Trois petites choses, qui ne sont pas des pages mais des portes.
+
+**Les mots qui résistent.** *Mes progrès* affichait depuis toujours les huit mots les plus ratés,
+chacun lié à sa fiche — on regardait la liste de ses fautes sans pouvoir s'y remettre. Un bouton les
+reprend maintenant d'affilée : `#/cartes/resistent`, une série de douze tirée de `S.erreurs`, sans
+attendre qu'ils soient dus. Ils le sont déjà, c'est tout leur problème. Ce n'est pas un thème, donc
+le retour de la série et sa carte de fin ramènent à *Mes progrès* et non à la liste des thèmes.
+
+**Le programme du jour mène aux lectures.** Ses quatre tâches étaient la leçon, les cartes, le
+caractère caché et l'objectif XP : les cinq grandes œuvres du site n'avaient aucune raison de
+revenir d'elles-mêmes. Une cinquième tâche montre l'étape courante du parcours — la seule chose qui
+sache où on en est dans les histoires, le roman, les scènes, l'enquête et les documents. Elle
+disparaît au tout début, quand cette étape est déjà la prochaine leçon. Le grand bouton du bandeau,
+lui, proposait « Jouer un peu » une fois les cartes revues et la leçon faite ; il propose maintenant
+de reprendre là où on s'est arrêté.
+
+La case se coche quand le compte d'étapes acquises a bougé dans la journée. `etatParcours()` tient
+`S.pcFaites` et `S.pcJour` ; le bandeau du parcours rappelle cette fonction toutes les secondes et
+demie, donc la date est posée même si on ne repasse pas par l'accueil. Au tout premier passage on ne
+note que le compte, sans la date : sinon un profil déjà avancé verrait sa case cochée le jour de
+l'ouverture sans avoir rien fait.
+
+**Le bouton « Mes cartes » de « À toi de parler ».** Les histoires, le roman, les documents et
+l'enquête versaient leur vocabulaire dans les cartes d'un coup ; les scènes, non — leurs mots ne se
+ramassaient qu'un par un dans la barre du bas. Le bouton est à la fin de la scène, à côté de celui
+qui mène à la suivante : avant, la scène n'a pas encore dit la moitié de ce qu'elle apporte.
 
 ## Le son
 

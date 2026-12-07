@@ -484,7 +484,7 @@ function progres() {
   const jours = Array.from({ length: 7 }, (_, i) => { const k = addDays(i - 6); return [k, S.days[k] || 0]; });
   const maxJ = Math.max(S.goal, ...jours.map((j) => j[1]));
   const sus = mastered(), vus = Object.keys(S.cards).length;
-  const erreurs = Object.entries(S.erreurs).sort((x, y) => y[1] - x[1]).slice(0, 8).map(([hz, n]) => [motDe(hz), n]).filter((x) => x[0]);
+  const erreurs = motsQuiResistent(8);
   app.innerHTML = `
   <h2>Mes progrès <span lang="zh-CN" class="h2-zh">进度</span></h2>
   <section class="card progres-tete">
@@ -518,8 +518,12 @@ function progres() {
   </section>
 
   ${erreurs.length ? `<section class="card mt">
-    <h3>Les mots qui résistent</h3>
-    <div class="dico">${erreurs.map(([w, n]) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b><small>${n} erreur${n > 1 ? 's' : ''}</small></a>`).join('')}</div>
+    <div class="row entre">
+      <h3>Les mots qui résistent</h3>
+      <a class="btn" href="#/cartes/resistent">Les réviser</a>
+    </div>
+    <p class="sub">Ceux que tu rates le plus, tous thèmes mêlés. Une série les reprend d’affilée, sans attendre qu’ils soient dus.</p>
+    <div class="dico">${erreurs.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b><small>${S.erreurs[w.hz]} erreur${S.erreurs[w.hz] > 1 ? 's' : ''}</small></a>`).join('')}</div>
   </section>` : ''}
 
   <section class="card mt">

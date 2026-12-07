@@ -115,7 +115,16 @@ function etatEtape(e) {
 function etatParcours() {
   const etapes = etapesParcours().map((e) => ({ ...e, ...etatEtape(e) }));
   const i = etapes.findIndex((e) => !e.fait);
-  return { etapes, courante: i < 0 ? etapes.length : i, faites: etapes.filter((e) => e.fait).length };
+  const faites = etapes.filter((e) => e.fait).length;
+  /* Le jour où le compte a bougé. C'est ce qui permet au programme du jour de cocher « Mon
+     parcours » : une étape acquise aujourd'hui, et la case se coche. La toute première fois
+     on ne note que le compte, sans la date — sinon un profil déjà bien avancé verrait sa
+     case cochée le jour de l'ouverture sans avoir rien fait. Le bandeau rappelle cette
+     fonction toutes les secondes et demie : la date est posée presque tout de suite,
+     même si on ne repasse pas par l'accueil. */
+  if (S.pcFaites == null) { S.pcFaites = faites; save(); }
+  else if (faites > S.pcFaites) { S.pcFaites = faites; S.pcJour = dayKey(); save(); }
+  return { etapes, courante: i < 0 ? etapes.length : i, faites };
 }
 
 /* ============ La page ============ */

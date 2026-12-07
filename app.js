@@ -69,7 +69,18 @@ THEMES.push({ id: 'expressions', name: 'Phrases utiles', emoji: '💬', niveau: 
 THEMES.push({ id: 'lecons', name: 'Mots des leçons', emoji: '📖', niveau: 2, words: LECONS.flatMap((l) => l.mots || []) });
 const motDe = (hz) => WORDS.find((w) => w.hz === hz);
 const themeWords = (id) => (!id || id === 'tout' ? WORDS : id === 'mesmots' ? WORDS.filter((w) => w.theme === 'mesmots') : WORDS.filter((w) => w.theme === id));
-const themeName = (id) => (!id || id === 'tout' ? 'Tous les thèmes' : (THEMES.find((t) => t.id === id) || { name: 'Thème' }).name);
+const themeName = (id) => (!id || id === 'tout' ? 'Tous les thèmes'
+  : id === 'resistent' ? 'Les mots qui résistent'
+    : (THEMES.find((t) => t.id === id) || { name: 'Thème' }).name);
+
+/* Les mots qu'on rate le plus. « Mes progrès » les affichait depuis toujours, mais sans rien
+   pour les travailler : on regardait la liste de ses fautes sans pouvoir s'y remettre.
+   C'est une série de cartes comme une autre, sauf qu'elle ne vient d'aucun thème. */
+const motsQuiResistent = (n = 12) => Object.keys(S.erreurs)
+  .sort((a, b) => S.erreurs[b] - S.erreurs[a])
+  .map(motDe)
+  .filter(Boolean)
+  .slice(0, n);
 
 /* ============ Sauvegarde ============ */
 const KEY = 'zhongwen-ludique-v1';
@@ -79,6 +90,7 @@ const defaults = () => ({
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
   sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, roman: {}, romanOu: 0, parler: {}, enquete: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
   voixHumaines: true, voixRefusees: {}, hskCible: null, hskCopies: [],
+  pcFaites: null, pcJour: null,   // combien d'étapes du parcours étaient acquises, et le jour où ça a bougé
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
@@ -428,9 +440,17 @@ function accueil() {
   const poeme = POEMES[jour % POEMES.length];
   const prochaine = LECONS.find((l) => !S.lecons[l.id]) || LECONS[LECONS.length - 1];
   const dateFr = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  /* Le parcours est la seule chose du site qui sache où on en est dans les lectures — les
+     histoires, le roman, les scènes, l'enquête, les documents. Sans lui, le programme du jour
+     ne menait qu'aux leçons, aux cartes et aux jeux, et les cinq grandes œuvres n'avaient
+     aucune raison de revenir d'elles-mêmes. */
+  const pc = typeof etatParcours === 'function' ? etatParcours() : null;
+  const etape = pc && pc.etapes[pc.courante];
   const taches = [
     { ok: !!S.lecons[prochaine.id], em: prochaine.emoji, nom: `Leçon ${prochaine.id} · ${prochaine.titre}`, sous: prochaine.sous, href: `#/lecon/${prochaine.id}` },
     { ok: S.cartesJour === auj, em: '🃏', nom: 'Mes cartes du jour', sous: due ? `${due} carte${due > 1 ? 's' : ''} à revoir` : nouveaux ? `${nouveaux} mots jamais vus` : 'tout est à jour', href: '#/cartes/tout' },
+    // Au tout début, l'étape du parcours EST la prochaine leçon : inutile de la demander deux fois.
+    ...(etape && etape.href !== `#/lecon/${prochaine.id}` ? [{ ok: S.pcJour === auj, em: '🧭', nom: `Mon parcours · ${etape.titre}`, sous: `Étape ${pc.courante + 1} sur ${pc.etapes.length} · ${etape.sous}`, href: etape.href }] : []),
     { ok: !!S.jour[auj], em: '🔎', nom: 'Le caractère caché', sous: '+25 XP une fois par jour', href: '#/jour' },
     { ok: todayXp >= S.goal, em: '⭐', nom: `Objectif : ${S.goal} XP`, sous: `${todayXp} XP gagnés aujourd’hui`, href: '#/progres' },
   ];
@@ -453,7 +473,15 @@ function accueil() {
     <div class="sceau-trait" aria-hidden="true"></div>
     <p class="sceau-salut">${HZ(salut[0], '', salut[1])} · ${PY(salut[1])} — ${salut[2]}</p>
     <small class="sceau-date">${dateFr} · 🔥 ${streakNow()} jour${streakNow() > 1 ? 's' : ''} d’affilée</small>
-    <a class="btn" href="${due ? '#/cartes/tout' : !S.lecons[prochaine.id] ? `#/lecon/${prochaine.id}` : '#/jeux'}">${due ? `Réviser mes cartes (${due})` : !S.lecons[prochaine.id] ? `Commencer la leçon ${prochaine.id}` : 'Jouer un peu'}</a>
+    ${(() => {
+      // Une fois les cartes revues et la leçon faite, le bouton menait aux jeux. Il mène
+      // maintenant là où on s'est arrêté : c'est le parcours qui sait.
+      const [href, txt] = due ? ['#/cartes/tout', `Réviser mes cartes (${due})`]
+        : !S.lecons[prochaine.id] ? [`#/lecon/${prochaine.id}`, `Commencer la leçon ${prochaine.id}`]
+          : etape ? [etape.href, `Reprendre : ${etape.titre}`]
+            : ['#/jeux', 'Jouer un peu'];
+      return `<a class="btn" href="${href}">${esc(txt)}</a>`;
+    })()}
   </header>
 
   <section class="card mot-jour mt">
@@ -505,6 +533,13 @@ routes[''] = accueil;
 /* ============ Les cartes ============ */
 function cartes(theme) {
   if (!theme) return listeThemes();
+  // Les mots qui résistent ne forment pas un thème : on les révise tels quels, sans
+  // attendre qu'ils soient dus. Ils le sont déjà — c'est tout leur problème.
+  if (theme === 'resistent') {
+    const rates = motsQuiResistent();
+    if (!rates.length) { location.hash = '#/progres'; return; }
+    return serieCartes(theme, shuffle(rates));
+  }
   const tous = themeWords(theme);
   if (!tous.length) { location.hash = '#/cartes'; return; }
   const dus = tous.filter(isDue);
@@ -567,6 +602,8 @@ function listeThemes() {
 function serieCartes(theme, liste) {
   let i = 0, bons = 0;
   const genres = ['hz-fr', 'fr-hz', 'ecoute', 'hz-py'];
+  // Les mots qui résistent ne viennent pas des thèmes : on repart d'où on est venu.
+  const [dOu, nomDOu] = theme === 'resistent' ? ['#/progres', 'Mes progrès'] : ['#/cartes', 'Les thèmes'];
   const afficher = () => {
     if (i >= liste.length) {
       S.cartesJour = dayKey(); save();
@@ -574,7 +611,7 @@ function serieCartes(theme, liste) {
         <p class="grand-em">${bons === liste.length ? '🏮' : '🌱'}</p>
         <h2>Série terminée</h2>
         <p>${bons} / ${liste.length} du premier coup.</p>
-        <div class="row centre"><a class="btn" href="#/cartes">Les thèmes</a><button class="btn ghost" id="encore">Encore une série</button></div>
+        <div class="row centre"><a class="btn" href="${dOu}">${nomDOu}</a><button class="btn ghost" id="encore">Encore une série</button></div>
       </section>`;
       $('#encore').onclick = () => cartes(theme);
       verifierBadges();
@@ -590,7 +627,7 @@ function serieCartes(theme, liste) {
       : `${HZ(w.hz, 'grand')}<p class="sub">Que veut-il dire ?</p>`;
     app.innerHTML = `
     <div class="row entre">
-      <a class="retour" href="#/cartes">← Les thèmes</a>
+      <a class="retour" href="${dOu}">← ${nomDOu}</a>
       <span class="pastille">${i + 1} / ${liste.length}</span>
     </div>
     <section class="card carte">
