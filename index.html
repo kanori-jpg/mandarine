@@ -18,10 +18,10 @@
        « Encre rouge », et seulement pour le chinois en grand (--han-titre) : jamais
        pour les leçons ni les cartes. Une seule graisse, c'est une cursive. -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Serif+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=36">
   <!-- Les tracés des caractères (1 Mo) : chargés tranquillement en arrière-plan, puis gardés
        hors connexion ; le site ne les lit qu'à la première fiche ouverte (voir tracer.js). -->
-  <link rel="prefetch" as="script" href="traces.js?v=21">
+  <link rel="prefetch" as="script" href="traces.js?v=22">
 </head>
 <body>
   <!-- Le décor : peint une fois, visible partout, derrière le contenu. Les montagnes, le
@@ -114,29 +114,31 @@
     </div>
   </div>
   <div id="toast" role="status"></div>
-  <script src="audio/sons.js?v=26"></script>
+  <script src="audio/sons.js?v=27"></script>
   <script src="audio/humain/voix.js?v=13"></script>
-  <script src="composants.js?v=17"></script>
+  <script src="composants.js?v=18"></script>
   <script src="data.js?v=7"></script>
   <script src="contenu.js?v=7"></script>
-  <script src="histoires.js?v=19"></script>
+  <script src="histoires.js?v=20"></script>
   <script src="roman.js?v=1"></script>
   <script src="aventure.js?v=1"></script>
+  <script src="temoins.js?v=1"></script>
   <script src="documents.js?v=10"></script>
   <script src="annonces.js?v=2"></script>
   <!-- Avant app.js : appliquerTheme() y appelle dessinerDecor(). -->
   <script src="decor.js?v=3"></script>
-  <script src="app.js?v=27"></script>
+  <script src="app.js?v=28"></script>
   <script src="pages.js?v=12"></script>
   <script src="jeux.js?v=1"></script>
   <script src="tracer.js?v=5"></script>
   <script src="lire.js?v=13"></script>
   <script src="parler.js?v=1"></script>
+  <script src="enqueter.js?v=1"></script>
   <script src="ecouter.js?v=4"></script>
   <script src="signaler.js?v=4"></script>
   <!-- Après tout le contenu : le parcours lit LECONS, THEMES, GRAMMAIRE, HISTOIRES,
        DOCUMENTS et ANNONCES pour construire son chemin. -->
-  <script src="parcours.js?v=9"></script>
+  <script src="parcours.js?v=10"></script>
   <!-- La page HSK lit decouper() et dicoHistoire() de lire.js pour l'exercice 书写 -->
   <script src="hsk.js?v=13"></script>
   <script src="pwa.js?v=1"></script>

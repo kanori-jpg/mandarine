@@ -28,6 +28,7 @@ hors connexion fonctionnent.
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
 | **Le roman** | *Plein sud* 一路向南 : un seul récit en 24 chapitres et 284 phrases, du niveau des premières histoires au vrai chinois. Un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
 | **À toi de parler** | *Doucement* 慢慢来 : une année à Xi’an en 15 scènes, où l’on choisit ce qu’on dit. Trois répliques par tour, la personne en face répond à celle qu’on prend. Le chinois durcit d’acte en acte pendant que les aides se retirent — pinyin et traduction en septembre, caractères seuls en juin — et l’année se termine sur l’une de quatre fins |
+| **L’enquête** | *Le onzième étage* 十一楼 : un homme tombe du balcon du 1101 un mardi soir. Six habitants parlent trois fois chacun — 18 chapitres, 281 phrases, pas de narrateur et pas de police. **Chaque voix garde son niveau d’un bout à l’autre** : le gardien parle en phrases de six mots, l’avocate du 9ᵉ en phrases de trente. On accuse après le 6, le 12 et le 18, et le chapitre 19 est celui du coupable |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
@@ -52,6 +53,7 @@ contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 65 histoires, les 7 feuilletons et les mots de tous les jours (contenu seul)
 roman.js        le roman : ses 4 parties et ses 24 chapitres (contenu seul)
 aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
+temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
@@ -61,6 +63,7 @@ jeux.js         les six jeux
 tracer.js       le tracé animé des caractères et l'écriture au doigt
 lire.js         les histoires, les feuilletons, le roman, les documents, « Chercher »
 parler.js       « À toi de parler » : les scènes, les choix, les aides, le journal
+enqueter.js     « L'enquête » : les chapitres, les trois accusations, le chapitre 19
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
@@ -441,6 +444,96 @@ jamais tes répliques à toi, qui dépendent de ce que tu as choisi.
 le journal de tout ce qu'on a dit, et la fin une fois atteinte. Le journal est la page de
 garde du récit : la liste, dans l'ordre, des phrases qu'on a choisi de dire. C'est le seul
 résumé de l'histoire qui existe, et il n'est pareil pour personne.
+
+## L'enquête
+
+**《十一楼》 — *Le onzième étage*.** Mardi 11 juin, 21 h 40. 吴建平, comptable, quarante et
+un ans, divorcé, tombe du balcon du 1101. Personne ne lui connaissait d'ennemi, et c'est
+vrai. **Six habitants parlent, trois fois chacun, et il n'y a personne d'autre** — pas de
+narrateur, pas de police, pas un mot de décor qui ne sorte de la bouche de quelqu'un. Ce
+qu'on sait de l'immeuble, on l'apprend de ce qu'ils en disent.
+
+L'un des six l'a fait. Le mobile tient en une phrase qu'il a dite dans l'ascenseur à six
+heures cinquante, en regardant son téléphone, et qui était pour lui sans importance.
+
+| voix | qui | niveau | chapitres | phrases | mots glosés |
+| --- | --- | --- | --- | --- | --- |
+| 周师傅 Zhōu shīfu | le gardien de nuit, 58 ans | 1 | 1, 7, 13 | 46 | 12 |
+| 林阿姨 Lín āyí | la retraitée du 1001, 61 ans | 2 | 2, 8, 14 (+ 19) | 83 | 32 |
+| 小刘 Xiǎo Liú | le voisin de palier du 1102, 29 ans | 2 | 3, 9, 15 | 45 | 21 |
+| 阿芳 Ā Fāng | la femme de ménage de l'étage, 35 ans | 3 | 4, 10, 16 | 45 | 22 |
+| 小雨 Xiǎo Yǔ | l'adolescente du 1103, 16 ans | 3 | 5, 11, 17 | 47 | 22 |
+| 郑律师 Zhèng lǜshī | l'avocate du 902, 44 ans | 4 | 6, 12, 18 | 50 | 46 |
+
+**Le niveau tient à la voix, pas au chapitre**, et c'est pour ça que ce livre existe à côté
+du roman. Le roman monte : chapitre 1 débutant, chapitre 24 vrai chinois. Ici rien ne monte —
+le gardien parle en phrases de six mots au chapitre 13 comme au chapitre 1, l'avocate en
+phrases de trente dès le chapitre 6. La dernière colonne du tableau le dit mieux que le
+reste : douze mots nouveaux pour le gardien sur trois chapitres, quarante-six pour l'avocate.
+C'est la seule forme de récit où un niveau se justifie tout seul : personne ne s'étonne qu'un
+gardien de nuit et une avocate en droit des contrats ne parlent pas pareil.
+
+**L'ordre est imposé**, et c'est la condition du dictionnaire cumulatif : le chapitre *n* se
+lit avec ses mots plus ceux des chapitres 1 à *n* − 1. Un chapitre s'ouvre quand le précédent
+a été **ouvert** — ouvert, pas réussi. Se tromper à la question ne doit jamais fermer la
+suite ; elle ne commande que les 8 XP.
+
+```js
+function enqOuvrable(c) {
+  const t = enqTour(c.tour);
+  if (c.n === t.de) return c.tour === 1 || !!enqQui(c.tour - 1);   // le 7 attend l'accusation du tour 1
+  return enqOuvert(enqChap(c.n - 1));
+}
+```
+
+L'ordre à l'intérieur d'un tour **est** l'échelle des niveaux : 1, 2, 2, 3, 3, 4. Chaque tour
+commence par le gardien et finit par l'avocate, et la difficulté refait le même escalier trois
+fois.
+
+**On accuse trois fois**, après les chapitres 6, 12 et 18. Les six sont tous accusables et le
+coupable est parmi eux — accuser n'aurait pas de sens autrement. « Je ne sais pas » est une
+réponse entière, que le site garde comme les autres, et c'est souvent la bonne au premier
+tour. **Une accusation donnée ne se reprend pas** : tout l'intérêt est de les retrouver figées
+au chapitre 19, dans l'ordre, avec le tour où l'on a changé d'avis. C'est la même idée que le
+journal de « À toi de parler » — te rendre ta propre lecture, pas te noter.
+
+| tour | chapitres | ce qui s'y dit |
+| --- | --- | --- |
+| Ce qu'ils ont dit tout de suite 第一次 | 1 à 6 | le lendemain : tout le monde est poli, tout le monde dit du bien du mort |
+| Ce qu'ils avaient omis 第二次 | 7 à 12 | une semaine après : les petites hontes sortent, pas les grandes |
+| Ce qu'ils n'avaient jamais dit 第三次 | 13 à 18 | fin juin : l'un des six dit une phrase qu'il ne pouvait pas savoir |
+
+**Le chapitre 19 n'est pas dans `TEMOINS.chapitres`** : il vit dans `TEMOINS.aveu` et ne
+s'atteint que les trois accusations données — même fausses les trois fois. Trente-cinq
+phrases, le soir du début à la fin, sans excuse et sans explication. Il se lit avec le
+vocabulaire des dix-huit autres derrière lui, ce qui fait de lui le chapitre le plus facile
+du livre alors qu'il en est le plus dur à entendre.
+
+**La phrase qui la trahit** est au chapitre 14 : « 他阳台上那个烟灰缸，一直放在栏杆上。» Du
+1001, directement en dessous, on ne voit pas le dessus de la rambarde du 1101. Tout le reste
+du troisième tour la cerne sans la nommer — l'ascenseur resté au onzième, la vidéo effacée de
+21 h 41, les chaussons de toile gris, la chambre vidée le lendemain.
+
+**Relire l'enquête** : `outils/verif_temoins.py` n'est pas publié (comme tout `outils/`), mais
+il refait hors du navigateur le découpage de `lire.js` sur les 316 phrases et vérifie quatre
+choses — caractère sans glose, mot glosé trop tard, glose inutile parce que le site l'enseigne
+déjà, nombre coupé. Les deux pièges ont été réels :
+
+- `decouper()` ne remonte qu'à **quatre caractères**, donc 业主委员会 (six) ne pouvait jamais
+  être pris. La glose est devenue 委员会, et 业主 + 委员会 se recolle tout seul.
+- 四十一 et 十三 se lisaient « quarante, un » et « dix, trois ». Ils sont allés dans
+  `MOTS_COURANTS`, comme les nombres composés du récit interactif ; les numéros
+  d'appartement (一一〇一, 一〇〇一, 九〇二) restent glosés sur place.
+
+Quatre-vingt-cinq gloses ont aussi été retirées parce que le site enseigne déjà ces mots
+ailleurs : ils gardent leur info-bulle (le fond de `dicoHistoire`), ils ne sont simplement plus
+comptés comme nouveaux. Il reste 155 mots vraiment neufs sur dix-neuf chapitres.
+
+**Dans le parcours.** Les dix-huit chapitres sont semés comme ceux du roman, dans leur ordre.
+Le parcours passe à 476 étapes. Le chapitre 19 n'y est pas : il ne se gagne pas en marchant.
+
+**Ce qui est gardé** (`S.enquete`) : les chapitres ouverts et lus, les trois accusations, et
+la fin une fois atteinte.
 
 ## Dans la vraie vie
 

@@ -1244,3 +1244,83 @@ html[data-nuit="oui"] {
   .parl-recit { font-size: 1rem; }
   .parl-rep-hz { font-size: 1.15rem; line-height: 1.8; }
 }
+
+/* ============ L'enquête ============
+   《十一楼》 (enqueter.js). Le lecteur est celui du roman — .hist-ph, .hist-py, .hist-fr
+   et leurs .sans-* — donc il n'y a ici que ce qui lui manque : qui parle, les six
+   portraits, et les boutons de l'accusation. Mêmes tuiles que .parl-rep, parce que
+   choisir qui on soupçonne, c'est le même geste que choisir une réplique. */
+.enq-cadre {
+  margin: .6rem 0 0; padding-left: .8rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted); font-size: .93rem; line-height: 1.6;
+}
+.enq-intro {
+  font-family: var(--serif); font-size: 1.02rem; line-height: 1.6;
+  max-width: 58ch; color: var(--ink); margin: .4rem 0 .8rem;
+}
+
+/* Les six portraits. Deux colonnes dès qu'il y a la place : on les compare du regard. */
+.enq-voix { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.enq-t { margin: 0; }
+.enq-t-tete { margin: 0 0 2px; }
+.enq-t-tete .hz { font-size: 1.3rem; }
+.enq-t-qui { margin: 0; font-weight: 700; }
+.enq-t-ou { margin: 0 0 .4rem; color: var(--muted); font-size: .9rem; }
+.enq-t-port { margin: 0 0 .5rem; line-height: 1.55; }
+
+/* Qui parle : sur la liste, sous le titre du chapitre ; dans le chapitre, au-dessus. */
+.enq-dit { color: var(--muted); }
+.enq-dit .hz, .enq-dit b { color: var(--ink); }
+.enq-dit-tete {
+  margin: 0 0 .3rem; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+}
+.enq-dit-tete .hz { font-size: 1.25rem; }
+.enq-dit-tete span { color: var(--muted); font-size: .9rem; }
+
+/* L'ordre est imposé : un chapitre pas encore atteint reste lisible, mais éteint. */
+.enq-liste .ep-case.fermee { opacity: .42; cursor: default; }
+.enq-liste .ep-case.fermee:hover { border-color: var(--line); }
+.enq-acc-case { border-left: 5px solid var(--gold); }
+
+/* L'accusation. Une tuile par personne — pas la pilule des boutons, qui ferait de six
+   noms six bouts de stade — et le bord gauche s'allume avant qu'on clique. */
+.enq-qui { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.enq-un {
+  display: block; width: 100%; text-align: left; white-space: normal;
+  padding: 12px 14px 12px 16px; line-height: 1.45;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  transition: border-left-color .12s;
+  cursor: pointer;
+}
+.enq-un:hover:not([disabled]), .enq-un:focus-visible { border-left-color: var(--accent); }
+.enq-un-nom { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.8; }
+.enq-un-py { display: block; }
+.enq-un-fr { display: block; margin-top: 2px; color: var(--muted); font-size: .92rem; }
+.enq-un.prise {
+  background: var(--accent-soft); border-color: var(--accent);
+  border-left-color: var(--accent); opacity: 1;
+}
+.enq-un.ecartee { opacity: .42; }
+.enq-un[disabled] { cursor: default; }
+
+/* Les trois réponses rendues, à la fin. Celle qui a visé juste prend le vert des
+   chapitres lus — c'est la seule fois où le site dit si c'était ça. */
+.enq-trois { list-style: none; margin: .6rem 0 .8rem; padding: 0; display: grid; gap: 8px; }
+.enq-trois li {
+  padding: 9px 12px; background: var(--bg2);
+  border: 1px solid var(--line); border-left: 4px solid var(--line);
+  border-radius: var(--radius);
+}
+.enq-trois li.juste { border-left-color: var(--green); }
+.enq-trois b { display: block; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.enq-trois span { font-size: 1.05rem; }
+.enq-trois small { display: block; color: var(--muted); }
+.enq-indice { border-left: 5px solid var(--accent); }
+@media (max-width: 720px) {
+  .enq-un-nom { font-size: 1.1rem; line-height: 1.7; }
+}
