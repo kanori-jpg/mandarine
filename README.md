@@ -809,6 +809,13 @@ histoires, et c'est voulu : seule l'entrée change de registre. En dessous de
 720 px le résumé revient à gauche, parce qu'un texte centré dans 375 px se
 hache en lignes de cinq mots.
 
+`.roman-tete` sert depuis à d'autres pages que le roman — l'enquête s'en sert
+pour l'immeuble. C'est une carte **centrée** : tout ce qu'on y dépose doit le
+savoir. Un filet d'aparté (`border-left`) y reste seul à huit cents pixels de
+sa phrase, et une ligne `flex` y ignore le centrage et colle au bord gauche.
+Les deux cas sont rattrapés au cas par cas en fin de feuille, pas en touchant
+à `.roman-tete` elle-même.
+
 ### Sur un téléphone
 
 Tout ce qui précède a été regardé en 375 × 812, page par page. La mise en page tient :

@@ -1321,6 +1321,15 @@ html[data-nuit="oui"] {
 .enq-trois span { font-size: 1.05rem; }
 .enq-trois small { display: block; color: var(--muted); }
 .enq-indice { border-left: 5px solid var(--accent); }
+/* Deux blocs de l'enquête tombent dans des cartes centrées — celle du roman
+   pour l'immeuble, celle des histoires pour le chapitre. Or un filet d'aparté
+   ne veut rien dire si le texte ne s'y adosse pas, et une ligne flex ignore le
+   centrage de sa carte : le filet de l'adresse restait seul à huit cents pixels
+   de sa phrase, et le nom de qui parle collait au bord gauche sous un titre
+   centré. On les remet d'aplomb là où ils tombent, sans toucher au reste. */
+.roman-tete .enq-cadre { max-width: 58ch; margin-inline: auto; text-align: left; }
+.hist-tete .enq-dit-tete { justify-content: center; }
+
 @media (max-width: 720px) {
   .enq-un-nom { font-size: 1.1rem; line-height: 1.7; }
 }
