@@ -754,7 +754,7 @@ function ficheMot(w) {
     <div class="row centre">${chars.map((ch) => `<a class="btn ghost petit" href="#/tracer/${encodeURIComponent(ch)}">✍️ Tracer <span lang="zh-CN">${esc(ch)}</span></a>`).join('')}</div>
     ${cles.length ? `<p class="sub">Clés repérées : ${cles.map((k) => `<b lang="zh-CN">${esc(k[0])}</b> (${esc(k[2])})`).join(' · ')}</p>` : ''}
   </section>
-  ${w.lieux && typeof lexProvenance === 'function' ? lexProvenance(w) : ''}
+  ${w.lieux && typeof lexProvenance === 'function' ? lexProvenance(w, new Set(dansLecons.map((l) => `#/lecon/${l.id}`))) : ''}
   ${dansLecons.length ? `<section class="card mt"><h3>On le rencontre dans</h3><div class="row">${dansLecons.map((l) => `<a class="btn ghost petit" href="#/lecon/${l.id}">${l.emoji} Leçon ${l.id} · ${esc(l.titre)}</a>`).join('')}</div></section>` : ''}
   ${voisins.length ? `<section class="card mt"><h3>Dans le même thème</h3><div class="dico">${voisins.map((v) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(v.hz)}">${HZ(v.hz, '', v.py)}${PY(v.py)}<b>${esc(v.fr)}</b></a>`).join('')}</div></section>` : ''}`;
   $('#ficheCarte').onclick = () => {

@@ -8,7 +8,7 @@
 
    Ce fichier récolte au démarrage TOUT ce que les lectures glosent — les mots du site
    compris — et retient d'où chacun vient. D'où les deux usages :
-     · un mot du vocabulaire gagne un bloc « Où tu l'as rencontré » sur sa fiche ;
+     · un mot du vocabulaire gagne un bloc « Où il t'a été expliqué » sur sa fiche ;
      · un mot que les thèmes ignorent devient cherchable, avec sa propre fiche.
    Garder les deux dans la même table a une raison : un mot qu'on verse dans « Mes mots »
    entre dans WORDS, et il ne doit pas perdre sa provenance en changeant de camp.
@@ -17,7 +17,7 @@
    lexDe(hz)      l'entrée, ou undefined
    lexHors()      les entrées que le vocabulaire du site ne contient pas
    lexChercher(q) celles d'entre elles qui répondent à une recherche
-   lexProvenance(w) le bloc « Où tu l'as rencontré »
+   lexProvenance(w, sauf) le bloc « Où il t'a été expliqué », moins les liens déjà dits
 
    Deux endroits sont nommés sans être montrés : le dernier chapitre de l'enquête et les
    quatre fins de « À toi de parler ». Leurs mots sont cherchables comme les autres, mais le
@@ -90,10 +90,23 @@ function lexChercher(q) {
     .sort((a, b) => [...a.hz].length - [...b.hz].length || a.hz.localeCompare(b.hz));
 }
 
-// Où le mot a été rencontré. Un mot qui revient dans trois œuvres les montre toutes les trois.
-const lexProvenance = (w) => (!w.lieux || !w.lieux.length ? '' : `
+/* Où le mot a été expliqué, c'est-à-dire donné comme mot nouveau avec son sens. Un mot qui
+   est présenté dans trois œuvres les montre toutes les trois.
+
+   « sauf » tient les liens qu'une autre carte de la fiche dit déjà. La fiche porte juste en
+   dessous « On le rencontre dans », qui liste les leçons où le mot paraît — et quand la
+   provenance EST une leçon, les deux cartes donnaient le même lien avec le même libellé :
+   sur 早起, deux fois la leçon 80 l'une sous l'autre, et le lecteur obligé de comparer les
+   deux lignes pour voir qu'elles ne disent rien de plus. Les deux cartes restent séparées,
+   elles ne disent pas la même chose — expliqué n'est pas rencontré — mais ce qui est déjà
+   dit une fois ne se redit pas. */
+const lexProvenance = (w, sauf) => {
+  const lieux = (w.lieux || []).filter((l) => !sauf || !sauf.has(l.href));
+  if (!lieux.length) return '';
+  return `
 <section class="card mt">
-  <h3>Où tu l’as rencontré</h3>
-  <p class="sub">${w.lieux.length > 1 ? 'Ce mot revient à plusieurs endroits du site.' : 'Ce mot vient d’une lecture.'}</p>
-  <div class="row">${w.lieux.map((l) => `<a class="btn ghost petit" href="${l.href}">${esc(l.titre)}</a>`).join('')}</div>
-</section>`);
+  <h3>Où il t’a été expliqué</h3>
+  <p class="sub">${lieux.length > 1 ? 'Ce mot est présenté à plusieurs endroits du site.' : 'C’est là qu’il est donné comme mot nouveau, avec son sens.'}</p>
+  <div class="row">${lieux.map((l) => `<a class="btn ghost petit" href="${l.href}">${esc(l.titre)}</a>`).join('')}</div>
+</section>`;
+};

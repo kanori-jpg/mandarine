@@ -92,8 +92,15 @@ sont déjà dans les thèmes : un mot versé dans « Mes mots » change de camp 
 - La recherche du dictionnaire répond sur les deux. Les mots du site d'abord, puis une seconde
   liste, **« Rencontrés dans les lectures »**, où chaque case dit son origine au lieu de son thème.
   Elle ne se déroule qu'à la recherche : la page, au repos, reste le vocabulaire du site.
-- La fiche d'un mot gagne un bloc **« Où tu l'as rencontré »**, avec le lien vers chaque endroit.
-  Il apparaît aussi sur les mots du vocabulaire : 早起 renvoie à la leçon 80.
+- La fiche d'un mot gagne un bloc **« Où il t'a été expliqué »**, avec le lien vers chaque endroit.
+  Il apparaît aussi sur les mots du vocabulaire. Juste en dessous, la fiche portait déjà **« On le
+  rencontre dans »**, qui liste les leçons où le mot paraît : les deux disent deux choses différentes
+  — expliqué n'est pas rencontré — mais quand la provenance EST une leçon, les deux cartes donnaient
+  le même lien avec le même libellé. Sur 早起, deux fois la leçon 80, 179 px de carte pour rien.
+  `lexProvenance(w, sauf)` retire les liens que l'autre carte dit déjà ; la carte disparaît quand il
+  n'en reste rien. Ce n'est pas un cas rare : sur les mots qui portent les deux blocs, **430 se
+  recouvraient entièrement** et 313 en partie. Sur 认识, la leçon 2 s'efface et il reste l'histoire 6
+  et l'épisode 3 du feuilleton.
 - Un mot de lecture n'a pas de thème. Son bouton l'inscrit d'abord dans « Mes mots » — sans ça sa
   carte n'appartiendrait à rien, et ni les révisions ni le compte des mots sus ne la verraient.
 - Dans les lectures, la barre du mot touché offre désormais **📔 Sa fiche** à ces mots aussi.
