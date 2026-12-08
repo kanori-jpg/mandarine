@@ -26,7 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Le roman** | *Plein sud* 一路向南 : un seul récit en 24 chapitres et 284 phrases, du niveau des premières histoires au vrai chinois. Un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
+| **Les romans** | Deux récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, du niveau des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre. Dans les deux, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
 | **À toi de parler** | *Doucement* 慢慢来 : une année à Xi’an en 15 scènes, où l’on choisit ce qu’on dit. Trois répliques par tour, la personne en face répond à celle qu’on prend. Le chinois durcit d’acte en acte pendant que les aides se retirent — pinyin et traduction en septembre, caractères seuls en juin — et l’année se termine sur l’une de quatre fins |
 | **L’enquête** | *Le onzième étage* 十一楼 : un homme tombe du balcon du 1101 un mardi soir. Six habitants parlent trois fois chacun — 18 chapitres, 281 phrases, pas de narrateur et pas de police. **Chaque voix garde son niveau d’un bout à l’autre** : le gardien parle en phrases de six mots, l’avocate du 9ᵉ en phrases de trente. On accuse après le 6, le 12 et le 18, et le chapitre 19 est celui du coupable |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
@@ -51,7 +51,8 @@ style.css       tout le style, 12 thèmes (couleurs + couleurs de décor) + mode
 data.js         tons, initiales, finales, traits, clés, vocabulaire par thème, traditionnel
 contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 65 histoires, les 7 feuilletons et les mots de tous les jours (contenu seul)
-roman.js        le roman : ses 4 parties et ses 24 chapitres (contenu seul)
+roman.js        « Plein sud » : ses 4 parties et ses 24 chapitres (contenu seul)
+mur.js          « Les mots sur le mur » : ses 4 parties et ses 16 chapitres (contenu seul)
 aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
 temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
@@ -339,7 +340,27 @@ HISTOIRES.forEach((h) => { const d = dicoHistoire(h.mots);
 Les mots sans glose s'affichent déjà en gris pâle dans la page, mais cette liste montre en plus
 les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « huit, douze ».
 
-## Le roman
+## Les romans
+
+Ils sont deux, et `#/roman` est devenu une étagère : la page présente les deux livres côte
+à côte, chacun avec son résumé, sa jauge et son bouton de reprise. `#/roman/sud` et
+`#/roman/mur` donnent la table des matières d’un livre, `#/roman/mur/7` un chapitre. Un
+numéro là où le site attend un nom de livre — `#/roman/7` — reste le chapitre 7 du premier
+roman : c’est l’ancienne adresse, celle que le parcours et les signets d’avant connaissent, et
+elle ne devait pas casser.
+
+```js
+const LIVRES = [
+  { id: 'sud', data: ROMAN, cle: 'roman', cleOu: 'romanOu', em: '📕' },
+  { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
+];
+```
+
+Chaque livre garde son coin dans `S` : `S.roman` / `S.romanOu` pour l’un, `S.mur` / `S.murOu`
+pour l’autre. Avancer dans l’un ne fait pas avancer l’autre, et on peut laisser un livre au
+chapitre 9 pendant des semaines sans le perdre.
+
+### 《一路向南》 — *Plein sud*
 
 **《一路向南》 — *Plein sud*.** Vingt-quatre chapitres, 284 phrases, un seul récit. Février :
 le grand-père de Chen Mo meurt à Harbin et laisse une boîte en bois fermée à clé, une adresse
@@ -348,8 +369,8 @@ CP emprunté en 1958 et jamais rendu. Deux mille six cents kilomètres de trains
 rapporter à une institutrice de quatre-vingt-quatorze ans qui ne voit plus.
 
 Ce n'est pas un huitième feuilleton. Un épisode se lit en dix phrases et se suffit ; un roman
-se lit sur des semaines, et il lui fallait sa page : `#/roman` la liste, `#/roman/7` le
-chapitre. Les quatre parties (`ROMAN.parties`) coupent les vingt-quatre en morceaux lisibles,
+se lit sur des semaines, et il lui fallait sa page. Les quatre parties (`ROMAN.parties`)
+coupent les vingt-quatre en morceaux lisibles,
 et comme la grammaire avec ses familles, un chapitre qu'aucune partie ne couvre tombe sous
 « La suite » plutôt que de disparaître.
 
@@ -366,9 +387,9 @@ caractères : il fallait le recopier dans `MOTS_COURANTS`. Ici, le chapitre *n* 
 propres mots **plus ceux de tous les chapitres d'avant** :
 
 ```js
-const dicoChapitre = (c) => dicoHistoire(
+const dicoChapitre = (L, c) => dicoHistoire(
   c.mots,
-  ROMAN.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
+  L.data.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
 );
 ```
 
@@ -387,10 +408,11 @@ permet 行 *háng* « ligne de texte » au chapitre 10 alors que le site enseign
 vider » là où le site a 空 *kòng* « temps libre ». Six gloses du roman sont dans ce cas, et
 elles ne valent que dans leur chapitre.
 
-**Relire le roman** : `outils/` n'a pas de script pour ça, mais la console suffit.
+**Relire un roman** : `outils/` n'a pas de script pour ça, mais la console suffit.
 
 ```js
-ROMAN.chapitres.forEach((c) => { const d = dicoChapitre(c);
+const L = LIVRES[0];
+L.data.chapitres.forEach((c) => { const d = dicoChapitre(L, c);
   c.texte.forEach((p) => console.log(c.n, decouper(p.hz, d).map((m) => m.t).join('|'))); });
 ```
 
@@ -410,6 +432,49 @@ phrases. Le parcours est passé de 413 à 439 étapes (456 depuis que les scène
 ouvert s'il n'est pas fini, sinon au premier pas encore lu — et il dit où il mène, ce qui
 n'est pas un détail : un bouton qui annonce « Commencer le chapitre 1 » et ouvre le 9 est
 pire que pas de bouton.
+
+### 《墙上的字》 — *Les mots sur le mur*
+
+**Seize chapitres, 272 phrases, seize matins d'affilée.** Lao He a cinquante-huit ans et ne
+retient plus rien depuis la veille : chaque matin il se réveille sans savoir qui il est et lit
+son mur, où six grandes lignes le lui redisent. *Je m'appelle Lao He. C'est ma maison. J'ai été
+blessé à la tête. Je ne retiens pas hier.* Et la cinquième, qui tient tout le livre :
+**墙上的字都是我写的** — « tous les mots du mur sont de ma main ». Depuis un an, quelqu'un entre
+chez lui dans la journée et écrit sur ce mur. Comme il croit la cinquième ligne, il lit chaque
+nouvelle ligne comme une note de lui-même, et il y répond. Le livre est le journal de cette
+conversation à une voix. Il déterre ce qu'il a fait, le comprend un soir, l'écrit en bas du
+mur — et, au seizième matin, il lit de haut en bas comme toujours et ne descend pas jusque-là.
+
+| partie | chapitres | niveau | où l'on est |
+| --- | --- | --- | --- |
+| Le mur 墙 | 1 à 4 | 1 | les six lignes, et une septième qu'il n'a pas écrite |
+| Les questions 问题 | 5 à 9 | 1 → 2 | l'usine brûlée, tante Wang, le livret sous le lit |
+| Le livret 存折 | 10 à 13 | 2 | les comptes, ce lundi-là, deux écritures sur le mur |
+| Celle qui entre 来的人 | 14 à 16 | 2 | Xiao Mei, ce qu'elle dit, le matin d'après |
+
+**Facile veut dire quelque chose de mesurable.** C'était la consigne : un roman facile. Le
+vérificateur l'a chiffrée. Sur les 272 phrases, le livre ne glose que **68 mots** — contre
+186 pour les 284 phrases de *Plein sud*. Tout le reste est déjà au vocabulaire du site. Le
+premier jet en glosait 172 : le script en a retiré 112 qui ne faisaient que redire ce que le
+site enseigne (dont cinq qui, en plus, arrivaient trop tard) et en a ajouté 8 qui manquaient.
+Deux doublons restent **exprès** : 站
+« être debout » (le site l'enseigne comme « station, arrêt ») et 少 « manquer » (le site dit
+« peu ») — un mot connu dans un sens inhabituel vaut une glose.
+
+Le texte s'y prête : Lao He écrit en phrases courtes parce qu'il écrit pour lui-même, et
+Xiao Mei lui parle en phrases courtes parce qu'il faut qu'il retienne. Au chapitre 15, elle
+redit tout une seconde fois à sa demande — ce qui, pour une lectrice, est une révision.
+
+**Les noms propres sont glosés.** 老何 et 小梅 sont dans les mots du chapitre 1, sinon 何 et 梅
+s'affichent en gris pâle à chaque page. Même chose pour 一样东西 au chapitre 16 : le site
+connaît 一样 « pareil », qui aurait gagné au découpage et donné le mauvais sens dans
+墙上少了一样东西 — « il manque **une chose** au mur ». Une glose de quatre caractères passe
+devant, puisque `decouper()` prend toujours la plus longue.
+
+**Le vérificateur**, repris de celui du roman, refait le découpage de `lire.js` hors du
+navigateur et cherche cinq choses : un caractère qu'aucun mot ne couvre, un mot glosé trop
+tard, une glose qui redit le vocabulaire du site, un mot glosé deux fois, un nombre coupé. Il
+sort à zéro partout, les deux doublons voulus exceptés.
 
 ## À toi de parler
 

@@ -278,65 +278,114 @@ function montrerMot(hz, dico) {
   speak(hz);
 }
 
-/* ============ Le roman ============
-   Vingt-quatre chapitres d'un seul récit. Le lecteur est celui des histoires — découpage en
-   mots, barre du mot touché, tout écouter — mais la page est à lui : les chapitres se lisent
-   dans l'ordre, un signet ramène où l'on s'est arrêté, et le dictionnaire grossit de chapitre
-   en chapitre au lieu de repartir de zéro. */
+/* ============ L'étagère : les romans ============
+   Deux récits entiers, à lire chacun dans l'ordre. Le lecteur est celui des histoires —
+   découpage en mots, barre du mot touché, tout écouter — mais la page est à eux : un signet
+   ramène où l'on s'est arrêté, et le dictionnaire grossit de chapitre en chapitre au lieu de
+   repartir de zéro.
 
-const chapitreDe = (n) => ROMAN.chapitres.find((c) => String(c.n) === String(n));
-const chapLu = (c) => !!(S.roman[c.n] || {}).lu;
+   Chaque livre garde son coin dans S (S.roman / S.romanOu pour le premier, S.mur / S.murOu
+   pour le second) : avancer dans l'un ne touche pas l'autre. Les adresses : #/roman l'étagère,
+   #/roman/mur la table des matières d'un livre, #/roman/mur/7 un chapitre. Et #/roman/7, sans
+   nom de livre, reste le chapitre 7 du premier roman — c'est l'ancienne adresse, celle que le
+   parcours et les anciens signets connaissent. */
+
+const LIVRES = [
+  { id: 'sud', data: ROMAN, cle: 'roman', cleOu: 'romanOu', em: '📕' },
+  { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
+];
+const livreDe = (id) => LIVRES.find((l) => l.id === id);
+const chapitreDe = (L, n) => L.data.chapitres.find((c) => String(c.n) === String(n));
+const chapLu = (L, c) => !!((S[L.cle] || {})[c.n] || {}).lu;
+const lusDe = (L) => L.data.chapitres.filter((c) => chapLu(L, c)).length;
+// Le signet : le dernier chapitre ouvert s'il n'est pas fini, sinon le premier pas encore lu
+function signetDe(L) {
+  const ouvert = chapitreDe(L, S[L.cleOu]);
+  return (ouvert && !chapLu(L, ouvert) && ouvert)
+    || L.data.chapitres.find((c) => !chapLu(L, c))
+    || L.data.chapitres[L.data.chapitres.length - 1];
+}
+// Les niveaux traversés par un livre, du plus facile au plus costaud
+const niveauxDe = (L) => [...new Set(L.data.chapitres.map((c) => c.niveau))].sort();
+function monteeDe(L) {
+  const ns = niveauxDe(L);
+  return ns.length > 1 ? `${NIVEAUX[ns[0]]} → ${NIVEAUX[ns[ns.length - 1]]}` : NIVEAUX[ns[0]];
+}
+
 // Le dictionnaire d'un chapitre : ses mots nouveaux par-dessus, et en fond ceux de tous les
-// chapitres d'avant. Un mot présenté au chapitre 3 reste lisible au chapitre 19.
-const dicoChapitre = (c) => dicoHistoire(
+// chapitres d'avant du même livre. Un mot présenté au chapitre 3 reste lisible au chapitre 19.
+const dicoChapitre = (L, c) => dicoHistoire(
   c.mots,
-  ROMAN.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
+  L.data.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t.concat(x.mots), []),
 );
 
 /* Les chapitres coupés en parties. Un chapitre qu'aucune partie ne couvre n'est pas perdu :
    il finit sous « La suite », pour qu'un chapitre ajouté sans toucher aux bornes se voie. */
-function partiesRoman() {
-  const parts = ROMAN.parties
-    .map(([titre, zh, de, a]) => [titre, zh, ROMAN.chapitres.filter((c) => c.n >= de && c.n <= a)])
+function partiesRoman(L) {
+  const parts = L.data.parties
+    .map(([titre, zh, de, a]) => [titre, zh, L.data.chapitres.filter((c) => c.n >= de && c.n <= a)])
     .filter(([, , cs]) => cs.length);
   const dedans = new Set(parts.reduce((t, [, , cs]) => t.concat(cs.map((c) => c.n)), []));
-  const reste = ROMAN.chapitres.filter((c) => !dedans.has(c.n));
+  const reste = L.data.chapitres.filter((c) => !dedans.has(c.n));
   if (reste.length) parts.push(['La suite', '后面', reste]);
   return parts;
 }
 
-/* ============ La page du roman ============ */
-function listeRoman() {
-  const lus = ROMAN.chapitres.filter(chapLu).length;
-  const total = ROMAN.chapitres.length;
-  const phrases = ROMAN.chapitres.reduce((t, c) => t + c.texte.length, 0);
-  // Le signet : le dernier chapitre ouvert s'il n'est pas fini, sinon le premier pas encore lu
-  const ouvert = chapitreDe(S.romanOu);
-  const signet = (ouvert && !chapLu(ouvert) && ouvert) || ROMAN.chapitres.find((c) => !chapLu(c)) || ROMAN.chapitres[total - 1];
+/* ============ L'étagère ============ */
+function etagereRomans() {
   app.innerHTML = `
-  <h2>Le roman <span lang="zh-CN" class="h2-zh">长篇</span></h2>
-  <p class="sub">Un seul récit, ${total} chapitres, ${phrases} phrases. Il commence au niveau des toutes premières histoires et finit en vrai chinois : les chapitres se lisent dans l’ordre, et chaque mot présenté reste expliqué jusqu’au bout du livre.</p>
+  <h2>Les romans <span lang="zh-CN" class="h2-zh">长篇</span></h2>
+  <p class="sub">Deux récits entiers, à lire chapitre par chapitre. Chacun garde son signet : tu peux en commencer un sans perdre l’autre.</p>
+  ${LIVRES.map((L) => {
+    const total = L.data.chapitres.length;
+    const lus = lusDe(L);
+    const phrases = L.data.chapitres.reduce((t, c) => t + c.texte.length, 0);
+    const signet = signetDe(L);
+    return `<section class="card roman-tete mt">
+      <h3>${L.em} ${esc(L.data.titre)}</h3>
+      <p class="hz moyen" lang="zh-CN">${esc(L.data.zh)}</p>
+      ${PY(L.data.py)}
+      <p class="roman-resume">${esc(L.data.resume)}</p>
+      <p class="sub">${total} chapitres · ${phrases} phrases · ${monteeDe(L)}</p>
+      <p class="sub">${lus} / ${total} chapitre${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} · +8 XP la première fois</p>
+      <div class="jauge"><i style="width:${Math.round((lus / total) * 100)}%"></i></div>
+      <div class="row centre mt">
+        <a class="btn" href="#/roman/${L.id}/${signet.n}">${signet.n === 1 && !lus ? '▶ Commencer le chapitre 1' : `▶ Reprendre au chapitre ${signet.n}`}</a>
+        <a class="btn ghost petit" href="#/roman/${L.id}">Tous les chapitres</a>
+      </div>
+    </section>`;
+  }).join('')}`;
+}
+
+/* ============ La table des matières d'un livre ============ */
+function listeRoman(L) {
+  const lus = lusDe(L);
+  const total = L.data.chapitres.length;
+  const phrases = L.data.chapitres.reduce((t, c) => t + c.texte.length, 0);
+  const signet = signetDe(L);
+  app.innerHTML = `
+  <a class="retour" href="#/roman">← Les romans</a>
+  <h2>${esc(L.data.titre)} <span lang="zh-CN" class="h2-zh">${esc(L.data.zh)}</span></h2>
+  <p class="sub">Un seul récit, ${total} chapitres, ${phrases} phrases. Les chapitres se lisent dans l’ordre, et chaque mot présenté reste expliqué jusqu’au bout du livre.</p>
   <section class="card roman-tete">
-    <h3>${esc(ROMAN.titre)}</h3>
-    <p class="hz moyen" lang="zh-CN">${esc(ROMAN.zh)}</p>
-    ${PY(ROMAN.py)}
-    <p class="roman-resume">${esc(ROMAN.resume)}</p>
-    <p class="sub">${lus} / ${total} chapitre${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} · +8 XP la première fois</p>
+    ${PY(L.data.py)}
+    <p class="roman-resume">${esc(L.data.resume)}</p>
+    <p class="sub">${lus} / ${total} chapitre${lus > 1 ? 's' : ''} lu${lus > 1 ? 's' : ''} · ${monteeDe(L)} · +8 XP la première fois</p>
     <div class="jauge"><i style="width:${Math.round((lus / total) * 100)}%"></i></div>
-    <div class="row centre mt"><a class="btn" href="#/roman/${signet.n}">${signet.n === 1 && !lus ? '▶ Commencer le chapitre 1' : `▶ Reprendre au chapitre ${signet.n}`}</a></div>
+    <div class="row centre mt"><a class="btn" href="#/roman/${L.id}/${signet.n}">${signet.n === 1 && !lus ? '▶ Commencer le chapitre 1' : `▶ Reprendre au chapitre ${signet.n}`}</a></div>
   </section>
-  ${partiesRoman().map(([titre, zh, cs]) => {
-    const faits = cs.filter(chapLu).length;
+  ${partiesRoman(L).map(([titre, zh, cs]) => {
+    const faits = cs.filter((c) => chapLu(L, c)).length;
     return `<h3 class="mt">${esc(titre)} <span lang="zh-CN" class="h2-zh">${esc(zh)}</span></h3>
     <p class="sub">Chapitres ${cs[0].n} à ${cs[cs.length - 1].n} · ${faits} / ${cs.length} lus · ${NIVEAUX[cs[0].niveau]}</p>
     <ol class="ep-liste">
-      ${cs.map((c) => `<li><a class="ep-case${chapLu(c) ? ' lue' : ''}" href="#/roman/${c.n}">
+      ${cs.map((c) => `<li><a class="ep-case${chapLu(L, c) ? ' lue' : ''}" href="#/roman/${L.id}/${c.n}">
         <span class="ep-n">${c.n}</span>
         <span class="hist-txt">
           <b>${esc(c.titre)}</b>
           <span class="hz" lang="zh-CN">${esc(c.zh)}</span> ${PY(c.py)}
           <small>${esc(c.resume)}</small>
-          <small class="hist-meta">${NIVEAUX[c.niveau]} · ${c.texte.length} phrases${chapLu(c) ? ' · ✅ lu' : ''}</small>
+          <small class="hist-meta">${NIVEAUX[c.niveau]} · ${c.texte.length} phrases${chapLu(L, c) ? ' · ✅ lu' : ''}</small>
         </span>
       </a></li>`).join('')}
     </ol>`;
@@ -344,25 +393,26 @@ function listeRoman() {
 }
 
 /* ============ Le lecteur d'un chapitre ============ */
-function chapitreRoman(n) {
-  const c = chapitreDe(n);
-  if (!c) { location.hash = '#/roman'; return; }
-  const dico = dicoChapitre(c);
-  const etat = S.roman[c.n] || (S.roman[c.n] = {});
-  // Le signet suit la lecture : rouvrir le roman ramène ici
-  S.romanOu = c.n; save();
-  const partie = partiesRoman().find(([, , cs]) => cs.includes(c));
-  const avant = chapitreDe(c.n - 1);
-  const apres = chapitreDe(c.n + 1);
-  const vus = ROMAN.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t + x.mots.length, 0);
+function chapitreRoman(L, n) {
+  const c = chapitreDe(L, n);
+  if (!c) { location.hash = `#/roman/${L.id}`; return; }
+  const dico = dicoChapitre(L, c);
+  if (!S[L.cle]) S[L.cle] = {};
+  const etat = S[L.cle][c.n] || (S[L.cle][c.n] = {});
+  // Le signet suit la lecture : rouvrir le livre ramène ici
+  S[L.cleOu] = c.n; save();
+  const partie = partiesRoman(L).find(([, , cs]) => cs.includes(c));
+  const avant = chapitreDe(L, c.n - 1);
+  const apres = chapitreDe(L, c.n + 1);
+  const vus = L.data.chapitres.filter((x) => x.n < c.n).reduce((t, x) => t + x.mots.length, 0);
   app.innerHTML = `
-  <a class="retour" href="#/roman">← Le roman</a>
+  <a class="retour" href="#/roman/${L.id}">← ${esc(L.data.titre)}</a>
   <section class="card hist-tete">
-    <p class="ep-band">📖 ${esc(ROMAN.titre)} · chapitre ${c.n} sur ${ROMAN.chapitres.length}${partie ? ` · ${esc(partie[0])}` : ''}</p>
+    <p class="ep-band">${L.em} ${esc(L.data.titre)} · chapitre ${c.n} sur ${L.data.chapitres.length}${partie ? ` · ${esc(partie[0])}` : ''}</p>
     <h2>${esc(c.titre)}</h2>
     <p class="hz moyen" lang="zh-CN">${esc(c.zh)}</p>
     ${PY(c.py)}
-    <p class="sub">${NIVEAUX[c.niveau]} · ${c.texte.length} phrases · ${c.mots.length} mots nouveaux${vus ? ` · ${vus} déjà présentés` : ''}</p>
+    <p class="sub">${NIVEAUX[c.niveau]} · ${c.texte.length} phrases · ${c.mots.length} mot${c.mots.length > 1 ? 's' : ''} nouveau${c.mots.length > 1 ? 'x' : ''}${vus ? ` · ${vus} déjà présentés` : ''}</p>
     <div class="row centre">
       <button class="btn ghost petit${S.histPy ? ' on' : ''}" id="hPy">拼 Pinyin</button>
       <button class="btn ghost petit${S.histFr ? ' on' : ''}" id="hFr">FR Traduction</button>
@@ -381,14 +431,14 @@ function chapitreRoman(n) {
     </div>`).join('')}
   </section>
 
-  <section class="card mt">
+  ${c.mots.length ? `<section class="card mt">
     <h3>Les mots nouveaux</h3>
     <p class="sub">Ceux de ce chapitre. Les mots des chapitres d’avant restent cliquables dans le texte.</p>
     <div class="dico">
       ${c.mots.map(([hz, py, fr]) => `<button class="dico-case" data-mot="${esc(hz)}">${HZ(hz, '', py)}${PY(py)}<b>${esc(fr)}</b></button>`).join('')}
     </div>
     <div class="row centre mt"><button class="btn ghost petit" id="hCartes">➕ Tous dans mes cartes</button></div>
-  </section>
+  </section>` : ''}
 
   <section class="card mt" id="hQuestion">
     <h3>Tu as bien suivi ?</h3>
@@ -398,8 +448,8 @@ function chapitreRoman(n) {
   </section>
 
   <div class="row centre mt">
-    ${avant ? `<a class="btn ghost petit" href="#/roman/${avant.n}">← Chapitre ${avant.n}</a>` : ''}
-    ${apres ? `<a class="btn petit" href="#/roman/${apres.n}">Chapitre ${apres.n} : ${esc(apres.titre)} →</a>` : '<a class="btn petit" href="#/roman">Fin du roman · retour à la liste</a>'}
+    ${avant ? `<a class="btn ghost petit" href="#/roman/${L.id}/${avant.n}">← Chapitre ${avant.n}</a>` : ''}
+    ${apres ? `<a class="btn petit" href="#/roman/${L.id}/${apres.n}">Chapitre ${apres.n} : ${esc(apres.titre)} →</a>` : `<a class="btn petit" href="#/roman/${L.id}">Fin du roman · retour à la liste</a>`}
   </div>
   ${barreMot()}`;
 
@@ -424,7 +474,7 @@ function chapitreRoman(n) {
   dicoCourant = dico;
 
   $('#hTout').onclick = () => lireTout(c, $('#hTout'));
-  $('#hCartes').onclick = () => {
+  if ($('#hCartes')) $('#hCartes').onclick = () => {
     const neufs = c.mots.filter((m) => !WORDS.some((w) => w.hz === m[0]));
     neufs.forEach(ajouterMesMots);
     toast(neufs.length ? `${neufs.length} mot${neufs.length > 1 ? 's' : ''} ajouté${neufs.length > 1 ? 's' : ''} à tes cartes.` : 'Ils y sont déjà tous.');
@@ -446,9 +496,16 @@ function chapitreRoman(n) {
   }));
 }
 
-// Une seule route pour les deux pages : #/roman la liste, #/roman/7 le chapitre. Le rail n'a
-// donc rien à traduire — la vue s'appelle « roman » dans les deux cas.
-routes.roman = (n) => (n === undefined ? listeRoman() : chapitreRoman(n));
+/* Une seule route pour les trois pages : #/roman l'étagère, #/roman/mur la table des matières,
+   #/roman/mur/7 le chapitre. Le rail n'a donc rien à traduire — la vue s'appelle « roman »
+   dans les trois cas. Le dernier cas, #/roman/7, est l'ancienne adresse : un nombre à la place
+   d'un nom de livre, c'est le premier roman. */
+routes.roman = (a, b) => {
+  if (a === undefined) return etagereRomans();
+  const L = livreDe(a);
+  if (L) return b === undefined ? listeRoman(L) : chapitreRoman(L, b);
+  return chapitreRoman(LIVRES[0], a);
+};
 
 /* ============ Dans la vraie vie : les documents ============
    Même machinerie que les histoires (découpage en mots, barre du mot touché, tout écouter),

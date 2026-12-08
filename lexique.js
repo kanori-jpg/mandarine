@@ -50,7 +50,10 @@ const LEXIQUE = (() => {
     });
   }
   if (typeof ROMAN !== 'undefined') {
-    ROMAN.chapitres.forEach((c) => verser(c.mots, `${ROMAN.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/${c.n}`));
+    ROMAN.chapitres.forEach((c) => verser(c.mots, `${ROMAN.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/sud/${c.n}`));
+  }
+  if (typeof MUR !== 'undefined') {
+    MUR.chapitres.forEach((c) => verser(c.mots, `${MUR.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/mur/${c.n}`));
   }
   if (typeof AVENTURE !== 'undefined') {
     AVENTURE.scenes.forEach((s) => verser(s.mots, `${AVENTURE.titre} · scène ${s.n} — ${s.titre}`, `#/parler/scene/${s.n}`));
