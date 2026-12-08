@@ -215,7 +215,12 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .btn.green { background: var(--green); box-shadow: 0 3px 0 #2a6e4c; }
 .btn.red { background: var(--red); box-shadow: 0 3px 0 #a23a32; }
 .btn.petit { padding: 7px 13px; font-size: .85rem; }
-.btn.gros { font-size: 1.8rem; padding: 14px 32px; }
+/* Le gros haut-parleur doré (cartes « À l'oreille », jeu des tons) : 105 × 71 px.
+   Sa hauteur ne vient pas d'un libellé qui passe à la ligne mais de sa taille,
+   à toutes les largeurs — il lui faut donc sa pastille, que le rayon de 24 px
+   plafonné plus bas lui changeait en tuile. Son libellé est un seul signe, il
+   ne passera jamais à la ligne. */
+.btn.gros { font-size: 1.8rem; padding: 14px 32px; border-radius: 999px; }
 .btn:disabled { opacity: .5; cursor: default; }
 .say { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 7px 14px; font-weight: 800; }
 .say.say-lent { background: var(--gold); color: #2a2208; }
