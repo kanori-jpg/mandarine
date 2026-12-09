@@ -26,7 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Les romans** | Deux récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, du niveau des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre. Dans les deux, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
+| **Les romans** | Trois récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre ; *La pluie de Yiwu* 义乌的雨, 15 chapitres et 293 phrases, une enquête de niveau moyen. Dans les trois, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
 | **À toi de parler** | *Doucement* 慢慢来 : une année à Xi’an en 15 scènes, où l’on choisit ce qu’on dit. Trois répliques par tour, la personne en face répond à celle qu’on prend. Le chinois durcit d’acte en acte pendant que les aides se retirent — pinyin et traduction en septembre, caractères seuls en juin — et l’année se termine sur l’une de quatre fins |
 | **L’enquête** | *Le onzième étage* 十一楼 : un homme tombe du balcon du 1101 un mardi soir. Six habitants parlent trois fois chacun — 18 chapitres, 281 phrases, pas de narrateur et pas de police. **Chaque voix garde son niveau d’un bout à l’autre** : le gardien parle en phrases de six mots, l’avocate du 9ᵉ en phrases de trente. On accuse après le 6, le 12 et le 18, et le chapitre 19 est celui du coupable |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
@@ -53,6 +53,7 @@ contenu.js      leçons, grammaire, expressions, 成语, pages Découvrir
 histoires.js    les 65 histoires, les 7 feuilletons et les mots de tous les jours (contenu seul)
 roman.js        « Plein sud » : ses 4 parties et ses 24 chapitres (contenu seul)
 mur.js          « Les mots sur le mur » : ses 4 parties et ses 16 chapitres (contenu seul)
+pluie.js        « La pluie de Yiwu » : ses 4 parties et ses 15 chapitres (contenu seul)
 aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
 temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
@@ -342,23 +343,30 @@ les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « hui
 
 ## Les romans
 
-Ils sont deux, et `#/roman` est devenu une étagère : la page présente les deux livres côte
-à côte, chacun avec son résumé, sa jauge et son bouton de reprise. `#/roman/sud` et
-`#/roman/mur` donnent la table des matières d’un livre, `#/roman/mur/7` un chapitre. Un
-numéro là où le site attend un nom de livre — `#/roman/7` — reste le chapitre 7 du premier
-roman : c’est l’ancienne adresse, celle que le parcours et les signets d’avant connaissent, et
-elle ne devait pas casser.
+Ils sont trois, et `#/roman` est une étagère : la page présente les livres les uns sous les
+autres, chacun avec son résumé, sa jauge et son bouton de reprise. `#/roman/sud` donne la
+table des matières d’un livre, `#/roman/mur/7` un chapitre. Un numéro là où le site attend un
+nom de livre — `#/roman/7` — reste le chapitre 7 du premier roman : c’est l’ancienne adresse,
+celle que le parcours et les signets d’avant connaissent, et elle ne devait pas casser.
 
 ```js
 const LIVRES = [
   { id: 'sud', data: ROMAN, cle: 'roman', cleOu: 'romanOu', em: '📕' },
   { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
+  { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
 ];
 ```
 
-Chaque livre garde son coin dans `S` : `S.roman` / `S.romanOu` pour l’un, `S.mur` / `S.murOu`
-pour l’autre. Avancer dans l’un ne fait pas avancer l’autre, et on peut laisser un livre au
-chapitre 9 pendant des semaines sans le perdre.
+Ajouter un livre, c’est ajouter une ligne ici et une balise dans `index.html` : l’étagère, les
+jauges, les signets, le compte des chapitres et jusqu’au « Trois récits entiers » du
+chapeau se recalculent seuls. Chaque livre garde son coin dans `S` — `S.roman` / `S.romanOu`,
+`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu` : avancer dans l’un ne fait pas avancer les
+autres, et on peut laisser un livre au chapitre 9 pendant des semaines sans le perdre.
+
+Sur l’étagère, les cartes portent `.roman-dos` en plus de `.roman-tete` : une page de titre
+annonce *le* livre, et trois à la suite, ce sont trois commencements. La classe les ramène à
+ce qu’elles sont là, des entrées de liste — alignées à gauche, résumé coupé à deux lignes.
+Le résumé entier est sur la page du livre, où mènent les deux boutons.
 
 ### 《一路向南》 — *Plein sud*
 
@@ -475,6 +483,60 @@ devant, puisque `decouper()` prend toujours la plus longue.
 navigateur et cherche cinq choses : un caractère qu'aucun mot ne couvre, un mot glosé trop
 tard, une glose qui redit le vocabulaire du site, un mot glosé deux fois, un nombre coupé. Il
 sort à zéro partout, les deux doublons voulus exceptés.
+
+### 《义乌的雨》 — *La pluie de Yiwu*
+
+**Quinze chapitres, 293 phrases, un meurtre.** Yiwu est le plus grand marché de petites
+marchandises du monde : des milliers d’acheteurs étrangers y vivent à l’année, et la langue
+qu’ils ont en commun n’est ni l’anglais ni l’arabe, c’est le chinois. C’est ce qui rend le
+livre possible au niveau moyen — tout le monde, dans cette histoire, parle une langue qui
+n’est pas la sienne, et parle donc simplement. Le décor justifie le niveau au lieu de le
+subir.
+
+Un lundi de juin, Lin Xiaoyu trouve son patron mort dans le bureau qu’elle avait fermé à clé
+le samedi. Il était transitaire : à Yiwu, tout le marché passe par un transitaire, et tout le
+marché lui doit ou lui reproche quelque chose. Dix personnes de huit pays — Ali le Yéménite,
+Fatou la Sénégalaise, Anna la Russe, Moussa le Malien, M. Kim le Coréen, la femme, le neveu,
+le gardien, le patron d’usine, l’inspecteur.
+
+| partie | chapitres | niveau | ce qu’on y cherche |
+| --- | --- | --- | --- |
+| La pluie 雨 | 1 à 4 | 2 | la porte, les clés, l’escalier de derrière |
+| Dix personnes 十个人 | 5 à 8 | 2 → 3 | les alibis, et la page arrachée du carnet |
+| Les vieilles affaires 旧事 | 9 à 12 | 3 | 2019, un conteneur de jouets pour Moscou |
+| Une phrase 一句话 | 13 à 15 | 3 | onze caractères de trop |
+
+**La structure est celle d’une enquête, pas d’une surprise finale.** Chaque chapitre se ferme
+sur la question que Lin Xiaoyu écrit dans son carnet, et le chapitre suivant y répond en en
+ouvrant une autre. Le lecteur a tout ce qu’il faut pour trouver avant elle, et c’est voulu :
+la clé est posée au chapitre 4, où l’inspecteur explique qu’on ne dira jamais quelle était
+l’arme, *parce que seul le meurtrier le sait* ; elle se referme au chapitre 13, sur une phrase
+de onze caractères. Entre les deux, onze chapitres pour l’oublier.
+
+Deux choses ont été posées exprès longtemps à l’avance. La balance de fer sur le bureau paraît
+au chapitre 2, au milieu d’un inventaire de pièce, parce qu’un transitaire pèse ce qu’il
+expédie — onze chapitres avant qu’elle ne compte, et sans que le texte y revienne. Et
+l’escalier de fer du chapitre 3 n’est pas un décor : c’est la raison pour laquelle le gardien
+n’a vu personne, et il faut avoir travaillé dans l’immeuble pour le connaître.
+
+**Le niveau, mesuré.** 160 mots glosés sur 293 phrases, entre *Plein sud* (186 sur 284) et
+*Les mots sur le mur* (68 sur 272) — c’est bien le milieu, et pas par hasard : la charge est
+en tête de livre (15 mots au chapitre 1, 5 au chapitre 15), parce que ce qu’il faut apprendre
+ici, ce sont les gens et le métier. Le premier jet en glosait 210 : le vérificateur a retiré
+66 gloses qui redisaient le vocabulaire du site et en a réclamé 15 qui manquaient.
+
+Sept gloses n’ont pas pu rester telles quelles et ont demandé une réécriture, parce que le
+caractère paraissait **plus tôt dans le livre dans un autre sens** — et la règle du
+dictionnaire cumulatif est qu’un mot se glose à sa première apparition, pas à celle qui
+arrange. 看 *kān* « garder » au chapitre 3 se heurtait au 看 « regarder » du chapitre 1 : le
+gardien est devenu 门卫. 打 « virer de l’argent » au chapitre 6 se heurtait au 打 de 打了110 au
+chapitre 1 : on paie maintenant avec 付. 还 *huán* « rembourser » au chapitre 9 se heurtait au
+还 *hái* du chapitre 1 : Anna rembourse avec 赔. Et 把 classificateur au chapitre 2 se heurtait
+au 把 de la construction, au chapitre 1 : les trois clés se comptent en 个.
+
+Quatre doublons restent **exprès**, là où le site connaît le mot dans un autre sens que
+l’histoire : 倒 « verser » (le site dit « au contraire »), 麻烦 « des ennuis » (le site dit
+« déranger »), 花 « dépenser » (le site dit « fleur »), 少 « manquer » (le site dit « peu »).
 
 ## À toi de parler
 

@@ -293,8 +293,11 @@ function montrerMot(hz, dico) {
 const LIVRES = [
   { id: 'sud', data: ROMAN, cle: 'roman', cleOu: 'romanOu', em: '📕' },
   { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
+  { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
 ];
 const livreDe = (id) => LIVRES.find((l) => l.id === id);
+// Le titre de l'étagère se compte tout seul : ajouter un livre à LIVRES suffit.
+const COMBIEN = { 1: 'Un', 2: 'Deux', 3: 'Trois', 4: 'Quatre', 5: 'Cinq', 6: 'Six', 7: 'Sept', 8: 'Huit' };
 const chapitreDe = (L, n) => L.data.chapitres.find((c) => String(c.n) === String(n));
 const chapLu = (L, c) => !!((S[L.cle] || {})[c.n] || {}).lu;
 const lusDe = (L) => L.data.chapitres.filter((c) => chapLu(L, c)).length;
@@ -335,7 +338,7 @@ function partiesRoman(L) {
 function etagereRomans() {
   app.innerHTML = `
   <h2>Les romans <span lang="zh-CN" class="h2-zh">长篇</span></h2>
-  <p class="sub">Deux récits entiers, à lire chapitre par chapitre. Chacun garde son signet : tu peux en commencer un sans perdre l’autre.</p>
+  <p class="sub">${COMBIEN[LIVRES.length] || LIVRES.length} récits entiers, à lire chapitre par chapitre. Chacun garde son signet : tu peux en commencer un sans perdre les autres.</p>
   ${LIVRES.map((L) => {
     const total = L.data.chapitres.length;
     const lus = lusDe(L);

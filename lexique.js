@@ -55,6 +55,9 @@ const LEXIQUE = (() => {
   if (typeof MUR !== 'undefined') {
     MUR.chapitres.forEach((c) => verser(c.mots, `${MUR.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/mur/${c.n}`));
   }
+  if (typeof PLUIE !== 'undefined') {
+    PLUIE.chapitres.forEach((c) => verser(c.mots, `${PLUIE.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/pluie/${c.n}`));
+  }
   if (typeof AVENTURE !== 'undefined') {
     AVENTURE.scenes.forEach((s) => verser(s.mots, `${AVENTURE.titre} · scène ${s.n} — ${s.titre}`, `#/parler/scene/${s.n}`));
     (AVENTURE.fins || []).forEach((f) => verser(f.mots, `${AVENTURE.titre} · l’une des quatre fins`, '#/parler'));
