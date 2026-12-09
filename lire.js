@@ -341,7 +341,7 @@ function etagereRomans() {
     const lus = lusDe(L);
     const phrases = L.data.chapitres.reduce((t, c) => t + c.texte.length, 0);
     const signet = signetDe(L);
-    return `<section class="card roman-tete mt">
+    return `<section class="card roman-tete roman-dos mt">
       <h3>${L.em} ${esc(L.data.titre)}</h3>
       <p class="hz moyen" lang="zh-CN">${esc(L.data.zh)}</p>
       ${PY(L.data.py)}
