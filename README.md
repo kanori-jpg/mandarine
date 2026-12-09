@@ -368,6 +368,23 @@ annonce *le* livre, et trois à la suite, ce sont trois commencements. La classe
 ce qu’elles sont là, des entrées de liste — alignées à gauche, résumé coupé à deux lignes.
 Le résumé entier est sur la page du livre, où mènent les deux boutons.
 
+**À trois livres, on ne voit pas toute l’étagère d’un coup, et c’est accepté.** Mesuré : en
+375 px, les cartes font 416 px et commencent à 346, 780 et 1214, pour une vue de 812 ; en
+1024 × 768, elles font 349 px et commencent à 184, 551 et 918. Deux dos au-dessus de la ligne
+de flottaison, le troisième en dessous, aux deux largeurs. Ce n’est pas le défaut qu’on a
+corrigé la veille : celui-là était qu’une page de titre centrée *avait l’air finie*, et que
+rien n’annonçait une suite. Une liste dont on voit qu’elle continue, c’est ce que fait toute
+liste du site. Réduire encore coûterait le résumé, et le résumé est ce avec quoi on choisit
+un livre.
+
+Le point de bascule sera le nombre, pas la hauteur. **À partir de quatre livres**, l’étagère
+passerait en deux colonnes au-dessus de 900 px — `grid-template-columns: repeat(auto-fit,
+minmax(380px, 1fr))` sur un conteneur autour des cartes, que `etagereRomans()` n’a pas encore
+puisqu’à trois il ne sert à rien. Les cartes font 881 px de large dans une vue de 1024 : la
+place pour deux colonnes y est largement. Celui qui ajoutera le quatrième livre a donc deux
+choses à faire, pas une — la ligne dans `LIVRES`, et prévenir que le conteneur est devenu
+nécessaire.
+
 ### 《一路向南》 — *Plein sud*
 
 **《一路向南》 — *Plein sud*.** Vingt-quatre chapitres, 284 phrases, un seul récit. Février :
