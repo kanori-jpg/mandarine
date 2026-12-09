@@ -1358,3 +1358,29 @@ html[data-nuit="oui"] {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   overflow: hidden;
 }
+
+/* ============ L'étagère des romans ============ */
+/* Une page de titre annonce *le* livre : il n'y en a qu'une. Depuis qu'il y a
+   deux romans, #/roman en empile deux à la suite, et deux pages de titre, ce
+   sont deux commencements, pas une étagère. Sur un téléphone le second livre
+   tombait entièrement sous la ligne de flottaison : on faisait défiler une
+   carte complète, boutons compris, avant d'apprendre qu'il y en avait un
+   autre — sur une page qui s'appelle « Les romans ».
+   Sur l'étagère, les cartes redeviennent des entrées de liste : alignées à
+   gauche, résumé ramené à deux lignes, titre et han d'un cran plus bas. 536 →
+   415 px en 375, et le dos du second livre repasse au-dessus de la ligne.
+   Rien n'est perdu : le résumé entier est sur la page du livre, où mènent les
+   deux boutons de la carte, et c'est là que la page de titre reste entière.
+   La classe est posée par etagereRomans() dans lire.js : si elle disparaît du
+   HTML, ce bloc ne sert plus à rien et peut partir avec elle. */
+.roman-dos { text-align: left; padding: 22px 20px; }
+.roman-dos h3 { font-size: 1.35rem; }
+.roman-dos .hz.moyen { font-size: 1.35rem; }
+.roman-dos .roman-resume {
+  margin-inline: 0; max-width: none;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.roman-dos .roman-resume::before { display: none; }
+.roman-dos .jauge { margin-inline: 0; max-width: none; }
+.roman-dos .row.centre { justify-content: flex-start; }
