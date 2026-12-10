@@ -489,6 +489,15 @@ nouveau venu rend 421 et non 419 — deux pixels d’écart avec les chiffres ci
 autre jour dans un autre volet. C’est l’ordre de grandeur qui tient, pas le dernier chiffre :
 raison de plus pour que le seuil reste une règle.
 
+**Une mesure comme celle-là se paie, et il faut le savoir avant de la prendre.** Pour voir les
+quatre cases du tableau il faut deux états de signet, donc il faut toucher à `S`. Sauver
+`localStorage` avant et le réécrire après **ne suffit pas** : le site enregistre `S` tout seul
+au fil des rendus, et une sauvegarde automatique passée après la restauration la recouvre sans
+rien dire. C'est arrivé ici, et la progression du profil servant aux essais a été perdue — pas
+celle du navigateur de tous les jours, qui est un autre profil, mais perdue quand même. La
+seule façon sûre est de mesurer dans un profil vide, ou de ne pas écrire dans `S` du tout :
+`monteeDe()` et les libellés de boutons se calculent à froid, sans rendre la page.
+
 **Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
 boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
 marges hors de `main` — et un avant-après où l’avant vient d’un ruban et l’après de l’autre ne
