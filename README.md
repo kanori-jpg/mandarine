@@ -531,7 +531,11 @@ et rien ne relie les deux : c’est l’architecture qui le garantit, pas la cha
 **Et regarder un état peut l’abîmer, mais pas partout.** Vérifié en interceptant
 `Storage.prototype.setItem` pour *refuser* l’écriture au lieu de la subir, puis en se
 promenant : `#/`, `#/roman`, la table des matières d’un livre, `#/lecons`, `#/progres` —
-**zéro écriture**. Une seule tentative sur tout le parcours, et elle vient de `lire.js:410` :
+**zéro écriture**. Et ce zéro n'est pas un coup de chance de parcours : `verifierBadges()`,
+l'autre écrivain possible, a vingt et un points d'appel dans le site et **pas un seul sur le
+rendu d'une page** — tous sont derrière une action accomplie, une réponse juste, une série
+finie, un record battu. Il n'existait aucun chemin pour écrire. Une seule tentative sur tout
+le parcours, donc, et elle vient de `lire.js:410` :
 ouvrir un chapitre pose le signet. Donc aller voir une étagère ne coûte rien, **ouvrir un
 chapitre pour vérifier qu’il s’affiche bien, si**. Les quinze chapitres de 《偏差》 parcourus
 pour la recette sont comptés comme lus dans le profil `localhost` du volet, et c’est pour ça
