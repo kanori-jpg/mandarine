@@ -394,19 +394,35 @@ deux colonnes.** `etagereRomans()` enveloppe les cartes dans un `<div class="eta
 **Ce n’est pas « au-dessus de 900 px », c’est « quand la place y est »** — la formulation que
 ce paragraphe donnait d’abord était fausse. `auto-fit` ne regarde pas la largeur de l’écran
 mais celle du conteneur, donc la bascule suit le rayon et non une taille d’appareil devinée ;
-en pratique elle tombe vers 920 px de fenêtre, et aucune media query n’est écrite. Mesuré à
-quatre livres : en 1024 × 768, deux colonnes de 431 px et deux rangées, la page de 1850 à
-1200 px environ ; en 768, une colonne de 729 px, puisqu’il en faudrait 778 pour deux ; en
-375, une colonne de 351 px et les dos à 346, 780, 1214 et 1648 — au pixel près la mise en
-page d’avant la grille.
+en pratique elle tombe vers 920 px de fenêtre, et aucune media query n’est écrite. En 768, une
+colonne de 729 px, puisqu’il en faudrait 778 pour deux ; en 375, une colonne de 351 px et les
+dos à 346, 780, 1214 et 1648 — au pixel près la mise en page d’avant la grille.
 
-« Environ », parce que la hauteur exacte n’est pas une constante et qu’il vaut mieux le dire
-que donner un chiffre faussement précis. Les cartes grandissent déjà en deux colonnes — 393 px
-de haut au lieu de 349, les titres et les résumés prenant une ligne de plus à 431 px de large
-— et surtout **une rangée de grille prend la hauteur de sa carte la plus haute**, donc la page
-suit l’avancement du lecteur : un livre commencé n’affiche qu’un bouton, un livre jamais
-ouvert en affiche deux qui passent à la ligne, et la rangée gagne 26 px. Mesuré 1204 px sur
-un profil où deux livres sont entamés, 1229 px sur un profil neuf.
+**Ce que la grille fait gagner en 1024 × 768, mesuré proprement :** même page, même ruban
+(`document.body.scrollHeight`), la grille allumée puis éteinte à la main, sur deux profils.
+
+| | une colonne | la grille | gain |
+| --- | --- | --- | --- |
+| aucun livre commencé | 1796 px | 1229 px | 567 px |
+| les quatre entamés | 1796 px | 1141 px | 655 px |
+
+Trois choses à lire là-dedans, et aucune n’était évidente avant de les mesurer. **En une
+colonne la hauteur ne dépend pas du lecteur** : 1796 px dans les deux cas, les quatre dos à
+349 px. **En deux colonnes elle en dépend**, de 88 px. Et **le gain n’est donc pas un
+nombre**, c’est une fourchette de 567 à 655 px.
+
+La cause tient à une seule ligne de la carte. Un livre jamais ouvert montre deux boutons
+(« Commencer le chapitre 1 » et « Tous les chapitres »), un livre entamé n’en montre qu’un.
+À 881 px de large les deux tiennent sur une ligne de toute façon, donc le dos fait 349 px quel
+que soit l’avancement ; à 431 px ils passent à la ligne, et le dos monte à 375 ou 419 px selon
+la longueur du titre. Comme **une rangée de grille prend la hauteur de sa carte la plus
+haute**, un seul livre non commencé suffit à faire grandir toute sa rangée.
+
+**Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
+boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
+marges hors de `main` — et un avant-après où l’avant vient d’un ruban et l’après de l’autre ne
+vaut rien, même quand les deux mesures sont justes séparément. Les chiffres de ce tableau sont
+tous `body.scrollHeight`, pris dans la même minute sur la même page en ligne.
 
 Les deux finesses de la règle valent d’être dites, parce que l’une et l’autre viennent d’un
 défaut mesuré, pas d’une précaution de principe. **`min(380px, 100%)` et non `380px`** : sous
