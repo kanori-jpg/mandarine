@@ -26,7 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Les romans** | Quatre récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre ; *La pluie de Yiwu* 义乌的雨, 15 chapitres et 293 phrases, une enquête de niveau moyen ; *Vingt jours* 二十天, 20 chapitres et 417 phrases, un compte à rebours dans un marché de Shenzhen. Dans les quatre, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
+| **Les romans** | Cinq récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre ; *La pluie de Yiwu* 义乌的雨, 15 chapitres et 293 phrases, une enquête de niveau moyen ; *Vingt jours* 二十天, 20 chapitres et 417 phrases, un compte à rebours dans un marché de Shenzhen ; *L’écart* 偏差, 15 chapitres et 315 phrases, le plus difficile, dans le Chongqing d’une quinzaine d’années. Dans les cinq, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
 | **À toi de parler** | *Doucement* 慢慢来 : une année à Xi’an en 15 scènes, où l’on choisit ce qu’on dit. Trois répliques par tour, la personne en face répond à celle qu’on prend. Le chinois durcit d’acte en acte pendant que les aides se retirent — pinyin et traduction en septembre, caractères seuls en juin — et l’année se termine sur l’une de quatre fins |
 | **L’enquête** | *Le onzième étage* 十一楼 : un homme tombe du balcon du 1101 un mardi soir. Six habitants parlent trois fois chacun — 18 chapitres, 281 phrases, pas de narrateur et pas de police. **Chaque voix garde son niveau d’un bout à l’autre** : le gardien parle en phrases de six mots, l’avocate du 9ᵉ en phrases de trente. On accuse après le 6, le 12 et le 18, et le chapitre 19 est celui du coupable |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
@@ -55,6 +55,7 @@ roman.js        « Plein sud » : ses 4 parties et ses 24 chapitres (contenu seu
 mur.js          « Les mots sur le mur » : ses 4 parties et ses 16 chapitres (contenu seul)
 pluie.js        « La pluie de Yiwu » : ses 4 parties et ses 15 chapitres (contenu seul)
 jours.js        « Vingt jours » : ses 4 parties et ses 20 chapitres (contenu seul)
+ecart.js        « L’écart » : ses 4 parties et ses 15 chapitres (contenu seul)
 aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
 temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
@@ -344,7 +345,7 @@ les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « hui
 
 ## Les romans
 
-Ils sont quatre, et `#/roman` est une étagère : la page présente les livres les uns sous les
+Ils sont cinq, et `#/roman` est une étagère : la page présente les livres les uns sous les
 autres, chacun avec son résumé, sa jauge et son bouton de reprise. `#/roman/sud` donne la
 table des matières d’un livre, `#/roman/mur/7` un chapitre. Un numéro là où le site attend un
 nom de livre — `#/roman/7` — reste le chapitre 7 du premier roman : c’est l’ancienne adresse,
@@ -356,13 +357,14 @@ const LIVRES = [
   { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
   { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
   { id: 'jours', data: JOURS, cle: 'jours', cleOu: 'joursOu', em: '📙' },
+  { id: 'ecart', data: ECART, cle: 'ecart', cleOu: 'ecartOu', em: '📓' },
 ];
 ```
 
 Ajouter un livre, c’est ajouter une ligne ici et une balise dans `index.html` : l’étagère, les
-jauges, les signets, le compte des chapitres et jusqu’au « Quatre récits entiers » du
+jauges, les signets, le compte des chapitres et jusqu’au « Cinq récits entiers » du
 chapeau se recalculent seuls. Chaque livre garde son coin dans `S` — `S.roman` / `S.romanOu`,
-`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu`, `S.jours` / `S.joursOu` : avancer dans l’un ne fait pas avancer les
+`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu`, `S.jours` / `S.joursOu`, `S.ecart` / `S.ecartOu` : avancer dans l’un ne fait pas avancer les
 autres, et on peut laisser un livre au chapitre 9 pendant des semaines sans le perdre.
 
 Sur l’étagère, les cartes portent `.roman-dos` en plus de `.roman-tete` : une page de titre
@@ -452,12 +454,12 @@ pas la même chose :
 | 📘 La pluie de Yiwu | 393 | 393 |
 | 📙 Vingt jours | 393 | 393 |
 
-Une seule carte fait 419, et c’est toujours la même. Les quatre dos sont identiques au pixel
+Une seule carte faisait 419, et c’était toujours la même. Les dos sont identiques au pixel
 près partout ailleurs : `26 + 29 + 22 + 53 + 26 + 10 + …`. Chez *Plein sud*, la ligne
 « 24 chapitres · 284 phrases · **Débutant → Du vrai chinois** » fait 51 px au lieu de 26,
-parce que sa montée de niveau est la plus longue des quatre et passe à la ligne. Ce n’est donc
-ni le titre ni le nombre de chapitres : c’est `monteeDe()`, et un futur livre qui traverserait
-les quatre niveaux ferait pareil.
+parce que sa montée de niveau passait à la ligne. Ce n’est donc ni le titre ni le nombre de
+chapitres : c’est `monteeDe()`, et un futur livre qui traverserait beaucoup de niveaux ferait
+pareil.
 
 **Un dos a donc deux lignes qui peuvent doubler, et elles sont indépendantes** — la montée de
 niveau et la rangée de boutons. Mesurées en `align-items: start` sur les quatre livres et deux
@@ -475,9 +477,17 @@ plus **haute** des quatre, et sur un lecteur arrivé au chapitre 7 c’est la pl
 Le même livre, les deux extrêmes, selon où en est celui qui regarde.
 
 **Le seuil futur n’est donc pas « 419 », c’est « les deux retours à la ligne en même temps »**,
-dont 419 px est la valeur d’aujourd’hui — à recalculer, pas à recopier. Il suffirait qu’un
-libellé de `monteeDe()` s’allonge, ou qu’un titre finisse par passer à la ligne lui aussi,
-pour qu’un nombre figé ici redevienne faux sans prévenir. La règle, non.
+dont 419 px était la valeur du jour — à recalculer, pas à recopier. Il suffirait qu’un libellé
+de `monteeDe()` s’allonge, ou qu’un titre finisse par passer à la ligne lui aussi, pour qu’un
+nombre figé ici redevienne faux sans prévenir. La règle, non.
+
+**Et elle a servi au livre suivant.** 《偏差》 va de *Plus costaud* à *Du vrai chinois*, un
+libellé plus long encore que celui de *Plein sud* : sa ligne de méta double, sa rangée de
+boutons double aussi tant qu’il n’est pas entamé, et il occupe désormais seul la case haute
+du tableau. Ce n’est plus *Plein sud* le dos le plus haut de l’étagère. Mesuré à 1024 px, le
+nouveau venu rend 421 et non 419 — deux pixels d’écart avec les chiffres ci-dessus, pris un
+autre jour dans un autre volet. C’est l’ordre de grandeur qui tient, pas le dernier chiffre :
+raison de plus pour que le seuil reste une règle.
 
 **Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
 boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
@@ -704,6 +714,50 @@ n’apprend pas dans un manuel et qu’on lit dans la presse chinoise tous les j
 Deux phrases préparent la fin, et elles sont volontairement discrètes : une au chapitre 11,
 une au chapitre 18. Qui les a lues voit venir le chapitre 20 ; qui ne les a pas lues ne se
 sent pas trompé. C’était la contrainte : surprendre sans tricher.
+
+### 《偏差》 — *L’écart*
+
+**《偏差》 — *L’écart*.** Quinze chapitres, 315 phrases, 213 gloses, niveau 3 jusqu’au chapitre
+7 puis 4 : c’est le livre le plus difficile de l’étagère, et le seul avec *Plein sud* à finir
+en *Du vrai chinois*. Chongqing, dans une quinzaine d’années. La ville possède un jumeau
+numérique — 数字孪生, un modèle vivant qui la copie rue par rue, nourri par quatre millions de
+capteurs. He Wei, vingt-six ans, travaille de nuit à corriger les endroits où le modèle et la
+ville ne disent pas la même chose. Ces endroits s’appellent des écarts. Un arbre qui n’existe
+plus et que le modèle fait reverdir chaque printemps. Un étage brûlé il y a dix ans et jamais
+reconstruit. De l’eau qui coule tous les soirs à dix-neuf heures quarante dans un appartement
+démoli il y a douze ans.
+
+C’est le seul roman du site qui ne se passe pas aujourd’hui, et Chongqing n’est pas un décor
+choisi au hasard : c’est la ville la plus difficile à cartographier de Chine, des routes sur
+des toits, un métro qui traverse un immeuble, un fleuve en bas et un autre à côté. Une ville
+qu’un modèle n’arrive pas à tenir.
+
+| partie | chapitres | ce qui se joue |
+| --- | --- | --- |
+| Les écarts · 偏差 | 1-4 | le métier, l’arbre, l’étage en trop, et un secteur rasé qui tient encore debout dans les données |
+| Quelqu’un · 有个人 | 5-8 | une habitante dont tout le monde a un peu l’air, et personne jusqu’au bout |
+| Deux mille quatre cents · 两千四百 | 9-12 | pourquoi un modèle ne sait pas dire « je ne sais pas » |
+| Le onze avril · 四月十一号 | 13-15 | un seul jour de l’année qui refuse de se laisser moyenner |
+
+Son moteur n’est ni une enquête ni une horloge — c’est **une question qui change trois fois de
+nature**. On croit chercher une erreur, puis quelqu’un, puis on découvre au chapitre 11 que la
+question n’était pas la bonne, et le livre la repose autrement. Rien de ce qu’on trouve au
+bout n’est mort.
+
+Le vocabulaire est celui des données, qu’on lit partout dans la presse chinoise et dans aucun
+manuel : `模型` un modèle, `数据` des données, `传感器` un capteur, `偏差` un écart, `生成`
+générer, `删除` supprimer, `审计` un audit, `中位数` la médiane, `坐标` des coordonnées,
+`空白` un blanc. À côté, celui d’une ville qu’on défait : `拆迁` la démolition et le
+relogement, `推平` raser, `搬迁名单` la liste de relogement, `住户` un foyer. Les deux
+registres se parlent — c’est tout le sujet du livre.
+
+Deux pièges du dictionnaire cumulatif s’y sont présentés et sont réglés dans le fichier
+plutôt que contournés à la lecture. `分` vaut « minute » au chapitre 1 et « distinguer » au
+15 : la glose du chapitre 1 porte les deux sens, puisque c’est elle qui vaut jusqu’au bout.
+`落` de même, `luò` « tomber » au chapitre 10 et `là` « manquer » au 15. Et deux phrases ont
+été réécrites parce que le découpage les cassait : `最后悔` se coupait en `最后` + `悔`, et
+`系统自己会清` demandait un `清` « nettoyer » que le site ne connaît qu’en « clair, net » —
+c’est devenu `清理`.
 
 ## À toi de parler
 

@@ -61,6 +61,9 @@ const LEXIQUE = (() => {
   if (typeof JOURS !== 'undefined') {
     JOURS.chapitres.forEach((c) => verser(c.mots, `${JOURS.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/jours/${c.n}`));
   }
+  if (typeof ECART !== 'undefined') {
+    ECART.chapitres.forEach((c) => verser(c.mots, `${ECART.titre} · chapitre ${c.n} — ${c.titre}`, `#/roman/ecart/${c.n}`));
+  }
   if (typeof AVENTURE !== 'undefined') {
     AVENTURE.scenes.forEach((s) => verser(s.mots, `${AVENTURE.titre} · scène ${s.n} — ${s.titre}`, `#/parler/scene/${s.n}`));
     (AVENTURE.fins || []).forEach((f) => verser(f.mots, `${AVENTURE.titre} · l’une des quatre fins`, '#/parler'));

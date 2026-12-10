@@ -295,6 +295,7 @@ const LIVRES = [
   { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
   { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
   { id: 'jours', data: JOURS, cle: 'jours', cleOu: 'joursOu', em: '📙' },
+  { id: 'ecart', data: ECART, cle: 'ecart', cleOu: 'ecartOu', em: '📓' },
 ];
 const livreDe = (id) => LIVRES.find((l) => l.id === id);
 // Le titre de l'étagère se compte tout seul : ajouter un livre à LIVRES suffit.
