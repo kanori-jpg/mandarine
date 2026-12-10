@@ -396,10 +396,17 @@ ce paragraphe donnait d’abord était fausse. `auto-fit` ne regarde pas la larg
 mais celle du conteneur, donc la bascule suit le rayon et non une taille d’appareil devinée ;
 en pratique elle tombe vers 920 px de fenêtre, et aucune media query n’est écrite. Mesuré à
 quatre livres : en 1024 × 768, deux colonnes de 431 px et deux rangées, la page de 1850 à
-1204 px ; en 768, une colonne de 729 px, puisqu’il en faudrait 778 pour deux ; en 375, une
-colonne de 351 px et les dos à 346, 780, 1214 et 1648 — au pixel près la mise en page d’avant
-la grille. Les cartes grandissent un peu en deux colonnes (393 px de haut au lieu de 349),
-parce qu’à 431 px de large les titres et les résumés prennent une ligne de plus.
+1200 px environ ; en 768, une colonne de 729 px, puisqu’il en faudrait 778 pour deux ; en
+375, une colonne de 351 px et les dos à 346, 780, 1214 et 1648 — au pixel près la mise en
+page d’avant la grille.
+
+« Environ », parce que la hauteur exacte n’est pas une constante et qu’il vaut mieux le dire
+que donner un chiffre faussement précis. Les cartes grandissent déjà en deux colonnes — 393 px
+de haut au lieu de 349, les titres et les résumés prenant une ligne de plus à 431 px de large
+— et surtout **une rangée de grille prend la hauteur de sa carte la plus haute**, donc la page
+suit l’avancement du lecteur : un livre commencé n’affiche qu’un bouton, un livre jamais
+ouvert en affiche deux qui passent à la ligne, et la rangée gagne 26 px. Mesuré 1204 px sur
+un profil où deux livres sont entamés, 1229 px sur un profil neuf.
 
 Les deux finesses de la règle valent d’être dites, parce que l’une et l’autre viennent d’un
 défaut mesuré, pas d’une précaution de principe. **`min(380px, 100%)` et non `380px`** : sous
