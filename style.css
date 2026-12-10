@@ -1384,3 +1384,21 @@ html[data-nuit="oui"] {
 .roman-dos .roman-resume::before { display: none; }
 .roman-dos .jauge { margin-inline: 0; max-width: none; }
 .roman-dos .row.centre { justify-content: flex-start; }
+
+/* Le rayon, à partir de quatre livres. En une colonne, le quatrième poussait la
+   page à 1850 px : on ne déroule plus une liste, on cherche. auto-fit donne deux
+   colonnes dès que le conteneur peut tenir deux fois 380 px — vers 920 px de
+   fenêtre — et une seule en dessous, sans qu'on ait à fixer la bascule à la main :
+   c'est la largeur disponible qui décide, pas une largeur d'écran devinée.
+   Le gap remplace le .mt des cartes, qui ferait double emploi entre les rangées
+   et ajouterait une marge en trop au-dessus de la première. Il n'est neutralisé
+   que sur les enfants directs : chaque carte porte aussi un .row.centre.mt à
+   l'intérieur, et celui-là doit rester. */
+.etagere {
+  display: grid; gap: 18px; margin-top: 18px;
+  /* min(380px, 100%) et non 380px : sous 380 px de conteneur, auto-fit crée
+     quand même une piste de 380 et la carte déborde — mesuré à 29 px de trop
+     sur un téléphone, la carte finissait à un pixel du bord de l'écran. */
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+.etagere > .mt { margin-top: 0; }
