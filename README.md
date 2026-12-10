@@ -401,15 +401,19 @@ dos à 346, 780, 1214 et 1648 — au pixel près la mise en page d’avant la gr
 **Ce que la grille fait gagner en 1024 × 768, mesuré proprement :** même page, même ruban
 (`document.body.scrollHeight`), la grille allumée puis éteinte à la main, sur deux profils.
 
-| | une colonne | la grille | gain |
+| état du lecteur | une colonne | la grille | gain |
 | --- | --- | --- | --- |
 | aucun livre commencé | 1796 px | 1229 px | 567 px |
-| les quatre entamés | 1796 px | 1141 px | 655 px |
+| les quatre signets entre les chapitres 2 et 9 | 1796 px | 1141 px | 655 px |
+| les quatre signets au chapitre 10 ou au-delà | 1796 px | 1229 px | 567 px |
 
 Trois choses à lire là-dedans, et aucune n’était évidente avant de les mesurer. **En une
-colonne la hauteur ne dépend pas du lecteur** : 1796 px dans les deux cas, les quatre dos à
-349 px. **En deux colonnes elle en dépend**, de 88 px. Et **le gain n’est donc pas un
-nombre**, c’est une fourchette de 567 à 655 px.
+colonne la hauteur ne dépend pas du lecteur** : 1796 px dans les trois cas, les quatre dos à
+349 px. **En deux colonnes elle en dépend**, de 88 px. Et surtout, **ce n’est pas « neuf
+contre avancé »** : la page courte est une fenêtre qui s’ouvre au deuxième chapitre et se
+referme au dixième, mesurée à 1141 px sur un signet 3 comme sur un signet 9, et de retour à
+1229 px sur un signet 10 comme sur un signet 12. Le gain est donc 567 px la plupart du temps,
+et 655 px pendant huit chapitres.
 
 La cause tient à une seule ligne de la carte, et elle est plus fine qu’il n’y paraît. Les
 deux boutons sont toujours là — `lire.js` pose « Tous les chapitres » sans condition à côté du
