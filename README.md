@@ -516,9 +516,27 @@ l’incident.** Le volet du programme garde un état par origine : `localhost:80
 `kanori-jpg.github.io` de l’autre, sans rapport entre eux. La mesure fautive tournait sur
 l’origine GitHub Pages, c’est donc celle-là qui a été écrasée ; `localhost` n’a rien eu et
 porte toujours ses 372 XP. Les deux premières versions de cette page disaient le contraire,
-chacune dans un sens différent. Avant d’annoncer une perte, **il faut lire `location.origin`
-en même temps que `localStorage`** — ce sont deux questions, pas une. Et ni l’une ni l’autre
-de ces origines n’est le navigateur de tous les jours, qui est encore un autre profil. La
+chacune dans un sens différent.
+
+**Il y a trois questions sous une perte de données, et nous n’en avions lu qu’une :** quel
+navigateur, quelle origine, quel contenu. La troisième est la seule qu’on pense à regarder,
+et c’est la première qui décide si la perte touche la lectrice ou seulement les outils. Ici
+elle se tranche dans le code, pas à l’usage : `save()` est un `localStorage.setItem` et rien
+d’autre (`app.js:99`), et le seul `fetch` sortant de tout le site est celui des sons signalés
+(`signaler.js:41`, vers `api/signalements`) — les autres sont ceux du service worker, qui ne
+va chercher que les fichiers du site. **Donc `S` ne quitte jamais le navigateur où il est
+né.** Le navigateur de tous les jours, sur l’ordinateur comme sur le téléphone, garde le sien
+et rien ne relie les deux : c’est l’architecture qui le garantit, pas la chance.
+
+**Et regarder un état peut l’abîmer, mais pas partout.** Vérifié en interceptant
+`Storage.prototype.setItem` pour *refuser* l’écriture au lieu de la subir, puis en se
+promenant : `#/`, `#/roman`, la table des matières d’un livre, `#/lecons`, `#/progres` —
+**zéro écriture**. Une seule tentative sur tout le parcours, et elle vient de `lire.js:410` :
+ouvrir un chapitre pose le signet. Donc aller voir une étagère ne coûte rien, **ouvrir un
+chapitre pour vérifier qu’il s’affiche bien, si**. Les quinze chapitres de 《偏差》 parcourus
+pour la recette sont comptés comme lus dans le profil `localhost` du volet, et c’est pour ça
+qu’il affiche `ecart:15`. Le garde ci-dessus est la bonne façon d’inspecter : il rend
+l’inspection inoffensive par construction, au lieu de l’espérer. La
 seule façon sûre est de mesurer dans un profil vide, ou de ne pas écrire dans `S` du tout :
 `monteeDe()` et les libellés de boutons se calculent à froid, sans rendre la page.
 
