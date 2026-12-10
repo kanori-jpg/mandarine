@@ -379,16 +379,42 @@ rien n’annonçait une suite. Une liste dont on voit qu’elle continue, c’es
 liste du site. Réduire encore coûterait le résumé, et le résumé est ce avec quoi on choisit
 un livre.
 
-**Le quatrième livre est arrivé, donc le point de bascule est passé.** Le conteneur prévu
-existe : `etagereRomans()` enveloppe désormais les cartes dans un `<div class="etagere">`.
-Il ne change rien à une colonne — un `div` sans style est transparent — et il donne au style
-de quoi mettre les dos en deux colonnes au-dessus de 900 px, avec
-`grid-template-columns: repeat(auto-fit, minmax(380px, 1fr))`. Les cartes faisaient 881 px de
-large dans une vue de 1024 : la place pour deux colonnes y était largement.
+**Le quatrième livre est arrivé, donc le point de bascule est passé, et le rayon est en
+deux colonnes.** `etagereRomans()` enveloppe les cartes dans un `<div class="etagere">`, et
+`style.css` en fait une grille :
 
-Ce que la version précédente de ce paragraphe demandait est donc fait, et la règle qu’elle
-posait tient toujours pour la suite : ajouter un livre, c’est une ligne dans `LIVRES`, une
-balise dans `index.html`, et un mot à qui tient le style quand la forme de l’étagère change.
+```css
+.etagere {
+  display: grid; gap: 18px; margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+.etagere > .mt { margin-top: 0; }
+```
+
+**Ce n’est pas « au-dessus de 900 px », c’est « quand la place y est »** — la formulation que
+ce paragraphe donnait d’abord était fausse. `auto-fit` ne regarde pas la largeur de l’écran
+mais celle du conteneur, donc la bascule suit le rayon et non une taille d’appareil devinée ;
+en pratique elle tombe vers 920 px de fenêtre, et aucune media query n’est écrite. Mesuré à
+quatre livres : en 1024 × 768, deux colonnes de 431 px et deux rangées, la page de 1850 à
+1204 px ; en 768, une colonne de 729 px, puisqu’il en faudrait 778 pour deux ; en 375, une
+colonne de 351 px et les dos à 346, 780, 1214 et 1648 — au pixel près la mise en page d’avant
+la grille. Les cartes grandissent un peu en deux colonnes (393 px de haut au lieu de 349),
+parce qu’à 431 px de large les titres et les résumés prennent une ligne de plus.
+
+Les deux finesses de la règle valent d’être dites, parce que l’une et l’autre viennent d’un
+défaut mesuré, pas d’une précaution de principe. **`min(380px, 100%)` et non `380px`** : sous
+380 px de conteneur, `auto-fit` crée quand même une piste de 380 et la carte dépasse — 29 px
+de trop sur un téléphone, le bord droit à un pixel de celui de l’écran, et
+`scrollWidth > innerWidth` répondait quand même `false`, donc le contrôle habituel ne voyait
+rien. **`.etagere > .mt` et non `.etagere .mt`** : la marge haute des cartes fait double
+emploi avec le `gap`, mais chaque carte contient aussi un `.row.centre.mt`, et le sélecteur
+descendant l’aurait écrasé — les boutons seraient remontés contre la jauge.
+
+La règle posée par la version précédente de ce paragraphe tient toujours : ajouter un livre,
+c’est une ligne dans `LIVRES`, une balise dans `index.html`, et un mot à qui tient le style
+quand la forme de l’étagère change. Le point de bascule suivant, en revanche, ne sera plus le
+nombre de livres : la grille absorbe le cinquième et le sixième sans rien changer. Ce sera la
+hauteur des rangées, le jour où deux rangées de dos ne tiendront plus à l’écran.
 
 ### 《一路向南》 — *Plein sud*
 
