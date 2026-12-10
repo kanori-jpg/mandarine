@@ -411,12 +411,28 @@ colonne la hauteur ne dépend pas du lecteur** : 1796 px dans les deux cas, les 
 349 px. **En deux colonnes elle en dépend**, de 88 px. Et **le gain n’est donc pas un
 nombre**, c’est une fourchette de 567 à 655 px.
 
-La cause tient à une seule ligne de la carte. Un livre jamais ouvert montre deux boutons
-(« Commencer le chapitre 1 » et « Tous les chapitres »), un livre entamé n’en montre qu’un.
-À 881 px de large les deux tiennent sur une ligne de toute façon, donc le dos fait 349 px quel
-que soit l’avancement ; à 431 px ils passent à la ligne, et le dos monte à 375 ou 419 px selon
-la longueur du titre. Comme **une rangée de grille prend la hauteur de sa carte la plus
-haute**, un seul livre non commencé suffit à faire grandir toute sa rangée.
+La cause tient à une seule ligne de la carte, et elle est plus fine qu’il n’y paraît. Les
+deux boutons sont toujours là — `lire.js` pose « Tous les chapitres » sans condition à côté du
+bouton principal, et on en compte deux sur les quatre dos, quel que soit l’avancement. Ce qui
+change, c’est **la largeur du libellé principal**, et la rangée a un budget.
+
+En 1024, la rangée intérieure fait 390 px. Le bouton fantôme en prend 139, le `gap` 10 : il
+reste **241 px** pour le bouton principal. Mesuré en ligne, libellé par libellé :
+
+| ce que dit le bouton | largeur | ça tient ? | la carte fait |
+| --- | --- | --- | --- |
+| ▶ Commencer le chapitre 1 | 244 px | non | 419 px |
+| ▶ Reprendre au chapitre 2 … 9 | 238 px | oui | 375 px |
+| ▶ Reprendre au chapitre 10 et au-delà | 248 px | non | 419 px |
+
+Donc le dos n’est court **que pendant que le signet du lecteur est entre les chapitres 2 et
+9** : avant, le livre n’est pas commencé et le libellé est trop long de trois pixels ; après,
+le deuxième chiffre le rallonge de dix et il repasse à la ligne. Tout se joue dans cette
+marge-là. À 881 px de large la question ne se pose pas — il y a de la place pour n’importe
+lequel des trois — et c’est pour ça que la page en une colonne ne dépend pas du lecteur.
+
+Comme **une rangée de grille prend la hauteur de sa carte la plus haute**, un seul dos dans
+cet état suffit à faire grandir toute sa rangée.
 
 **Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
 boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
@@ -437,7 +453,11 @@ La règle posée par la version précédente de ce paragraphe tient toujours : a
 c’est une ligne dans `LIVRES`, une balise dans `index.html`, et un mot à qui tient le style
 quand la forme de l’étagère change. Le point de bascule suivant, en revanche, ne sera plus le
 nombre de livres : la grille absorbe le cinquième et le sixième sans rien changer. Ce sera la
-hauteur des rangées, le jour où deux rangées de dos ne tiendront plus à l’écran.
+hauteur des rangées, le jour où deux rangées de dos ne tiendront plus à l’écran. Et il devra
+se calculer sur **la carte la plus haute possible — 419 px aujourd’hui**, libellé long et
+boutons sur deux lignes — jamais sur ce qu’un profil affiche un jour donné : un seuil mesuré
+sur un lecteur avancé serait trop bas pour un lecteur neuf, c’est-à-dire pour tous ceux qui
+arrivent.
 
 ### 《一路向南》 — *Plein sud*
 
