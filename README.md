@@ -484,17 +484,41 @@ nombre figé ici redevienne faux sans prévenir. La règle, non.
 **Et elle a servi au livre suivant.** 《偏差》 va de *Plus costaud* à *Du vrai chinois*, un
 libellé plus long encore que celui de *Plein sud* : sa ligne de méta double, sa rangée de
 boutons double aussi tant qu’il n’est pas entamé, et il occupe désormais seul la case haute
-du tableau. Ce n’est plus *Plein sud* le dos le plus haut de l’étagère. Mesuré à 1024 px, le
-nouveau venu rend 421 et non 419 — deux pixels d’écart avec les chiffres ci-dessus, pris un
-autre jour dans un autre volet. C’est l’ordre de grandeur qui tient, pas le dernier chiffre :
-raison de plus pour que le seuil reste une règle.
+du tableau. Ce n’est plus *Plein sud* le dos le plus haut de l’étagère.
+
+Le tableau a été repris au centième, sur les deux origines, et il tombe juste partout :
+
+| | reste du dos | montée | boutons | total |
+| --- | --- | --- | --- | --- |
+| *Plein sud*, au chapitre 7 | 276,66 | 51,2 | 46,8 | **374,66** |
+| les trois neufs | 276,66 | 25,6 | 90,8 | **393,06** |
+| *L’écart*, neuf | 276,66 | 51,2 | 90,8 | **418,66** |
+
+Le reste du dos vaut **276,66 px pour les cinq livres**, au centième ; la montée passe de 25,6
+à 51,2 et les boutons de 46,8 à 90,8. D’où les quatre cases, 349,06 / 374,66 / 393,06 /
+418,66, soit 349 / 375 / 393 / 419 — **exactement le tableau plus haut**. Les sommes ne sont
+pas une reconstruction : ce sont les hauteurs mesurées.
+
+Une erreur de mesure de plus, et la dernière de la série : ce même dos avait d’abord été lu à
+421. Rien dans la page n’avait bougé — la lecture avait simplement été prise trop tôt, dans le
+même lot que le changement de taille du volet, avant que la mise en page ne se stabilise.
+**Après avoir changé la taille de la fenêtre, il faut rendre la main à la page avant de la
+mesurer** ; sinon on lit un état intermédiaire qui ressemble à un résultat.
 
 **Une mesure comme celle-là se paie, et il faut le savoir avant de la prendre.** Pour voir les
 quatre cases du tableau il faut deux états de signet, donc il faut toucher à `S`. Sauver
 `localStorage` avant et le réécrire après **ne suffit pas** : le site enregistre `S` tout seul
 au fil des rendus, et une sauvegarde automatique passée après la restauration la recouvre sans
-rien dire. C'est arrivé ici, et la progression du profil servant aux essais a été perdue — pas
-celle du navigateur de tous les jours, qui est un autre profil, mais perdue quand même. La
+rien dire. C’est arrivé ici.
+
+**Et la question « qu’est-ce qui a été perdu, au juste » s’est révélée plus difficile que
+l’incident.** Le volet du programme garde un état par origine : `localhost:8098` d’un côté,
+`kanori-jpg.github.io` de l’autre, sans rapport entre eux. La mesure fautive tournait sur
+l’origine GitHub Pages, c’est donc celle-là qui a été écrasée ; `localhost` n’a rien eu et
+porte toujours ses 372 XP. Les deux premières versions de cette page disaient le contraire,
+chacune dans un sens différent. Avant d’annoncer une perte, **il faut lire `location.origin`
+en même temps que `localStorage`** — ce sont deux questions, pas une. Et ni l’une ni l’autre
+de ces origines n’est le navigateur de tous les jours, qui est encore un autre profil. La
 seule façon sûre est de mesurer dans un profil vide, ou de ne pas écrire dans `S` du tout :
 `monteeDe()` et les libellés de boutons se calculent à froid, sans rendre la page.
 
