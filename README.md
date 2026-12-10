@@ -452,15 +452,32 @@ pas la même chose :
 | 📘 La pluie de Yiwu | 393 | 393 |
 | 📙 Vingt jours | 393 | 393 |
 
-Une seule carte fait 419, et c’est toujours la même. La raison tient à une ligne et une seule
-— les quatre dos sont identiques au pixel près partout ailleurs : `26 + 29 + 22 + 53 + 26 +
-10 + 91`. Chez *Plein sud*, la ligne « 24 chapitres · 284 phrases · **Débutant → Du vrai
-chinois** » fait 51 px au lieu de 26, parce que sa montée de niveau est la plus longue des
-quatre et passe à la ligne. Ce n’est donc ni la longueur du titre ni le nombre de chapitres :
-c’est `monteeDe()`, et un livre qui traverserait les quatre niveaux ferait pareil.
+Une seule carte fait 419, et c’est toujours la même. Les quatre dos sont identiques au pixel
+près partout ailleurs : `26 + 29 + 22 + 53 + 26 + 10 + …`. Chez *Plein sud*, la ligne
+« 24 chapitres · 284 phrases · **Débutant → Du vrai chinois** » fait 51 px au lieu de 26,
+parce que sa montée de niveau est la plus longue des quatre et passe à la ligne. Ce n’est donc
+ni le titre ni le nombre de chapitres : c’est `monteeDe()`, et un futur livre qui traverserait
+les quatre niveaux ferait pareil.
 
-Donc le seuil futur se pose sur **419 px**, et un seuil posé sur 393 serait trop bas de 26 px
-par rangée.
+**Un dos a donc deux lignes qui peuvent doubler, et elles sont indépendantes** — la montée de
+niveau et la rangée de boutons. Mesurées en `align-items: start` sur les quatre livres et deux
+états de signet, les quatre cas se ferment :
+
+| hauteur d’un dos | boutons sur une ligne | boutons sur deux |
+| --- | --- | --- |
+| **montée sur une ligne** | 349 px | 393 px |
+| **montée sur deux lignes** | 375 px | 419 px |
+
+349 px de base, **+26 px** pour la montée, **+44 px** pour les boutons, et les deux s’ajoutent
+sans se gêner : 419 − 393 = 393 − 349 = 26 pour l’un, 419 − 375 = 393 − 349 = 44 pour l’autre.
+Aucun profil ne montre cette grille entier : sur un lecteur neuf *Plein sud* est la carte la
+plus **haute** des quatre, et sur un lecteur arrivé au chapitre 7 c’est la plus **courte**.
+Le même livre, les deux extrêmes, selon où en est celui qui regarde.
+
+**Le seuil futur n’est donc pas « 419 », c’est « les deux retours à la ligne en même temps »**,
+dont 419 px est la valeur d’aujourd’hui — à recalculer, pas à recopier. Il suffirait qu’un
+libellé de `monteeDe()` s’allonge, ou qu’un titre finisse par passer à la ligne lui aussi,
+pour qu’un nombre figé ici redevienne faux sans prévenir. La règle, non.
 
 **Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
 boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
@@ -482,10 +499,10 @@ c’est une ligne dans `LIVRES`, une balise dans `index.html`, et un mot à qui 
 quand la forme de l’étagère change. Le point de bascule suivant, en revanche, ne sera plus le
 nombre de livres : la grille absorbe le cinquième et le sixième sans rien changer. Ce sera la
 hauteur des rangées, le jour où deux rangées de dos ne tiendront plus à l’écran. Et il devra
-se calculer sur **la carte la plus haute possible — 419 px aujourd’hui**, montée de niveau
-longue et boutons sur deux lignes — jamais sur ce qu’un profil affiche un jour donné : le cas
-haut est à la fois celui du premier jour et celui des deux tiers de la lecture, puisque le
-dos n’est court que du deuxième au neuvième chapitre.
+se calculer sur **le dos dont les deux lignes ont doublé** — montée de niveau longue et
+boutons sur deux lignes, 419 px aujourd’hui — jamais sur ce qu’un profil affiche un jour
+donné : le cas haut est à la fois celui du premier jour et celui des deux tiers de la lecture,
+puisque le dos n’est court que du deuxième au neuvième chapitre.
 
 ### 《一路向南》 — *Plein sud*
 
