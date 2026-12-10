@@ -423,11 +423,11 @@ change, c’est **la largeur du libellé principal**, et la rangée a un budget.
 En 1024, la rangée intérieure fait 390 px. Le bouton fantôme en prend 139, le `gap` 10 : il
 reste **241 px** pour le bouton principal. Mesuré en ligne, libellé par libellé :
 
-| ce que dit le bouton | largeur | ça tient ? | la carte fait |
+| ce que dit le bouton | largeur | ça tient ? | la rangée de boutons |
 | --- | --- | --- | --- |
-| ▶ Commencer le chapitre 1 | 244 px | non | 419 px |
-| ▶ Reprendre au chapitre 2 … 9 | 238 px | oui | 375 px |
-| ▶ Reprendre au chapitre 10 et au-delà | 248 px | non | 419 px |
+| ▶ Commencer le chapitre 1 | 244 px | non | 91 px |
+| ▶ Reprendre au chapitre 2 … 9 | 238 px | oui | 47 px |
+| ▶ Reprendre au chapitre 10 et au-delà | 248 px | non | 91 px |
 
 Donc le dos n’est court **que pendant que le signet du lecteur est entre les chapitres 2 et
 9** : avant, le livre n’est pas commencé et le libellé est trop long de trois pixels ; après,
@@ -437,6 +437,30 @@ lequel des trois — et c’est pour ça que la page en une colonne ne dépend p
 
 Comme **une rangée de grille prend la hauteur de sa carte la plus haute**, un seul dos dans
 cet état suffit à faire grandir toute sa rangée.
+
+**Et c’est le piège qui nous a eus deux fois, chacun notre tour : dans une grille, une carte
+n’est pas libre de sa hauteur.** `align-items` vaut `stretch` par défaut, donc une carte
+mesurée avec `getBoundingClientRect()` rend la hauteur de sa rangée, c’est-à-dire celle de sa
+voisine quand la voisine est plus haute. Pour lire la vraie hauteur d’un dos il faut poser
+`align-items: start` le temps de la mesure. Sur un profil neuf, les deux lectures ne disent
+pas la même chose :
+
+| | étiré (ce qu’on lit par défaut) | propre (`align-items: start`) |
+| --- | --- | --- |
+| 📕 Plein sud | 419 | **419** |
+| 📗 Les mots sur le mur | 419 | **393** |
+| 📘 La pluie de Yiwu | 393 | 393 |
+| 📙 Vingt jours | 393 | 393 |
+
+Une seule carte fait 419, et c’est toujours la même. La raison tient à une ligne et une seule
+— les quatre dos sont identiques au pixel près partout ailleurs : `26 + 29 + 22 + 53 + 26 +
+10 + 91`. Chez *Plein sud*, la ligne « 24 chapitres · 284 phrases · **Débutant → Du vrai
+chinois** » fait 51 px au lieu de 26, parce que sa montée de niveau est la plus longue des
+quatre et passe à la ligne. Ce n’est donc ni la longueur du titre ni le nombre de chapitres :
+c’est `monteeDe()`, et un livre qui traverserait les quatre niveaux ferait pareil.
+
+Donc le seuil futur se pose sur **419 px**, et un seuil posé sur 393 serait trop bas de 26 px
+par rangée.
 
 **Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
 boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
@@ -458,10 +482,10 @@ c’est une ligne dans `LIVRES`, une balise dans `index.html`, et un mot à qui 
 quand la forme de l’étagère change. Le point de bascule suivant, en revanche, ne sera plus le
 nombre de livres : la grille absorbe le cinquième et le sixième sans rien changer. Ce sera la
 hauteur des rangées, le jour où deux rangées de dos ne tiendront plus à l’écran. Et il devra
-se calculer sur **la carte la plus haute possible — 419 px aujourd’hui**, libellé long et
-boutons sur deux lignes — jamais sur ce qu’un profil affiche un jour donné : un seuil mesuré
-sur un lecteur avancé serait trop bas pour un lecteur neuf, c’est-à-dire pour tous ceux qui
-arrivent.
+se calculer sur **la carte la plus haute possible — 419 px aujourd’hui**, montée de niveau
+longue et boutons sur deux lignes — jamais sur ce qu’un profil affiche un jour donné : le cas
+haut est à la fois celui du premier jour et celui des deux tiers de la lecture, puisque le
+dos n’est court que du deuxième au neuvième chapitre.
 
 ### 《一路向南》 — *Plein sud*
 
