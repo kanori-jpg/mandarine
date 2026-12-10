@@ -26,7 +26,7 @@ hors connexion fonctionnent.
 | **Les leçons** | 124 dialogues. Les cent premiers vont du bonjour au « à la prochaine ». D’abord le quotidien — les repas, les transports, le travail, la santé, le logement, le temps qu’il fait, la famille, les études, le téléphone, l’argent — puis ce qui demande plus d’aisance : se plaindre poliment, prendre rendez-vous, raconter un souvenir, donner son avis, expliquer un malentendu, réconforter quelqu’un. Les douze suivants (le deuxième cycle) ne décrivent plus une situation : on y prend position — peser une offre de travail, refuser poliment, expliquer un retard, consoler, convaincre. Les douze derniers (le troisième cycle) font entrer un absent : transmettre un mot, demander à la place de quelqu’un, rapporter ce qui se dit, s’excuser pour un autre. Chacun avec ses mots nouveaux, son point de grammaire et son test |
 | **L’examen HSK** | Ce qu’est le diplôme officiel, les six niveaux avec leur vocabulaire et leur format d’épreuve, le changement du 13 décembre 2026, où en est ton vocabulaire, l’exercice 书写 (remettre une phrase en désordre dans le bon ordre) et un **blanc d’épreuve** complet : trois épreuves d’affilée, chronométrées, note sur 300 |
 | **Les histoires** | 65 textes gradués et 7 feuilletons de 6 épisodes, à lire mot à mot : touche un mot pour son pinyin, son sens et son son |
-| **Les romans** | Trois récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre ; *La pluie de Yiwu* 义乌的雨, 15 chapitres et 293 phrases, une enquête de niveau moyen. Dans les trois, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
+| **Les romans** | Quatre récits entiers. *Plein sud* 一路向南, 24 chapitres et 284 phrases, des premières histoires au vrai chinois ; *Les mots sur le mur* 墙上的字, 16 chapitres et 272 phrases, facile d’un bout à l’autre ; *La pluie de Yiwu* 义乌的雨, 15 chapitres et 293 phrases, une enquête de niveau moyen ; *Vingt jours* 二十天, 20 chapitres et 417 phrases, un compte à rebours dans un marché de Shenzhen. Dans les quatre, un mot présenté à un chapitre reste expliqué jusqu’au bout du livre |
 | **À toi de parler** | *Doucement* 慢慢来 : une année à Xi’an en 15 scènes, où l’on choisit ce qu’on dit. Trois répliques par tour, la personne en face répond à celle qu’on prend. Le chinois durcit d’acte en acte pendant que les aides se retirent — pinyin et traduction en septembre, caractères seuls en juin — et l’année se termine sur l’une de quatre fins |
 | **L’enquête** | *Le onzième étage* 十一楼 : un homme tombe du balcon du 1101 un mardi soir. Six habitants parlent trois fois chacun — 18 chapitres, 281 phrases, pas de narrateur et pas de police. **Chaque voix garde son niveau d’un bout à l’autre** : le gardien parle en phrases de six mots, l’avocate du 9ᵉ en phrases de trente. On accuse après le 6, le 12 et le 18, et le chapitre 19 est celui du coupable |
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
@@ -54,6 +54,7 @@ histoires.js    les 65 histoires, les 7 feuilletons et les mots de tous les jour
 roman.js        « Plein sud » : ses 4 parties et ses 24 chapitres (contenu seul)
 mur.js          « Les mots sur le mur » : ses 4 parties et ses 16 chapitres (contenu seul)
 pluie.js        « La pluie de Yiwu » : ses 4 parties et ses 15 chapitres (contenu seul)
+jours.js        « Vingt jours » : ses 4 parties et ses 20 chapitres (contenu seul)
 aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
 temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
@@ -343,7 +344,7 @@ les découpages qui tombent mal : 八十二 coupé en 八 + 十二 se lit « hui
 
 ## Les romans
 
-Ils sont trois, et `#/roman` est une étagère : la page présente les livres les uns sous les
+Ils sont quatre, et `#/roman` est une étagère : la page présente les livres les uns sous les
 autres, chacun avec son résumé, sa jauge et son bouton de reprise. `#/roman/sud` donne la
 table des matières d’un livre, `#/roman/mur/7` un chapitre. Un numéro là où le site attend un
 nom de livre — `#/roman/7` — reste le chapitre 7 du premier roman : c’est l’ancienne adresse,
@@ -354,17 +355,18 @@ const LIVRES = [
   { id: 'sud', data: ROMAN, cle: 'roman', cleOu: 'romanOu', em: '📕' },
   { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
   { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
+  { id: 'jours', data: JOURS, cle: 'jours', cleOu: 'joursOu', em: '📙' },
 ];
 ```
 
 Ajouter un livre, c’est ajouter une ligne ici et une balise dans `index.html` : l’étagère, les
-jauges, les signets, le compte des chapitres et jusqu’au « Trois récits entiers » du
+jauges, les signets, le compte des chapitres et jusqu’au « Quatre récits entiers » du
 chapeau se recalculent seuls. Chaque livre garde son coin dans `S` — `S.roman` / `S.romanOu`,
-`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu` : avancer dans l’un ne fait pas avancer les
+`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu`, `S.jours` / `S.joursOu` : avancer dans l’un ne fait pas avancer les
 autres, et on peut laisser un livre au chapitre 9 pendant des semaines sans le perdre.
 
 Sur l’étagère, les cartes portent `.roman-dos` en plus de `.roman-tete` : une page de titre
-annonce *le* livre, et trois à la suite, ce sont trois commencements. La classe les ramène à
+annonce *le* livre, et quatre à la suite, ce sont quatre commencements. La classe les ramène à
 ce qu’elles sont là, des entrées de liste — alignées à gauche, résumé coupé à deux lignes.
 Le résumé entier est sur la page du livre, où mènent les deux boutons.
 
@@ -377,13 +379,16 @@ rien n’annonçait une suite. Une liste dont on voit qu’elle continue, c’es
 liste du site. Réduire encore coûterait le résumé, et le résumé est ce avec quoi on choisit
 un livre.
 
-Le point de bascule sera le nombre, pas la hauteur. **À partir de quatre livres**, l’étagère
-passerait en deux colonnes au-dessus de 900 px — `grid-template-columns: repeat(auto-fit,
-minmax(380px, 1fr))` sur un conteneur autour des cartes, que `etagereRomans()` n’a pas encore
-puisqu’à trois il ne sert à rien. Les cartes font 881 px de large dans une vue de 1024 : la
-place pour deux colonnes y est largement. Celui qui ajoutera le quatrième livre a donc deux
-choses à faire, pas une — la ligne dans `LIVRES`, et prévenir que le conteneur est devenu
-nécessaire.
+**Le quatrième livre est arrivé, donc le point de bascule est passé.** Le conteneur prévu
+existe : `etagereRomans()` enveloppe désormais les cartes dans un `<div class="etagere">`.
+Il ne change rien à une colonne — un `div` sans style est transparent — et il donne au style
+de quoi mettre les dos en deux colonnes au-dessus de 900 px, avec
+`grid-template-columns: repeat(auto-fit, minmax(380px, 1fr))`. Les cartes faisaient 881 px de
+large dans une vue de 1024 : la place pour deux colonnes y était largement.
+
+Ce que la version précédente de ce paragraphe demandait est donc fait, et la règle qu’elle
+posait tient toujours pour la suite : ajouter un livre, c’est une ligne dans `LIVRES`, une
+balise dans `index.html`, et un mot à qui tient le style quand la forme de l’étagère change.
 
 ### 《一路向南》 — *Plein sud*
 
@@ -554,6 +559,37 @@ au 把 de la construction, au chapitre 1 : les trois clés se comptent en 个.
 Quatre doublons restent **exprès**, là où le site connaît le mot dans un autre sens que
 l’histoire : 倒 « verser » (le site dit « au contraire »), 麻烦 « des ennuis » (le site dit
 « déranger »), 花 « dépenser » (le site dit « fleur »), 少 « manquer » (le site dit « peu »).
+
+### 《二十天》 — *Vingt jours*
+
+**《二十天》 — *Vingt jours*.** Vingt chapitres, 417 phrases, 244 gloses, niveau 2 pour les
+sept premiers jours puis 3. Le plus rapide des quatre : un chapitre est un jour, le titre de
+chaque chapitre est sa date (`第一天`, `第二天`…), et rien ne revient en arrière — pas une
+scène de souvenir dans tout le livre. Un matin, vingt-quatre comptoirs d’un étage de
+Huaqiangbei, le marché d’électronique de Shenzhen, trouvent le même avis collé sur leur
+rideau de fer : partez sous vingt jours, et les cautions ne seront pas rendues. Zhou Xiaoman
+répare des écrans, elle a vingt-trois ans, et elle reste.
+
+Shenzhen fait ici le travail que Yiwu fait pour *La pluie de Yiwu* : une ville où presque
+personne n’est né, où l’on arrive du Hunan, du Jiangxi ou du Nigeria, et où la langue commune
+est le mandarin. Le niveau du livre n’est pas une convention, c’est le décor.
+
+| partie | chapitres | ce qui se joue |
+| --- | --- | --- |
+| L’avis · 通知 | 1-5 | l’avis, les contrats, ce que la société prépare pour le vingtième jour |
+| Leurs moyens · 他们的办法 | 6-11 | le courant, le monte-charge, le contrôle incendie, un dîner |
+| Les nôtres · 我们的办法 | 12-16 | le plan, le mur de reçus, et une trahison qui n’en est pas une |
+| Le vingtième jour · 第二十天 | 17-20 | les trois derniers jours, et ce qui descend du huitième étage |
+
+Le vocabulaire est celui d’un marché qui se défend : `押金` une caution, `合同` un contrat,
+`收据` un reçu, `营业执照` une licence commerciale, `投诉` une réclamation, `法人` le
+représentant légal d’une société, `挂名` prête-nom, `敲诈` l’extorsion — le mot que l’avocat
+écrit pour expliquer pourquoi il ne faut surtout pas téléphoner. Ce sont des mots qu’on
+n’apprend pas dans un manuel et qu’on lit dans la presse chinoise tous les jours.
+
+Deux phrases préparent la fin, et elles sont volontairement discrètes : une au chapitre 11,
+une au chapitre 18. Qui les a lues voit venir le chapitre 20 ; qui ne les a pas lues ne se
+sent pas trompé. C’était la contrainte : surprendre sans tricher.
 
 ## À toi de parler
 

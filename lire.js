@@ -294,6 +294,7 @@ const LIVRES = [
   { id: 'sud', data: ROMAN, cle: 'roman', cleOu: 'romanOu', em: '📕' },
   { id: 'mur', data: MUR, cle: 'mur', cleOu: 'murOu', em: '📗' },
   { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
+  { id: 'jours', data: JOURS, cle: 'jours', cleOu: 'joursOu', em: '📙' },
 ];
 const livreDe = (id) => LIVRES.find((l) => l.id === id);
 // Le titre de l'étagère se compte tout seul : ajouter un livre à LIVRES suffit.
@@ -339,6 +340,7 @@ function etagereRomans() {
   app.innerHTML = `
   <h2>Les romans <span lang="zh-CN" class="h2-zh">长篇</span></h2>
   <p class="sub">${COMBIEN[LIVRES.length] || LIVRES.length} récits entiers, à lire chapitre par chapitre. Chacun garde son signet : tu peux en commencer un sans perdre les autres.</p>
+  <div class="etagere">
   ${LIVRES.map((L) => {
     const total = L.data.chapitres.length;
     const lus = lusDe(L);
@@ -357,7 +359,8 @@ function etagereRomans() {
         <a class="btn ghost petit" href="#/roman/${L.id}">Tous les chapitres</a>
       </div>
     </section>`;
-  }).join('')}`;
+  }).join('')}
+  </div>`;
 }
 
 /* ============ La table des matières d'un livre ============ */
