@@ -1981,17 +1981,37 @@ de 5,63 à 15,82 sur les 28 combinaisons.
    « les quinze autres gardaient Noto Serif SC » parle de quinze maquettes sur dix-sept et dit
    vrai.
 
-**Connu et pas corrigé**, trois choses, toutes mesurées le 11 décembre 2026.
+**Les trois pastilles d'une tuile, où mon conseil était faux.** `.marque.neuf` cumulait les
+deux pièges — `#e9f3ff` en dur *et* `var(--blue)` en encre, donc du bleu sur du bleu, à 4,27
+sur les 28 combinaisons : la même valeur partout, signature d'une règle qui ne connaît ni le
+thème ni le mode. J'avais conseillé de lui garder son encre bleue, qui la distingue de « à
+revoir ». En mesurant les quatre pastilles ensemble au lieu de celle-là, Design a trouvé
+l'inverse : **`.marque.revoir` était la pire des quatre** — de 2,56 à 13,90, sous le seuil sur
+douze combinaisons, jade à 3,45 et lanterne en nuit à 3,14 — et elle suivait pourtant l'idiome
+maison, `--accent-soft` sur `--accent`. Ce qui distinguait `.revoir` était exactement ce qui la
+rendait illisible. D'où la septième règle :
+
+7. **Une couleur sur sa propre teinte est un pari sur la distance entre les deux, et le thème
+   peut la rapprocher autant qu'il veut.** C'est ce que `--accent-soft` fait sur jade. Les
+   trois pastilles passent donc au patron de `.fini` — fond teinté, encre ordinaire — et se
+   distinguent par la teinte, qu'on lit du coin de l'œil, plutôt que par l'encre, qu'on ne lit
+   qu'en s'arrêtant. Après : `.fini` 5,46 à 14,84 · `.neuf` 5,64 à 14,40 · `.revoir` 4,52 à
+   13,90, le 4,52 étant aster en mode jour, qui passe sans marge.
+
+**Et cette règle a un revers, mesuré après coup** : trois teintes au même pourcentage de trois
+couleurs différentes se rejoignent dès que le thème pose son accent sur la couleur d'une
+voisine. Sur **jade**, dont l'accent `#2f8f6a` est un vert à côté du `--green` `#3f9b6d`,
+« à revoir » donne `#e0f0e9` et « terminé » `#e3f1e9` — **3 unités d'écart sur 441**, soit
+deux pastilles qu'on ne distingue plus. Sur **neige**, dont l'accent est un bleu, « à revoir »
+et « neufs » sont à 8. Ce n'est pas un défaut de lisibilité, les mots restent nets et au-dessus
+du seuil : c'est l'argument de la distinction par la teinte qui ne tient pas sur trois thèmes
+des quatorze. Une pastille porte son mot en entier — « 4 à revoir », « terminé » — et c'est lui
+qui décide quand la couleur ne décide plus.
+
+**Connu et pas corrigé**, deux choses, toutes mesurées le 11 décembre 2026.
 
 **La pastille du rail** est du blanc sur `--red`, soit 4,07 contre 1 pour du gras de 9,6 px.
 Elle se lit, et changer le rouge d'alerte touche tout le site.
-
-**`.marque.neuf` est la septième place**, et elle cumule les deux pièges : `#e9f3ff` en dur
-*et* `var(--blue)` en encre, donc du bleu sur du bleu. Mesurée **4,27 sur les 28
-combinaisons** — la même valeur partout, ce qui est la signature d'une règle qui ne connaît
-ni le thème ni le mode. Juste sous le seuil, pour un gras de 11 px. La corriger demande le
-même arbitrage que `.marque.fini` : une teinte sur `--card` lui ferait perdre son encre bleue,
-qui est ce qui distingue « neuf » de « à revoir ».
 
 **Et `--muted` est sous le seuil bien plus largement qu'il n'y paraissait.** La mesure sur la
 seule tuile du dictionnaire donnait trois thèmes ; en mesurant `--muted` contre les trois
