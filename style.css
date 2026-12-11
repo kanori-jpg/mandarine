@@ -238,6 +238,20 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
   display: flex; gap: 12px; align-items: flex-start; transition: transform .14s;
 }
 .tuile:hover { transform: translateY(-3px); }
+/* Un thème pas encore ouvert. Ce qui doit s'effacer, c'est la promesse du clic,
+   pas le texte : la tuile porte le numéro de la leçon qui l'ouvrira, et c'est
+   la seule chose qu'on vient y lire. Donc on lui retire ce qui la fait paraître
+   posée — l'ombre, le dégradé, le soulèvement au survol — et on garde l'encre
+   entière. La barre passe à --muted plutôt qu'à un gris écrit en dur : elle doit
+   rester lisible sur les quinze thèmes, du papier clair à la nuit.
+   L'opacité est remise à 1 au cas où le HTML porte encore .vue, qui veut dire
+   « déjà vu » et non « pas encore » : les deux ne devraient pas se cumuler. */
+.tuile.fermee {
+  --c: var(--muted);
+  cursor: default; opacity: 1;
+  box-shadow: none; background-image: none;
+}
+.tuile.fermee:hover { transform: none; }
 .tuile-em { font-size: 1.7rem; line-height: 1; font-family: 'Noto Serif SC', serif; }
 .tuile b { display: block; }
 .tuile small { color: var(--muted); display: block; font-size: .82rem; line-height: 1.4; }
