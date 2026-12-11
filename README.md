@@ -1968,6 +1968,18 @@ de 5,63 à 15,82 sur les 28 combinaisons.
    le même que celui des voisines, la différence était voulue. Un remplacement mécanique
    aurait corrigé la lisibilité en écrasant l'intention, et personne n'aurait su qu'elle avait
    existé.
+5. **Un chiffre mesuré sur un élément décrit l'élément, pas la variable.** Pour conclure sur
+   une variable, il faut la mesurer contre chaque surface où elle se pose. Trois thèmes
+   fautifs sur `--card` en faisaient dix en comptant `--bg` et `--bg2`, et la pire des trois
+   surfaces est celle qu'on oublie parce qu'elle ne porte presque rien d'autre.
+6. **Un chiffre faux dans une raison est pire qu'un chiffre faux dans une description**, parce
+   qu'il survit à sa correction : le prochain lecteur retient la raison et pas le nombre. Ce
+   fichier a écrit « quinze thèmes » pendant des jours, et pas n'importe où — c'était
+   l'argument de prendre `--muted` plutôt qu'un gris en dur. L'argument tenait, il en couvrait
+   quatorze. Donc un nombre qui sert de raison se vérifie à la source (`PALETTES`, app.js:340)
+   et pas de mémoire, et une recherche sur le mot ne suffit pas : à deux cents lignes de là,
+   « les quinze autres gardaient Noto Serif SC » parle de quinze maquettes sur dix-sept et dit
+   vrai.
 
 **Connu et pas corrigé**, trois choses, toutes mesurées le 11 décembre 2026.
 
