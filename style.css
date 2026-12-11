@@ -279,7 +279,17 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .marque { background: var(--bg2); color: var(--muted); font-style: normal; font-size: .7rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
 .marque.revoir { background: var(--accent-soft); color: var(--accent); }
 .marque.neuf { background: #e9f3ff; color: var(--blue); }
-.marque.fini { background: #e6f5ec; color: var(--green); }
+/* Celle-ci porte du vert SUR du vert, et c'est pour ça qu'elle a son propre
+   mélange : avec un fond teinté et --green brut en encre, le contraste tombait
+   à 1,77 sur les thèmes sombres — j'ai mesuré après avoir remplacé le #e6f5ec
+   des autres, et c'est ce remplacement qui l'aurait cassée. Tirée vers --ink
+   elle remontait à 3,8, encore sous les 4,5 d'un gras de 11 px. Donc l'encre
+   ordinaire : le fond teinté dit déjà « fini », le texte n'a pas besoin de le
+   répéter en vert. Mesuré sur les 26 combinaisons : 5,46 au pire. */
+.marque.fini {
+  background: color-mix(in srgb, var(--green) 13%, var(--card));
+  color: var(--ink);
+}
 
 .onglets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .onglets a { padding: 8px 15px; border-radius: 999px; font-weight: 800; background: var(--card); border: 1px solid var(--line); font-size: .9rem; }
@@ -476,7 +486,19 @@ html[data-nuit="oui"] .dico-case.su { background: #1b2a22; }
 }
 .opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); }
 .opt b { background: var(--card); width: 22px; height: 22px; flex: none; border-radius: 6px; display: grid; place-items: center; font-size: .78rem; color: var(--muted); }
-.opt.juste { background: #e6f5ec; border-color: var(--green); }
+/* Le vert de la bonne réponse avait le même défaut que le rose de la mauvaise :
+   #e6f5ec écrit en dur à cinq endroits — ici, .ton-btn.juste, .choix .btn.juste,
+   .memo-case.paire et .marque.fini. Six règles html[data-nuit="oui"] donnaient
+   un fond sombre, et c'est ce qui a fait durer le défaut : à la relecture on
+   voit un rattrapage et on passe. Mais data-nuit vient de l'interrupteur
+   jour/nuit, pas de la clarté du thème — un thème sombre choisi en mode jour
+   ne le porte pas, et ne rattrapait donc rien.
+   Les six rattrapages sont partis : une teinte calculée sur --card tient les
+   deux axes à la fois, parce que --card, lui, connaît et le thème et le mode.
+   C'est la leçon générale de l'affaire : une règle de rattrapage ne corrige
+   que l'axe qu'elle regarde, et donne à celui qui relit l'impression que tout
+   est couvert. */
+.opt.juste { background: color-mix(in srgb, var(--green) 13%, var(--card)); border-color: var(--green); }
 /* Le fond d'une réponse fausse était un rose écrit en dur, #fbe9e7. Sur les
    thèmes sombres l'encre passe au blanc cassé et restait posée sur ce rose
    pâle : mesuré sur « nuit », texte #e9ecf3 sur fond #fbe9e7, soit un contraste
@@ -485,8 +507,6 @@ html[data-nuit="oui"] .dico-case.su { background: #1b2a22; }
    son rouge : pâle sur le papier clair, sombre sur la nuit, lisible aux deux.
    Même correction sur .ton-btn.faux et .choix .btn.faux. */
 .opt.faux { background: color-mix(in srgb, var(--red) 13%, var(--card)); border-color: var(--red); }
-html[data-nuit="oui"] .opt.juste { background: #1b2a22; }
-html[data-nuit="oui"] .opt.faux { background: #2d1e1c; }
 .opt.hz-opt { justify-content: center; }
 .opt.hz-opt b { display: none; }
 .quiz-suite { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
@@ -499,10 +519,8 @@ html[data-nuit="oui"] .opt.faux { background: #2d1e1c; }
 .ton-btn b { display: block; }
 .ton-btn small { color: var(--muted); font-size: .76rem; }
 .ton-btn:hover:not(:disabled) { border-color: currentColor; }
-.ton-btn.juste { border-color: var(--green); background: #e6f5ec; }
+.ton-btn.juste { border-color: var(--green); background: color-mix(in srgb, var(--green) 13%, var(--card)); }
 .ton-btn.faux { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, var(--card)); }
-html[data-nuit="oui"] .ton-btn.juste { background: #1b2a22; }
-html[data-nuit="oui"] .ton-btn.faux { background: #2d1e1c; }
 .memo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 0 auto; }
 .memo-case { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--accent); color: var(--sur-accent); display: grid; place-items: center; box-shadow: 0 3px 0 var(--accent-fonce); }
 .memo-dos { font-family: 'Noto Serif SC', serif; font-size: 1.8rem; opacity: .8; }
@@ -510,8 +528,7 @@ html[data-nuit="oui"] .ton-btn.faux { background: #2d1e1c; }
 .memo-case.vue { background: var(--card); color: var(--ink); border: 2px solid var(--gold); box-shadow: none; }
 .memo-case.vue .memo-dos { display: none; }
 .memo-case.vue .memo-face { display: block; }
-.memo-case.paire { border-color: var(--green); background: #e6f5ec; }
-html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
+.memo-case.paire { border-color: var(--green); background: color-mix(in srgb, var(--green) 13%, var(--card)); }
 .chrono-barre { height: 8px; background: var(--bg2); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
 .chrono-barre i { display: block; height: 100%; background: var(--accent); transition: width 1s linear; }
 .saisie { font-size: 1.2rem; text-align: center; width: 230px; }
@@ -694,10 +711,8 @@ html[data-nuit="oui"] .memo-case.paire { background: #1b2a22; }
 
 .choix { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
 .choix .btn { text-align: left; }
-.choix .btn.juste { background: #e6f5ec; border-color: var(--green); color: var(--ink); }
+.choix .btn.juste { background: color-mix(in srgb, var(--green) 13%, var(--card)); border-color: var(--green); color: var(--ink); }
 .choix .btn.faux { background: color-mix(in srgb, var(--red) 13%, var(--card)); border-color: var(--red); color: var(--ink); }
-html[data-nuit="oui"] .choix .btn.juste { background: #1b2a22; }
-html[data-nuit="oui"] .choix .btn.faux { background: #2d1e1c; }
 .hist-verdict { font-weight: 700; margin: 6px 0 0; }
 .hist-verdict.bon { color: var(--green); }
 .hist-verdict.faux { color: var(--red); }
