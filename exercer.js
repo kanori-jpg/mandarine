@@ -86,9 +86,13 @@ function exoQuestions(g) {
     let leurres = pick(famille, 3);
     if (leurres.length < 3) leurres = leurres.concat(pick(choisir([...exoToutesMarques()]).filter((m) => !leurres.includes(m)), 3 - leurres.length));
     if (leurres.length < 2) continue;
+    // Le trou est un trait, pas un ＿ pleine chasse : .hz .trou (style.css) le remonte à
+    // mi-hauteur et lui donne un em par caractère manquant, donc la phrase garde sa chasse.
+    const coupe = e[0].indexOf(bonne);
     autres.push({
-      genre: 'trou', titre: 'Quel mot manque ?', fr: e[2], py: e[1], entier: e[0],
-      hz: e[0].replace(bonne, '＿'.repeat(taille)), bonne, opts: shuffle([bonne, ...leurres]),
+      genre: 'trou', titre: 'Quel mot manque ?', fr: e[2], py: e[1], entier: e[0], hz: e[0],
+      avant: e[0].slice(0, coupe), apres: e[0].slice(coupe + bonne.length), creux: taille,
+      bonne, opts: shuffle([bonne, ...leurres]),
     });
     break;
   }
@@ -199,7 +203,7 @@ function serieExo(points, retour, nomRetour) {
     }
 
     const question = q.genre === 'trou'
-      ? `<p class="carte-q"><span class="hz moyen" lang="zh-CN">${esc(q.hz)}</span></p><p class="sub">${esc(q.fr)}</p>`
+      ? `<p class="carte-q"><span class="hz moyen" lang="zh-CN">${esc(q.avant)}<span class="trou" style="--n:${q.creux}"></span>${esc(q.apres)}</span></p><p class="sub">${esc(q.fr)}</p>`
       : `<p class="carte-q">${esc(q.fr)}</p>`;
     app.innerHTML = `${tete}
     <section class="card quiz">

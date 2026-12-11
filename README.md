@@ -1879,6 +1879,30 @@ dans les quatre thèmes de nuit. Si tu ajoutes un thème sombre, c'est la variab
 pas oublier, et le fond `--bg2` doit rester plus sombre que `--card`, sinon les cartes
 disparaîssent dans la page.
 
+**Et le même piège sous une autre forme, trouvé le 11 décembre 2026 : une couleur en dur
+qui existe *trop*.** `#fbe9e7`, le rose pâle du fond d'une réponse fausse, était écrit
+à la main à trois endroits — `.opt.faux`, `.ton-btn.faux`, `.choix .btn.faux`. Sur un
+thème clair, il va bien. Sur un thème sombre, l'encre passe au blanc cassé et restait
+posée dessus. Mesuré sur les quatorze thèmes, en mode jour : **six tombaient entre 1,01
+et 1,07 contre 1** — nuit, glycine, prunier, feux, brume, aster. Illisible, et au moment
+précis où il faut lire quelle réponse était fausse. Depuis toujours, et dans tout ce qui
+pose une question : les jeux, les tons, les lectures, les nouvelles questions de grammaire.
+
+Le remède est `color-mix(in srgb, var(--red) 13%, var(--card))` : le rouge du thème teinté
+dans la carte du thème. Remesuré après, toujours sur les quatorze : de **5,61** (aster) à
+**14,43** (zhumo), tous au-dessus des 4,5 attendus.
+
+`html[data-nuit="oui"]` ne rattrapait rien, et c'est ce qui rendait le défaut invisible à
+la relecture : **`data-nuit` vient de `S.night`, l'interrupteur jour/nuit, pas de la
+clarté du thème.** Un thème sombre choisi en mode jour ne porte pas cet attribut. Une
+règle `html[data-nuit="oui"]` ne corrige donc jamais un thème sombre, elle corrige le
+mode nuit — ce sont deux choses différentes, et il n'y a que les variables du thème pour
+tenir les deux.
+
+**Connu et pas corrigé** : la pastille du rail est du blanc sur `--red`, soit 4,07 contre
+1 pour du gras de 9,6 px — en dessous des 4,5 attendus. Elle se lit, et changer le rouge
+d'alerte touche tout le site ; c'est noté pour que ce soit su.
+
 ## Ce qui pourrait venir ensuite
 
 - Taper ce qu'on a entendu au lieu de choisir entre trois réponses. Trois réponses, on peut
