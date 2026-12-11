@@ -1442,3 +1442,22 @@ html[data-nuit="oui"] {
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
 }
 .etagere > .mt { margin-top: 0; }
+
+/* Le rappel de sauvegarde, à l'accueil. Il lui fallait quelque chose, parce
+   qu'une carte ordinaire au milieu de cartes ordinaires se saute : c'est le
+   seul bloc de la page qui demande un geste dont l'oubli coûte tout. Mais pas
+   une alerte — le site n'en a pas, et il n'en faut pas une pour un bloc qui
+   paraît une fois tous les quinze jours.
+   Donc l'or, et pas le rouge. Le rouge dit « tu t'es trompée » (.opt.faux,
+   .mauvais, .hist-verdict.faux) et elle ne s'est trompuée en rien. L'or est
+   déjà la couleur de ce qu'elle a gagné — les XP, les yuans, le sceau — et le
+   bloc parle précisément de ne pas le perdre. La marque dit la chose au lieu
+   de crier.
+   Teinte calculée sur la carte du thème, donc juste sur les vingt-deux.
+   Classe à poser par rappelSauvegarde() dans pages.js. */
+.card.rappel-sauve {
+  background-image: none;
+  background-color: color-mix(in srgb, var(--gold) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
+}
+.card.rappel-sauve .grand-em { color: var(--gold); }
