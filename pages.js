@@ -492,7 +492,7 @@ function rappelSauvegarde() {
   const j = sauveJours();
   const tresor = sauveTresor();
   return `
-  <section class="card mt center">
+  <section class="card mt center rappel-sauve">
     <p class="grand-em">💾</p>
     <h3>${j === null ? 'Ta progression n’a jamais été enregistrée' : `Ta dernière sauvegarde a ${j} jours`}</h3>
     <p class="sub">Tout est gardé dans ce navigateur, et nulle part ailleurs : pas de compte, rien sur un serveur. Vider les données du navigateur ou changer d’appareil, et c’est perdu.</p>
