@@ -606,7 +606,7 @@ function listeThemes() {
       // pas encore présenté. Il dit la leçon qui l'ouvrira plutôt que de disparaître.
       if (!ws.length) {
         const apres = typeof rencApres === 'function' ? rencApres(t.id) : 0;
-        return `<div class="tuile vue" aria-disabled="true" style="--c:#8d8d8d;cursor:default">
+        return `<div class="tuile fermee" aria-disabled="true">
         <span class="tuile-em">${t.emoji}</span>
         <span><b>${esc(t.name)}</b><small>${fonds} mots${apres ? ` · s’ouvre à la leçon ${apres}` : ' · pas encore rencontrés'}</small>
         <span class="marques"><i class="marque">🔒 pas encore</i></span></span></div>`;

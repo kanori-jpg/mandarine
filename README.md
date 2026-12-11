@@ -571,6 +571,16 @@ même lot que le changement de taille du volet, avant que la mise en page ne se 
 **Après avoir changé la taille de la fenêtre, il faut rendre la main à la page avant de la
 mesurer** ; sinon on lit un état intermédiaire qui ressemble à un résultat.
 
+**Même famille, trouvé le 11 décembre en vérifiant une tuile fermée : dans un volet caché, une
+transition CSS n’avance jamais.** Le survol était bien actif — `matches(':hover')` vrai — et
+`transform` restait obstinément à l’identité, y compris sur les tuiles ouvertes qui, elles,
+devaient bouger. Ce n’était pas le CSS : `.tuile` porte `transition: transform .14s`, et
+`getComputedStyle` rendait éternellement la valeur de départ. Un `<div>` d’essai sans transition
+bougeait tout de suite. **Couper la transition avant de mesurer une valeur qui en a une** — ou
+montrer le volet — et la mesure redevient vraie : l’ouverte monte bien de −3 px, la fermée reste
+à 0. C’est la troisième fois qu’une lecture intermédiaire se fait passer pour un résultat, après
+l’étirement de la grille et la mesure prise trop tôt.
+
 **Une mesure comme celle-là se paie, et il faut le savoir avant de la prendre.** Pour voir les
 quatre cases du tableau il faut deux états de signet, donc il faut toucher à `S`. Sauver
 `localStorage` avant et le réécrire après **ne suffit pas** : le site enregistre `S` tout seul
