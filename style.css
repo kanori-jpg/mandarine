@@ -456,8 +456,18 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .dico-case b { display: block; font-size: .92rem; margin-top: 3px; }
 .dico-case small { display: block; color: var(--muted); font-size: .72rem; }
 .dico-case.vu { border-color: var(--gold); }
-.dico-case.su { border-color: var(--green); background: #f2fbf6; }
-html[data-nuit="oui"] .dico-case.su { background: #1b2a22; }
+/* La sixième place, trouvée après les cinq autres : celle-ci avait son vert
+   à elle, #f2fbf6 et non #e6f5ec, et c'est pour ça qu'un balayage sur la
+   couleur l'a manquée. Sur six thèmes sombres en mode jour, l'encre tombait
+   entre 1,04 et 1,16.
+   Mais 7 % et non les 13 % d'une réponse juste, parce que la nuance d'origine
+   voulait dire quelque chose : #f2fbf6 est à peu près moitié moins teinté que
+   #e6f5ec (13 % reproduit l'un à un point près, 6,5 % l'autre). Une tuile de
+   mot su dans une grille de résultats n'est pas une bonne réponse qu'on vient
+   de donner : elle se remarque sans s'annoncer. Remplacer la couleur en
+   gardant le pourcentage des autres aurait corrigé la lisibilité en écrasant
+   l'intention. */
+.dico-case.su { border-color: var(--green); background: color-mix(in srgb, var(--green) 7%, var(--card)); }
 .dico-theme { margin-top: 4px; }
 .fiche { text-align: center; }
 .fiche .hz { display: block; }
