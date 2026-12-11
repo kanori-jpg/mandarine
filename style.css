@@ -287,9 +287,21 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
    corriger : une couleur sur sa propre teinte est un pari sur la distance
    entre les deux, et le thème peut la rapprocher autant qu'il veut.
    Les trois passent donc au même patron que .fini — le fond teinté porte la
-   couleur, l'encre reste ordinaire. Elles se distinguent par la teinte, qui
-   est ce qu'on lit d'une pastille du coin de l'œil, et non par l'encre, qui
-   est ce qu'on lit quand on s'arrête dessus.
+   couleur, l'encre reste ordinaire.
+   J'avais écrit ici qu'elles se distinguent par la teinte, lue du coin de
+   l'œil. C'est faux sur trois thèmes, et ma vérification ne pouvait pas le
+   voir : j'avais comparé les trois fonds par inégalité de chaîne, donc un test
+   qui répond « distincts » pour deux couleurs à quatre unités l'une de
+   l'autre. Un test qui ne peut pas échouer ne prouve rien.
+   Mesuré en distance réelle : quand l'accent du thème tombe sur la couleur
+   d'une voisine, les teintes se rejoignent — jade a un accent vert et met
+   « à revoir » à 4 unités sur 765 de « terminé », neige a un accent bleu et
+   met « à revoir » à 9 de « neufs ». Partout ailleurs elles se séparent, et
+   « neufs » et « terminé » gardent 19 unités sur tous les thèmes, puisque
+   c'est l'écart du bleu au vert et qu'il ne dépend d'aucun thème.
+   Pas corrigé, parce qu'aucun pourcentage ne sépare un vert d'un vert : sur
+   ces thèmes c'est le mot de la pastille qui distingue, et elle le porte en
+   entier. La raison juste est donc celle-là, et non celle que j'avais écrite.
    Après, sur les 28 combinaisons : .fini 5,46 à 14,84 · .neuf 5,64 à 14,40 ·
    .revoir 4,52 à 13,90, et les trois fonds restent distincts partout. Le 4,52
    est aster en mode jour, le seul sous 5,2 : son accent est clair, donc la
