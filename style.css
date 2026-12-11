@@ -262,7 +262,7 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
    la seule chose qu'on vient y lire. Donc on lui retire ce qui la fait paraître
    posée — l'ombre, le dégradé, le soulèvement au survol — et on garde l'encre
    entière. La barre passe à --muted plutôt qu'à un gris écrit en dur : elle doit
-   rester lisible sur les quinze thèmes, du papier clair à la nuit.
+   rester lisible sur les quatorze thèmes, du papier clair à la nuit.
    L'opacité est remise à 1 au cas où le HTML porte encore .vue, qui veut dire
    « déjà vu » et non « pas encore » : les deux ne devraient pas se cumuler. */
 .tuile.fermee {
