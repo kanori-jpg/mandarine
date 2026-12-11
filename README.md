@@ -1926,9 +1926,44 @@ règle `html[data-nuit="oui"]` ne corrige donc jamais un thème sombre, elle cor
 mode nuit — ce sont deux choses différentes, et il n'y a que les variables du thème pour
 tenir les deux.
 
-**Connu et pas corrigé** : la pastille du rail est du blanc sur `--red`, soit 4,07 contre
-1 pour du gras de 9,6 px — en dessous des 4,5 attendus. Elle se lit, et changer le rouge
-d'alerte touche tout le site ; c'est noté pour que ce soit su.
+**Le vert avait exactement la même histoire, et elle se termine en trois règles.** `#e6f5ec`,
+le fond d'une bonne réponse, était en dur à cinq endroits — `.opt.juste`, `.ton-btn.juste`,
+`.choix .btn.juste`, `.memo-case.paire`, `.marque.fini` — avec sept règles
+`html[data-nuit="oui"]` qui posaient un fond sombre par-dessus. Même `color-mix`, mêmes 13 %,
+et les sept rattrapages sont partis : une teinte calculée sur `--card` tient les deux axes,
+puisque `--card` connaît et le thème et le mode. État final mesuré sur les 28 combinaisons :
+bonne réponse de 5,46 à 14,84, mauvaise de 5,61 à 14,43, paire du memo et pastille « fini »
+de 5,46 à 14,84.
+
+Les trois règles, qui valent plus que l'épisode :
+
+1. **Un rattrapage ne corrige que l'axe qu'il regarde, et donne au relecteur l'impression
+   que tout est couvert.** C'est ce qui a fait durer les deux défauts : on lit
+   `html[data-nuit="oui"]`, on voit une correction, on passe. Elle corrigeait le mode nuit ;
+   personne ne regardait le thème.
+2. **Remplacer une couleur en dur par une teinte n'est pas une opération mécanique** quand
+   l'élément porte déjà cette couleur en encre. `.marque.fini` est du vert sur du vert : la
+   substitution faite au kilomètre la faisait tomber à **1,77**, pire qu'avant. Vu en
+   mesurant après, pas en s'en doutant. Son fond teinté dit déjà « fini », donc son encre y
+   est redevenue ordinaire.
+3. **Mesurer une classe toute seule, c'est mesurer un état que l'application ne produit
+   peut-être jamais.** `.memo-case.paire` isolée donne 1,14 et semble catastrophique —
+   sauf qu'une paire trouvée est toujours `.vue` aussi (jeux.js ajoute `vue` au retournement
+   et `paire` à l'appariement, sans retirer la première), et `.vue` repasse l'encre en
+   `--ink`. Mesurée dans son vrai état, `.memo-case.vue.paire` ne descend pas sous 5,46. Une
+   fausse alerte coûte le même temps qu'un vrai défaut, et la confiance en plus.
+
+**Connu et pas corrigé**, deux choses. La pastille du rail est du blanc sur `--red`, soit
+4,07 contre 1 pour du gras de 9,6 px — en dessous des 4,5 attendus ; elle se lit, et changer
+le rouge d'alerte touche tout le site. Et **une sixième place porte encore le même défaut**,
+trouvée le 11 décembre 2026 en vérifiant la cinquième : `.dico-case.su`, la tuile d'un mot
+maîtrisé dans le dictionnaire, a son propre vert en dur — `#f2fbf6`, et pas `#e6f5ec`, ce qui
+est précisément pourquoi la recherche de la couleur l'a manquée. Avec son rattrapage
+`html[data-nuit="oui"]` ligne 460. Mesuré : l'encre tombe entre 1,04 et 1,16 sur six thèmes
+en mode jour (nuit, glycine, prunier, feux, brume, aster) et le nom du thème, en `--muted`,
+passe sous 4,5 sur sept. Ce n'est pas une substitution mécanique : `#f2fbf6` est plus pâle
+que le vert d'une bonne réponse, donc le pourcentage de la teinte est un choix de dessin, pas
+une copie.
 
 ## Ce qui pourrait venir ensuite
 
