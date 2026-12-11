@@ -1953,17 +1953,55 @@ Les trois règles, qui valent plus que l'épisode :
    `--ink`. Mesurée dans son vrai état, `.memo-case.vue.paire` ne descend pas sous 5,46. Une
    fausse alerte coûte le même temps qu'un vrai défaut, et la confiance en plus.
 
-**Connu et pas corrigé**, deux choses. La pastille du rail est du blanc sur `--red`, soit
-4,07 contre 1 pour du gras de 9,6 px — en dessous des 4,5 attendus ; elle se lit, et changer
-le rouge d'alerte touche tout le site. Et **une sixième place porte encore le même défaut**,
-trouvée le 11 décembre 2026 en vérifiant la cinquième : `.dico-case.su`, la tuile d'un mot
-maîtrisé dans le dictionnaire, a son propre vert en dur — `#f2fbf6`, et pas `#e6f5ec`, ce qui
-est précisément pourquoi la recherche de la couleur l'a manquée. Avec son rattrapage
-`html[data-nuit="oui"]` ligne 460. Mesuré : l'encre tombe entre 1,04 et 1,16 sur six thèmes
-en mode jour (nuit, glycine, prunier, feux, brume, aster) et le nom du thème, en `--muted`,
-passe sous 4,5 sur sept. Ce n'est pas une substitution mécanique : `#f2fbf6` est plus pâle
-que le vert d'une bonne réponse, donc le pourcentage de la teinte est un choix de dessin, pas
-une copie.
+**La sixième place, et une quatrième règle qui sort du dosage.** `.dico-case.su`, la tuile
+d'un mot maîtrisé dans le dictionnaire, avait son propre vert en dur — `#f2fbf6`, et pas
+`#e6f5ec`, ce qui est précisément pourquoi la recherche de la couleur l'avait manquée. L'encre
+y tombait entre 1,04 et 1,16 sur six thèmes en mode jour. Et le remède n'était pas la recette
+des cinq autres : **13 % de `--green` sur du blanc reproduit `#e6f5ec` à un point près par
+canal, et il faut descendre à 6,5 % pour retrouver `#f2fbf6`.** La nuance d'origine n'était
+donc pas une approximation, c'était un rapport de moitié — une tuile de mot su dans une grille
+de résultats n'est pas une bonne réponse qu'on vient de donner. D'où 7 %, et l'encre remonte
+de 5,63 à 15,82 sur les 28 combinaisons.
+
+4. **Une couleur en dur peut porter une intention, et le dosage est où elle se cache.** Avant
+   de remplacer, calculer ce que la valeur d'origine valait en pourcentage : si ce n'est pas
+   le même que celui des voisines, la différence était voulue. Un remplacement mécanique
+   aurait corrigé la lisibilité en écrasant l'intention, et personne n'aurait su qu'elle avait
+   existé.
+
+**Connu et pas corrigé**, trois choses, toutes mesurées le 11 décembre 2026.
+
+**La pastille du rail** est du blanc sur `--red`, soit 4,07 contre 1 pour du gras de 9,6 px.
+Elle se lit, et changer le rouge d'alerte touche tout le site.
+
+**`.marque.neuf` est la septième place**, et elle cumule les deux pièges : `#e9f3ff` en dur
+*et* `var(--blue)` en encre, donc du bleu sur du bleu. Mesurée **4,27 sur les 28
+combinaisons** — la même valeur partout, ce qui est la signature d'une règle qui ne connaît
+ni le thème ni le mode. Juste sous le seuil, pour un gras de 11 px. La corriger demande le
+même arbitrage que `.marque.fini` : une teinte sur `--card` lui ferait perdre son encre bleue,
+qui est ce qui distingue « neuf » de « à revoir ».
+
+**Et `--muted` est sous le seuil bien plus largement qu'il n'y paraissait.** La mesure sur la
+seule tuile du dictionnaire donnait trois thèmes ; en mesurant `--muted` contre les trois
+surfaces où le texte secondaire se pose vraiment, c'est **dix thèmes sur quatorze**, tous en
+mode jour :
+
+| sur | thèmes sous 4,5 | au pire |
+|---|---|---|
+| `--card` | brume 4,30 · zhumo 3,94 · aster 3,80 | 3,80 |
+| `--bg` | encre 4,39 · neige 4,28 · zhumo 3,58 | 3,58 |
+| `--bg2` | jade 4,15 · lanterne 4,08 · pivoine 4,04 · cerisier 3,98 · glycinejour 3,95 · encre 3,87 · neige 3,71 · zhumo 3,05 | 3,05 |
+
+Donc tous les `.sub`, tous les `small` et la pastille `.marque` du site, sur toutes les pages.
+Ce n'est pas le dictionnaire : la tuile `su` coûte un dixième (3,68 contre 3,80 sur aster), le
+reste était là avant elle. **La leçon de méthode : un chiffre mesuré sur un élément décrit
+l'élément, pas la variable.** Pour conclure sur une variable, il faut la mesurer contre chaque
+surface où elle se pose — et `--bg2`, la pire des trois, est celle qu'on oublie parce qu'elle
+ne porte presque rien d'autre que du texte secondaire.
+
+Relever `--muted` est une décision de dessin et pas une correction : chaque texte secondaire
+de ces thèmes devient plus présent, et la direction diffère — éclaircir sur les sombres,
+assombrir sur les clairs.
 
 ## Ce qui pourrait venir ensuite
 
