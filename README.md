@@ -1346,6 +1346,33 @@ Un détail qui n'en est pas un : `.sceau::before` pose un halo couleur papier de
 titre. On ne le voit pas, mais sans lui une branche ou une lune qui passe au mauvais endroit
 rend 中文 illisible. Les maquettes avaient le même.
 
+### La colonne vertébrale de l'accueil
+
+Règle de Design, formulée le 11 décembre 2026 en rangeant le rappel de sauvegarde, et qui
+vaut pour tout ce qu'on ajoutera à cette page : **l'accueil a une colonne vertébrale — ce
+qu'elle vient faire aujourd'hui — et tout ce qui est épisodique se range en dessous, si
+important soit-il.** Le sceau, le mot du jour, le programme du jour : ça, c'est la colonne.
+Un bloc qui paraît une fois sur quinze ne doit jamais repousser vers le bas celui qu'elle
+vient voir tous les jours.
+
+C'est pour ça que le rappel de sauvegarde est sous le programme et non au-dessus, alors
+qu'il est le seul bloc de la page dont l'oubli coûte tout. Et c'est pour ça qu'il porte une
+teinte : **la marque compense la position basse sans la disputer.**
+
+La teinte, elle, suit une autre règle, qui est de langage et non de place : **le rouge de ce
+site veut dire « tu t'es trompée »** — `.opt.faux`, `.mauvais`, le verdict d'une histoire
+ratée. Devant un rappel de sauvegarde elle ne s'est trompée en rien, elle n'a simplement pas
+encore fait quelque chose. D'où l'or (`.card.rappel-sauve`), qui est déjà la couleur de ce
+qu'elle a gagné — les XP, les yuans, le sceau — et le bloc parle précisément de ne pas le
+perdre. La marque dit la chose au lieu de crier. Mesuré sur les 28 combinaisons de thème et
+de mode : le texte du bloc va de 4,71 à 15,54 contre son fond, aucune sous 4,5.
+
+Dernière chose, tirée du même rangement : **un bloc qui demande un geste doit contenir le
+geste.** Le rappel existe parce que la sauvegarde ne se faisait jamais ; renvoyer vers *Mes
+progrès* pour y chercher le bon bouton réintroduisait exactement la friction qui a causé le
+problème. D'où le seul bouton de toute la page d'accueil, et la seule ligne de JavaScript
+après son rendu.
+
 ### Les deux affiches en cursive, et la police de titre
 
 Il restait une chose des maquettes : les polices. Vérification faite, elles ne
