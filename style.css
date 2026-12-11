@@ -277,8 +277,32 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .tuile.vue { opacity: .72; }
 .marques { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
 .marque { background: var(--bg2); color: var(--muted); font-style: normal; font-size: .7rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
-.marque.revoir { background: var(--accent-soft); color: var(--accent); }
-.marque.neuf { background: #e9f3ff; color: var(--blue); }
+/* Les trois pastilles d'une tuile. Mesurées ensemble, elles ne tenaient pas :
+   .neuf était #e9f3ff en dur avec --blue en encre, 4,27 sur les 28
+   combinaisons — la même valeur partout, signature d'une règle qui ne
+   connaît ni le thème ni le mode. Et .revoir, qui suivait pourtant l'idiome
+   maison --accent-soft / --accent, était la pire des quatre : de 2,56 à 11,84,
+   sous le seuil sur douze combinaisons (jade 3,45, lanterne en nuit 3,14).
+   L'idiome n'était donc pas le modèle à suivre, c'était le prochain à
+   corriger : une couleur sur sa propre teinte est un pari sur la distance
+   entre les deux, et le thème peut la rapprocher autant qu'il veut.
+   Les trois passent donc au même patron que .fini — le fond teinté porte la
+   couleur, l'encre reste ordinaire. Elles se distinguent par la teinte, qui
+   est ce qu'on lit d'une pastille du coin de l'œil, et non par l'encre, qui
+   est ce qu'on lit quand on s'arrête dessus.
+   Après, sur les 28 combinaisons : .fini 5,46 à 14,84 · .neuf 5,64 à 14,40 ·
+   .revoir 4,52 à 13,90, et les trois fonds restent distincts partout. Le 4,52
+   est aster en mode jour, le seul sous 5,2 : son accent est clair, donc la
+   teinte éclaircit une carte sombre et se rapproche de l'encre. C'est la
+   limite du procédé — il passe, sans marge. */
+.marque.revoir {
+  background: color-mix(in srgb, var(--accent) 13%, var(--card));
+  color: var(--ink);
+}
+.marque.neuf {
+  background: color-mix(in srgb, var(--blue) 13%, var(--card));
+  color: var(--ink);
+}
 /* Celle-ci porte du vert SUR du vert, et c'est pour ça qu'elle a son propre
    mélange : avec un fond teinté et --green brut en encre, le contraste tombait
    à 1,77 sur les thèmes sombres — j'ai mesuré après avoir remplacé le #e6f5ec
