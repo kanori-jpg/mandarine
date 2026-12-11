@@ -511,9 +511,9 @@ function progres() {
 
   <section class="card mt">
     <h3>Le vocabulaire</h3>
-    <p class="sub">${vus} mot${vus > 1 ? 's' : ''} rencontré${vus > 1 ? 's' : ''}, ${sus} maîtrisé${sus > 1 ? 's' : ''} sur ${WORDS.length}.</p>
+    <p class="sub">${vus} mot${vus > 1 ? 's' : ''} commencé${vus > 1 ? 's' : ''}, ${sus} maîtrisé${sus > 1 ? 's' : ''}, sur les ${cartesDe(WORDS).length} que ton parcours t’a fait rencontrer${WORDS.length > cartesDe(WORDS).length ? ` — le site en a ${WORDS.length} en tout, les autres viendront` : ''}.</p>
     <div class="themes-barres">
-      ${THEMES.map((t) => { const ws = themeWords(t.id), m = mastered(ws); return `<a class="tb" href="#/cartes/${t.id}"><span>${t.emoji} ${esc(t.name)}</span><span class="tb-j"><i style="width:${Math.round((m / Math.max(1, ws.length)) * 100)}%"></i></span><small>${m}/${ws.length}</small></a>`; }).join('')}
+      ${THEMES.filter((t) => cartesDu(t.id).length).map((t) => { const ws = cartesDu(t.id), m = mastered(ws); return `<a class="tb" href="#/cartes/${t.id}"><span>${t.emoji} ${esc(t.name)}</span><span class="tb-j"><i style="width:${Math.round((m / Math.max(1, ws.length)) * 100)}%"></i></span><small>${m}/${ws.length}</small></a>`; }).join('')}
     </div>
   </section>
 

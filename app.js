@@ -69,6 +69,17 @@ THEMES.push({ id: 'expressions', name: 'Phrases utiles', emoji: '💬', niveau: 
 THEMES.push({ id: 'lecons', name: 'Mots des leçons', emoji: '📖', niveau: 2, words: LECONS.flatMap((l) => l.mots || []) });
 const motDe = (hz) => WORDS.find((w) => w.hz === hz);
 const themeWords = (id) => (!id || id === 'tout' ? WORDS : id === 'mesmots' ? WORDS.filter((w) => w.theme === 'mesmots') : WORDS.filter((w) => w.theme === id));
+/* Les cartes ne contiennent que le vocabulaire déjà rencontré — c'est rencontres.js qui
+   sait ce que le site a mis sous les yeux et quand. Le filtre est ici et pas dans
+   themeWords : la page d'une leçon montre les dix mots de son thème, et le parcours
+   demande 80 % d'un thème su ; ces deux-là doivent continuer de voir le thème entier. */
+const cartesDe = (list) => {
+  if (typeof rencontres !== 'function') return list;
+  const vus = rencontres();
+  return list.filter((w) => vus.has(w.hz));
+};
+const cartesDu = (theme) => cartesDe(themeWords(theme));
+
 const themeName = (id) => (!id || id === 'tout' ? 'Tous les thèmes'
   : id === 'resistent' ? 'Les mots qui résistent'
     : (THEMES.find((t) => t.id === id) || { name: 'Thème' }).name);
@@ -76,10 +87,10 @@ const themeName = (id) => (!id || id === 'tout' ? 'Tous les thèmes'
 /* Les mots qu'on rate le plus. « Mes progrès » les affichait depuis toujours, mais sans rien
    pour les travailler : on regardait la liste de ses fautes sans pouvoir s'y remettre.
    C'est une série de cartes comme une autre, sauf qu'elle ne vient d'aucun thème. */
-const motsQuiResistent = (n = 12) => Object.keys(S.erreurs)
+const motsQuiResistent = (n = 12) => cartesDe(Object.keys(S.erreurs)
   .sort((a, b) => S.erreurs[b] - S.erreurs[a])
   .map(motDe)
-  .filter(Boolean)
+  .filter(Boolean))
   .slice(0, n);
 
 /* ============ Sauvegarde ============ */
@@ -91,12 +102,21 @@ const defaults = () => ({
   sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, roman: {}, romanOu: 0, mur: {}, murOu: 0, pluie: {}, pluieOu: 0, jours: {}, joursOu: 0, ecart: {}, ecartOu: 0, parler: {}, enquete: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
   voixHumaines: true, voixRefusees: {}, hskCible: null, hskCopies: [],
   pcFaites: null, pcJour: null,   // combien d'étapes du parcours étaient acquises, et le jour où ça a bougé
+  cartesRaz: 0,                   // les cartes ont-elles été remises à zéro (voir plus bas)
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
 S.best = Object.assign(defaults().best, S.best);
 S.stats = Object.assign(defaults().stats, S.stats);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* tant pis */ } };
+
+/* Les cartes remises à zéro, une fois, sur chaque appareil. Les boîtes contenaient le
+   vocabulaire de tout le site, hôpital et marché de nuit compris, et les mots jamais vus
+   repartaient dans la première boîte à chaque séance : la progression ne voulait plus rien
+   dire. On repart de ce qui a été rencontré (rencontres.js). Les erreurs partent avec, sans
+   quoi « les mots qui résistent » resterait une liste de mots inconnus.
+   L'XP, les yuans, les badges, les leçons et les lectures ne sont pas touchés. */
+if (!S.cartesRaz) { S.cards = {}; S.erreurs = {}; S.cartesRaz = 1; save(); }
 
 // « Mes mots » : le vocabulaire qu'on ajoute soi-même
 function inscrireMot([hz, py, fr]) {
@@ -432,7 +452,7 @@ function accueil() {
   const auj = dayKey();
   const todayXp = S.days[auj] || 0, pct = Math.min(100, Math.round((todayXp / S.goal) * 100));
   const due = WORDS.filter((x) => S.cards[x.hz] && isDue(x)).length;
-  const nouveaux = WORDS.filter((x) => !S.cards[x.hz]).length;
+  const nouveaux = cartesDe(WORDS).filter((x) => !S.cards[x.hz]).length;
   const h = new Date().getHours();
   const salut = h < 11 ? ['早上好', 'zǎoshang hǎo', 'Bonjour'] : h < 14 ? ['中午好', 'zhōngwǔ hǎo', 'Bon midi'] : h < 18 ? ['下午好', 'xiàwǔ hǎo', 'Bon après-midi'] : h < 23 ? ['晚上好', 'wǎnshang hǎo', 'Bonsoir'] : ['晚安', 'wǎn’ān', 'Bonne nuit'];
   const jour = Math.floor(Date.now() / 864e5);
@@ -540,7 +560,7 @@ function cartes(theme) {
     if (!rates.length) { location.hash = '#/progres'; return; }
     return serieCartes(theme, shuffle(rates));
   }
-  const tous = themeWords(theme);
+  const tous = cartesDu(theme);
   if (!tous.length) { location.hash = '#/cartes'; return; }
   const dus = tous.filter(isDue);
   if (!dus.length) {
@@ -563,21 +583,38 @@ function cartes(theme) {
 routes.cartes = cartes;
 
 function listeThemes() {
-  const total = WORDS.length, sus = mastered();
+  const pool = cartesDe(WORDS), total = pool.length, sus = mastered(pool);
   app.innerHTML = `
   <h2>Mes cartes <span lang="zh-CN" class="h2-zh">卡片</span></h2>
   <p class="sub">Chaque mot revu au bon moment : un jour, deux jours, quatre jours… jusqu’à ce qu’il tienne tout seul.</p>
   <section class="card">
-    <div class="row entre"><b>${sus} / ${total} mots maîtrisés</b><a class="btn" href="#/cartes/tout">Tout réviser</a></div>
-    <div class="jauge"><i style="width:${Math.round((sus / total) * 100)}%"></i></div>
+    <div class="row entre"><b>${sus} / ${total} mot${total > 1 ? 's' : ''} maîtrisé${total > 1 ? 's' : ''}</b>${total ? `<a class="btn" href="#/cartes/tout">Tout réviser</a>` : ''}</div>
+    <div class="jauge"><i style="width:${Math.round((sus / Math.max(1, total)) * 100)}%"></i></div>
+    <p class="sub">${total ? `${total} mot${total > 1 ? 's' : ''} rencontré${total > 1 ? 's' : ''} sur les ${WORDS.length} du site.` : 'Rien encore.'} Un mot n’entre ici que le jour où une leçon, une lecture ou le parcours te l’a montré — on ne révise pas un mot qu’on n’a jamais vu.</p>
   </section>
+  ${total ? '' : `<section class="card mt center">
+    <p class="grand-em">🌱</p>
+    <p>Tes cartes sont vides, et c’est normal : elles se remplissent toutes seules.</p>
+    <p class="sub">Fais la première leçon — ses mots, les phrases de son dialogue et les dix mots de son thème arrivent ici le soir même.</p>
+    <div class="row centre"><a class="btn" href="#/parcours">🧭 Mon parcours</a><a class="btn ghost" href="#/lecons">📖 Les leçons</a></div>
+  </section>`}
   <div class="grille mt">
     ${THEMES.map((t) => {
-      const ws = themeWords(t.id), m = mastered(ws), d = ws.filter((w) => S.cards[w.hz] && isDue(w)).length, nv = ws.filter((w) => !S.cards[w.hz]).length;
+      const ws = cartesDu(t.id), m = mastered(ws), d = ws.filter((w) => S.cards[w.hz] && isDue(w)).length, nv = ws.filter((w) => !S.cards[w.hz]).length;
+      const fonds = themeWords(t.id).length, aVenir = fonds - ws.length;
+      // Un thème fermé reste visible : rien n'est perdu, c'est seulement que le site ne l'a
+      // pas encore présenté. Il dit la leçon qui l'ouvrira plutôt que de disparaître.
+      if (!ws.length) {
+        const apres = typeof rencApres === 'function' ? rencApres(t.id) : 0;
+        return `<div class="tuile vue" aria-disabled="true" style="--c:#8d8d8d;cursor:default">
+        <span class="tuile-em">${t.emoji}</span>
+        <span><b>${esc(t.name)}</b><small>${fonds} mots${apres ? ` · s’ouvre à la leçon ${apres}` : ' · pas encore rencontrés'}</small>
+        <span class="marques"><i class="marque">🔒 pas encore</i></span></span></div>`;
+      }
       return `<a class="tuile" href="#/cartes/${t.id}" style="--c:${t.id === 'mesmots' ? '#e8a33d' : '#3c6fd1'}">
         <span class="tuile-em">${t.emoji}</span>
-        <span><b>${esc(t.name)}</b><small>${ws.length} mots · ${m} sus</small>
-        <span class="marques">${d ? `<i class="marque revoir">${d} à revoir</i>` : ''}${nv ? `<i class="marque neuf">${nv} neufs</i>` : ''}${m === ws.length ? '<i class="marque fini">terminé</i>' : ''}</span></span></a>`;
+        <span><b>${esc(t.name)}</b><small>${ws.length} mot${ws.length > 1 ? 's' : ''} · ${m} sus</small>
+        <span class="marques">${d ? `<i class="marque revoir">${d} à revoir</i>` : ''}${nv ? `<i class="marque neuf">${nv} neuf${nv > 1 ? 's' : ''}</i>` : ''}${m === ws.length ? '<i class="marque fini">terminé</i>' : ''}${aVenir > 0 ? `<i class="marque">+${aVenir} à venir</i>` : ''}</span></span></a>`;
     }).join('')}
   </div>
   <section class="card mt">
@@ -590,13 +627,21 @@ function listeThemes() {
       <button class="btn" id="mmAdd">Ajouter</button>
     </div>
     ${S.mesMots.length ? `<ul class="mes-mots">${S.mesMots.map(([hz, py, fr]) => `<li>${HZ(hz, '', py)} ${PY(py)} — ${esc(fr)} <button class="lien-x" data-oubli="${esc(hz)}" title="Retirer">✕</button></li>`).join('')}</ul>` : ''}
-  </section>`;
+  </section>
+  ${Object.keys(S.cards).length ? `<div class="row centre mt"><button class="btn ghost petit" id="cartesRaz">↺ Remettre mes cartes à zéro</button></div>
+  <p class="sub centre">Toutes les boîtes reviennent à la première. Les mots, eux, restent là.</p>` : ''}`;
   $('#mmAdd').onclick = () => {
     const hz = $('#mmHz').value.trim(), py = $('#mmPy').value.trim(), fr = $('#mmFr').value.trim();
     if (!hz || !fr) { toast('Il manque le caractère ou le sens.'); return; }
     if (ajouterMesMots([hz, py, fr])) { toast('Mot ajouté à tes cartes.'); listeThemes(); }
   };
   $$('[data-oubli]').forEach((b) => (b.onclick = () => { retirerMesMots(b.dataset.oubli); listeThemes(); }));
+  const raz = $('#cartesRaz');
+  if (raz) raz.onclick = () => {
+    if (!confirm('Remettre toutes les cartes dans la première boîte ? Les mots rencontrés restent, mais ce qui était su est à revoir. Ton XP, tes yuans et tes leçons ne bougent pas.')) return;
+    S.cards = {}; S.erreurs = {}; save(); majRail(); listeThemes();
+    toast('Les cartes repartent de zéro.');
+  };
 }
 
 function serieCartes(theme, liste) {

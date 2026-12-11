@@ -33,7 +33,7 @@ hors connexion fonctionnent.
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
 | **Grammaire** | 100 points rangés en 9 familles, du « pas de conjugaison » au 连…都 de l’insistance |
-| **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger, et une série à part pour **les mots qui résistent** — ceux qu’on rate le plus, tous thèmes mêlés |
+| **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger, et une série à part pour **les mots qui résistent** — ceux qu’on rate le plus, tous thèmes mêlés. **Un mot n’y entre que le jour où le site l’a montré** : les thèmes qu’on n’a pas atteints restent fermés, avec la leçon qui les ouvrira |
 | **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères — et 1092 de plus que seules les lectures glosent, cherchables aussi, chacun avec l’endroit où on l’a rencontré |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
 | **Découvrir** | 10 pages de culture, les 成语 à quatre caractères |
@@ -62,6 +62,7 @@ documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (
 annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
 lexique.js      récolté au démarrage : tous les mots que les lectures glosent, et d'où ils viennent
+rencontres.js   ce que le site a déjà montré : les cartes ne contiennent que ça
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
@@ -114,6 +115,71 @@ fins** de « À toi de parler ». Leurs mots sont cherchables comme les autres, 
 page de tête de l'œuvre — un dictionnaire n'a pas à vendre la mèche.
 
 Rien à fabriquer et rien à tenir à jour : une histoire ajoutée entre dans le lexique toute seule.
+
+## Les cartes ne donnent que ce qu'on a rencontré
+
+Jusqu'au 11 décembre 2026, « Mes cartes » contenait **les 1266 mots du site d'un seul bloc**, dès
+la première visite : le vocabulaire de l'hôpital et du marché de nuit arrivait dans la série du
+jour pendant qu'on en était à la troisième leçon. Deux choses n'allaient pas. On ne *révise* pas un
+mot qu'on n'a jamais vu, on le devine ; et la répétition espacée n'avait plus rien à espacer,
+puisque chaque mot inconnu repartait dans la première boîte à chaque passage. Le compteur disait
+« 12 / 1266 mots maîtrisés » et c'était, en plus d'être décourageant, faux dans son principe.
+
+`rencontres.js` répond à une seule question : **le site a-t-il déjà mis ce mot sous les yeux ?**
+Quatre portes, et une règle pour les phrases.
+
+- Une **leçon faite** donne ses mots nouveaux, tout ce que son dialogue contient, et **les dix mots
+  de son thème que sa page montre**. Cette page disait déjà « ces mots reviendront dans tes
+  cartes » : c'est maintenant vrai dans ce sens-là aussi.
+- Une **lecture faite** — histoire, chapitre de l'un des cinq romans, scène, chapitre d'enquête,
+  document — donne les mots qu'elle glose. Son texte, lui, n'est pas dépouillé : il est écrit avec
+  le vocabulaire de ce qui précède, donc déjà rencontré.
+- Un **thème que le parcours a ouvert** donne tous ses mots. Sans cette porte, l'étape de thème
+  serait infaisable : il lui faut 80 % du thème su, donc il faut bien que le thème existe. C'est la
+  leçon après laquelle `pcSemer` le sème qui l'ouvre — « Se saluer » à la leçon 3, « Dire et
+  raconter » à la 122 — et **pas l'étape courante**, qui peut reculer : remettre les cartes à zéro
+  défait les étapes de thème, et un thème déjà travaillé se serait refermé sous les pieds.
+- **« Mes mots »** et tout mot qui a déjà une carte : ce qui est entré ne ressort jamais.
+
+Restaient les **phrases utiles** (`EXPRESSIONS`), que rien ne présente : aucune leçon ne les donne,
+aucune étape ne les ouvre, et sept d'entre elles seraient restées fermées pour toujours. Une phrase
+arrive donc quand on connaît **tous les mots qui la composent** — 我会说一点儿中文。le jour où 我,
+会, 说, 一点儿 et 中文 sont tous rencontrés, ce qui est exactement le moment où elle sert. Le
+découpage est celui des lectures (le plus long gagne, fenêtre de quatre caractères), en excluant la
+phrase elle-même : 我饿了。est dans le vocabulaire et s'attendrait indéfiniment.
+
+**Vérifié en bout de course : rien n'est hors d'atteinte.** Les 124 leçons faites, le filtre laisse
+passer les 1266 mots, pas 1251. C'est la propriété à retenir si on touche à ce fichier : une porte
+mal posée ne se voit pas tout de suite, elle enferme quinze mots pour toujours. La mesure tient en
+une ligne dans la console, et il faut la refaire après tout ajout de vocabulaire :
+
+```js
+LECONS.forEach((l) => (S.lecons[l.id] = true));
+WORDS.filter((w) => !rencontres().has(w.hz)).map((w) => w.hz);   // doit rendre []
+```
+
+Les ordres de grandeur : **0 mot** sur un profil neuf, **207** après dix leçons, 1266 à la fin. Le
+calcul tient en 2 ms sur le profil le plus chargé, donc il n'est pas mis en cache — un cache aurait
+demandé une clé, et la clé aurait raté le passage « chapitre ouvert » → « chapitre lu ».
+
+**Le filtre est posé dans `cartesDe` / `cartesDu` (app.js) et pas dans `themeWords`.** C'est
+délibéré : la page d'une leçon montre les dix mots de son thème, et le parcours compte 80 % d'un
+thème — ces deux-là doivent continuer de voir le thème entier. Les jeux, le dictionnaire, le
+caractère caché du jour et la page HSK aussi : ils font découvrir, ils ne révisent pas.
+
+Un **thème fermé reste visible** sur `#/cartes`, grisé, avec le nombre de mots qui attendent et la
+leçon qui l'ouvrira. Rien n'a disparu, et on voit ce qui vient. Les thèmes à moitié ouverts portent
+un « +6 à venir » discret.
+
+La progression a été **remise à zéro en même temps**, une fois par appareil (`S.cartesRaz`), parce
+que les boîtes d'avant comptaient des mots jamais vus. `S.cards` et `S.erreurs` repartent de rien —
+les erreurs avec, sinon « les mots qui résistent » serait une liste de mots inconnus. L'XP, les
+yuans, les badges, les leçons et les lectures ne sont pas touchés. Un bouton **↺ Remettre mes cartes
+à zéro** en bas de `#/cartes` fait la même chose à la demande, sans avoir à redemander.
+
+**Conséquence à connaître :** une remise à zéro défait les étapes de thème du parcours, qui se
+lisent dans `S.cards`. Le chemin recule de quelques pas, et c'est cohérent — il redemande les
+séances de cartes qui n'ont plus eu lieu.
 
 ## Les conventions
 
@@ -543,6 +609,14 @@ qu’il affiche `ecart:15`. Le garde ci-dessus est la bonne façon d’inspecter
 l’inspection inoffensive par construction, au lieu de l’espérer. La
 seule façon sûre est de mesurer dans un profil vide, ou de ne pas écrire dans `S` du tout :
 `monteeDe()` et les libellés de boutons se calculent à froid, sans rendre la page.
+
+**Et un profil vide s'obtient sans rien effacer : il suffit de changer d'origine.** Le serveur
+local répond aussi bien sur `http://127.0.0.1:8098/` que sur `http://localhost:8098/`, et pour un
+navigateur ce sont **deux origines sans rapport** — deux `localStorage`, deux service workers, deux
+profils. C'est là qu'il faut faire les essais qui touchent à `S` : poser des leçons faites,
+mesurer des hauteurs, vider les cartes, tout casser. Les profils de la lectrice, `localhost` et
+`kanori-jpg.github.io`, ne sont même pas atteignables depuis cette page-là. La séparation est
+garantie par le navigateur, pas par la prudence de celui qui tape.
 
 **Une règle pour les mesures à venir, qui nous a coûté deux allers-retours :** dire quelle
 boîte on mesure. `main` et `body.scrollHeight` diffèrent ici de 54 px — le bandeau et les
