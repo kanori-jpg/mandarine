@@ -439,6 +439,74 @@ function grammaire(id) {
 }
 routes.grammaire = grammaire;
 
+/* ============ Le rappel de sauvegarde ============
+   Toute la progression tient dans le localStorage d'un seul navigateur : pas de compte, pas
+   de serveur, rien qui sorte d'ici. C'est ce qui rend le site sûr, et c'est aussi ce qui le
+   rend fragile — vider les données du navigateur, changer de téléphone, et quatre mois de
+   travail n'existent plus. Le remède existait déjà (« 💾 Enregistrer un fichier », sur Mes
+   progrès) et la date du dernier enregistrement était même gardée dans `S.lastExport`… sans
+   que rien ne s'en serve. On ne sauvegarde pas une chose à laquelle on ne pense pas.
+
+   D'où ce rappel, à l'accueil, sous le programme du jour. Il ne paraît que quand il a lieu
+   d'être — jamais enregistré, ou plus de quinze jours — et il dit ce qu'il y a à perdre en
+   chiffres plutôt qu'en principe. Le bouton enregistre sur place : y aller en deux pages,
+   c'est déjà une occasion de remettre à demain.
+
+   Il n'est pas refermable, et c'est voulu : il disparaît en enregistrant, ce qui prend deux
+   secondes, et revient quinze jours plus tard. Une croix n'aurait fait que déplacer l'oubli. */
+
+const SAUVE_JOURS = 15;
+
+/* L'enregistrement, sorti de la page « Mes progrès » pour que le rappel s'en serve aussi.
+   Le fichier est fabriqué et téléchargé par le navigateur : il ne part nulle part. */
+function enregistrerFichier() {
+  S.lastExport = Date.now(); save();
+  const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `zhongwen-${dayKey()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Fichier enregistré.');
+}
+
+const sauveJours = () => (S.lastExport ? Math.floor((Date.now() - S.lastExport) / 864e5) : null);
+// Rien à rappeler tant qu'il n'y a rien à perdre : un profil tout neuf n'est pas en danger.
+const sauveAPerdre = () => S.xp >= 40 || Object.keys(S.lecons).length > 0;
+const sauveDue = () => { if (!sauveAPerdre()) return false; const j = sauveJours(); return j === null || j >= SAUVE_JOURS; };
+
+// Ce qu'il y a à perdre, en chiffres. « Ta progression » ne dit rien ; « 391 XP, 12 leçons,
+// 207 cartes » se regarde deux fois.
+function sauveTresor() {
+  const b = [];
+  if (S.xp) b.push(`${S.xp} XP`);
+  const nl = Object.keys(S.lecons).length; if (nl) b.push(`${nl} leçon${nl > 1 ? 's' : ''}`);
+  const nc = Object.keys(S.cards).length; if (nc) b.push(`${nc} carte${nc > 1 ? 's' : ''}`);
+  const ng = Object.keys(S.gram || {}).length; if (ng) b.push(`${ng} point${ng > 1 ? 's' : ''} de grammaire`);
+  const ns = S.streak && streakNow(); if (ns) b.push(`${ns} jour${ns > 1 ? 's' : ''} d’affilée`);
+  return b.join(' · ');
+}
+
+function rappelSauvegarde() {
+  if (!sauveDue()) return '';
+  const j = sauveJours();
+  const tresor = sauveTresor();
+  return `
+  <section class="card mt center">
+    <p class="grand-em">💾</p>
+    <h3>${j === null ? 'Ta progression n’a jamais été enregistrée' : `Ta dernière sauvegarde a ${j} jours`}</h3>
+    <p class="sub">Tout est gardé dans ce navigateur, et nulle part ailleurs : pas de compte, rien sur un serveur. Vider les données du navigateur ou changer d’appareil, et c’est perdu.</p>
+    ${tresor ? `<p><b>${esc(tresor)}</b></p>` : ''}
+    <div class="row centre"><button class="btn" id="rappelSauve">💾 Enregistrer un fichier</button></div>
+    <p class="sub">Le fichier reste sur ton appareil. Pour le remettre : <a href="#/progres">Mes progrès → Restaurer</a>.</p>
+  </section>`;
+}
+
+function brancherRappelSauve() {
+  const b = $('#rappelSauve');
+  if (b) b.onclick = () => { enregistrerFichier(); accueil(); };
+}
+
 /* ============ Découvrir ============ */
 function decouvrir(id) {
   if (id) {
@@ -550,23 +618,16 @@ function progres() {
       <button class="btn red" id="remise">Tout remettre à zéro</button>
       <input type="file" id="fichier" accept=".json" hidden>
     </div>
-    ${S.lastExport ? `<p class="sub">Dernière sauvegarde : ${new Date(S.lastExport).toLocaleString('fr-FR')}</p>` : ''}
+    ${S.lastExport
+      ? `<p class="sub">Dernière sauvegarde : ${new Date(S.lastExport).toLocaleString('fr-FR')}${sauveJours() ? ` — il y a ${sauveJours()} jour${sauveJours() > 1 ? 's' : ''}` : ' — aujourd’hui'}</p>`
+      : '<p class="sub">Jamais enregistrée.</p>'}
   </section>
   <p class="sub center mt"><a href="#/credits">Crédits et mentions</a></p>`;
 
   $('#objectif').onchange = (e) => { S.goal = Math.max(10, Math.min(300, +e.target.value || 40)); save(); toast('Objectif mis à jour.'); };
   $('#optPy').onchange = (e) => { S.sansPinyin = e.target.checked; save(); };
   $('#optTrad').onchange = (e) => { S.trad = e.target.checked; save(); };
-  $('#exporter').onclick = () => {
-    S.lastExport = Date.now(); save();
-    const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `zhongwen-${dayKey()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('Fichier enregistré.');
-  };
+  $('#exporter').onclick = () => { enregistrerFichier(); progres(); };
   $('#importer').onclick = () => $('#fichier').click();
   $('#fichier').onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;

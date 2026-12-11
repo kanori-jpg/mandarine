@@ -223,6 +223,38 @@ l'enquête versaient leur vocabulaire dans les cartes d'un coup ; les scènes, n
 ramassaient qu'un par un dans la barre du bas. Le bouton est à la fin de la scène, à côté de celui
 qui mène à la suivante : avant, la scène n'a pas encore dit la moitié de ce qu'elle apporte.
 
+## Le rappel de sauvegarde
+
+Toute la progression tient dans le `localStorage` d'un seul navigateur : pas de compte, pas de
+serveur, rien qui sorte d'ici (c'est vérifié plus bas, au chapitre des origines). C'est ce qui
+rend le site sûr, et c'est exactement ce qui le rend fragile — vider les données du navigateur,
+changer de téléphone, et quatre mois de travail n'existent plus.
+
+Le remède existait depuis toujours : **💾 Enregistrer un fichier**, sur *Mes progrès*. La date
+du dernier enregistrement était même gardée dans `S.lastExport`, et affichée… **sans que rien ne
+s'en serve**. Une donnée écrite, lue une fois, et aucune conséquence : on ne sauvegarde pas une
+chose à laquelle on ne pense pas.
+
+D'où un rappel à l'accueil, sous le programme du jour (`rappelSauvegarde()`, pages.js), qui ne
+paraît que quand il a lieu d'être : **jamais enregistré, ou plus de quinze jours** (`SAUVE_JOURS`),
+et seulement s'il y a quelque chose à perdre — 40 XP ou une leçon faite. Un profil tout neuf
+n'est pas en danger et n'a rien à lire.
+
+Trois choix valent d'être dits :
+
+- **Il compte ce qu'il y a à perdre.** « Ta progression » ne dit rien ; « 391 XP · 10 leçons ·
+  3 points de grammaire · 1 jour d'affilée » se regarde deux fois. C'est `sauveTresor()`, qui
+  n'énumère que ce qui existe.
+- **Le bouton enregistre sur place.** Renvoyer vers *Mes progrès* ajoutait deux pages, et deux
+  pages sont deux occasions de remettre à demain. `enregistrerFichier()` est donc sorti de la
+  page des progrès ; les deux endroits appellent la même fonction, et c'est le seul bouton de
+  l'accueil — tout le reste y est fait de liens.
+- **Il n'est pas refermable, et c'est voulu.** Il disparaît en enregistrant, ce qui prend deux
+  secondes, et revient quinze jours plus tard. Une croix n'aurait fait que déplacer l'oubli.
+
+Le fichier est fabriqué par le navigateur et téléchargé localement : il ne part nulle part, et
+le rappel le dit — c'est la question que se pose n'importe qui devant un bouton « enregistrer ».
+
 ## Le son
 
 Chaque mot, phrase et réplique de dialogue a son enregistrement dans `audio/zh/`, fabriqué par

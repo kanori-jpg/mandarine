@@ -530,6 +530,8 @@ function accueil() {
     </div>
   </section>
 
+  ${typeof rappelSauvegarde === 'function' ? rappelSauvegarde() : ''}
+
   ${GROUPES.map(([nom, ids]) => `<h2 class="mt">${nom}</h2><div class="grille">${ids.map(tuile).join('')}</div>`).join('')}
 
   <section class="card mt poeme">
@@ -550,6 +552,9 @@ function accueil() {
     <p class="sub">« ${CHENGYU[5][2] } » — ${esc(CHENGYU[5][3])}</p>
     ${HZ(CHENGYU[5][0], 'moyen', CHENGYU[5][1])} ${PY(CHENGYU[5][1])}
   </section>`;
+
+  // Le seul bouton de l'accueil : tout le reste est fait de liens.
+  if (typeof brancherRappelSauve === 'function') brancherRappelSauve();
 }
 routes[''] = accueil;
 
