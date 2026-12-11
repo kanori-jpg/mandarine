@@ -32,7 +32,7 @@ hors connexion fonctionnent.
 | **Dans la vraie vie** | 17 documents du quotidien — recette, billet de train, carte de restaurant, météo, annonce, colis, tableau des départs, fiche d’hôtel, notice de médicament, ticket de caisse, panneaux, offre d’emploi, bulletin d’hôpital, avis de la banque, brève de journal — avec, pour chacun, trois informations à y retrouver, une page « Chercher » où il faut trouver la ligne qui répond, et une page « À l’oreille » où 14 annonces passent sans rien montrer |
 | **Pinyin et tons** | les 5 tons, les 6 règles de tons qui changent (变调), les 21 initiales, les 36 finales, les 5 pièges d’écriture |
 | **Les caractères** | les 8 traits, les 7 règles d’ordre, 45 clés (avec les mots qui les cachent), les nombres et les classificateurs |
-| **Grammaire** | 100 points rangés en 9 familles, du « pas de conjugaison » au 连…都 de l’insistance |
+| **Grammaire** | 100 points rangés en 9 familles, du « pas de conjugaison » au 连…都 de l’insistance, et **un exercice au bas de chacun** : remettre une phrase dans l’ordre, retrouver le mot qui manque, reconnaître le sens — avec les mêmes sept boîtes que les cartes |
 | **Mes cartes** | répétition espacée sur 7 boîtes (1, 2, 4, 8, 16, 32, 64 jours), 4 façons d’interroger, et une série à part pour **les mots qui résistent** — ceux qu’on rate le plus, tous thèmes mêlés. **Un mot n’y entre que le jour où le site l’a montré** : les thèmes qu’on n’a pas atteints restent fermés, avec la leçon qui les ouvrira |
 | **Dictionnaire** | 1266 mots et phrases, cherchables en français, en pinyin ou en caractères — et 1092 de plus que seules les lectures glosent, cherchables aussi, chacun avec l’endroit où on l’a rencontré |
 | **Jeux** | quiz, reconnaissance des tons, paires, chrono, écrire le pinyin, le caractère caché du jour |
@@ -63,6 +63,7 @@ annonces.js     les 14 annonces qu'on entend sans les voir (contenu seul)
 ecouter.js      la page « À l'oreille » : le son, la question, puis le texte
 lexique.js      récolté au démarrage : tous les mots que les lectures glosent, et d'où ils viennent
 rencontres.js   ce que le site a déjà montré : les cartes ne contiennent que ça
+exercer.js      les questions de grammaire, fabriquées avec les phrases de chaque point
 app.js          sauvegarde, XP, son, cartes, routeur, accueil, dictionnaire
 pages.js        pinyin, caractères, leçons, grammaire, découvrir, progrès, crédits
 jeux.js         les six jeux
@@ -1481,6 +1482,55 @@ d'un 了, 只要 marié à 才.
 Les exemples ne passent pas par `decouper()` : la page de grammaire les affiche en entier, mot
 par mot non cliquable. Ils n'ont donc pas besoin d'entrée dans `MOTS_COURANTS` — mais ils
 passent par `outils/sons.py` comme le reste, et chaque exemple neuf fabrique un son.
+
+### La grammaire qui se travaille
+
+Pendant longtemps, les cent points ne se *faisaient* pas. On lisait, le site notait « point
+lu » (`S.gramVues`, +3 XP), et c'était fini : aucune question, rien qui revienne vérifier que
+ça tient. Le vocabulaire avait sept boîtes de répétition espacée ; la grammaire, une case à
+cocher. C'était le plus gros trou du site pour quelqu'un qui débute, et il se bouchait **sans
+écrire une phrase de plus** : chaque point porte déjà trois exemples traduits et un piège.
+
+`exercer.js` en tire deux à quatre questions, de trois façons :
+
+| | ce qu'on demande | couverture |
+| --- | --- | --- |
+| **Remettre dans l'ordre** | un exemple découpé par `decouper()` et mélangé, la traduction pour consigne — l'exercice 书写 de la page HSK, posé sur un point précis | **93 points** |
+| **Le trou** | le petit mot du point retiré de sa phrase, à retrouver parmi quatre | **78 points** |
+| **Le sens** | la phrase française, et le chinois à reconnaître **parmi les trois exemples du même point** | **100 points** |
+
+Les sept points sans « remettre dans l'ordre » sont les doubles connecteurs (虽然…但是,
+除了…以外) : leur phrase a une virgule au milieu, et une phrase à deux propositions se remet
+dans l'ordre à tâtons. C'est la même exclusion que `hskPhrases()`.
+
+**Le choix qui fait la différence entre un exercice de grammaire et un exercice de
+vocabulaire, c'est d'où viennent les leurres.** Le mot caché se lit dans le titre du point
+(« 是 : être » → 是), et les trois leurres sont tirés **d'abord des points de la même
+famille**, puis du reste s'il en manque. Sur 我＿好。, proposer 很 contre 都 et 呢 demande la
+règle ; proposer 很 contre 停 ne demande rien. Même chose pour « le sens » : les deux leurres
+sont les autres exemples **du point lui-même**, qui illustrent tous la règle — il faut donc
+lire la phrase, pas reconnaître le sujet.
+
+**Aucun point n'a moins de deux questions, et 66 peuvent en donner quatre.** C'est la propriété
+à revérifier après tout ajout dans `GRAMMAIRE`, et elle se mesure dans la console :
+
+```js
+GRAMMAIRE.map((g) => [g.titre, exoQuestions(g).length]).filter(([, n]) => n < 2);  // doit rendre []
+```
+
+`S.gram[id] = { box, due, vus, ok }` — les sept boîtes de `BOITES`, celles des cartes. Une
+séance **sans faute** monte le point d'une boîte ; une faute le ramène à la première, et il
+revient le lendemain. Après chaque réponse, juste ou fausse, le titre et le résumé du point
+sont rappelés ; sur une faute, son `piege` s'ajoute — c'est là qu'il sert vraiment.
+
+`S.gramVues` n'a pas bougé, et c'est délibéré : c'est lui que le parcours lit pour ses étapes
+de grammaire. Le remplacer par « point exercé » aurait défait des étapes acquises et fait
+reculer le chemin — la leçon de la remise à zéro des cartes, apprise le même jour.
+
+Trois portes y mènent : le bloc au bas de chaque point, la ligne « N points à revoir » en tête
+de `#/grammaire`, et la **pastille du rail** sur Grammaire, qui compte les points dus comme
+celle des cartes compte les mots. `#/exercer` sans rien mélange jusqu'à trois points dus en une
+séance de dix questions ; `#/exercer/<id>` ne travaille qu'un point.
 
 ### Mon parcours
 

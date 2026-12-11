@@ -103,6 +103,7 @@ const defaults = () => ({
   voixHumaines: true, voixRefusees: {}, hskCible: null, hskCopies: [],
   pcFaites: null, pcJour: null,   // combien d'étapes du parcours étaient acquises, et le jour où ça a bougé
   cartesRaz: 0,                   // les cartes ont-elles été remises à zéro (voir plus bas)
+  gram: {},                       // les points de grammaire travaillés : { box, due, vus, ok } (exercer.js)
 });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
@@ -419,6 +420,8 @@ function majRail() {
   moi.dataset.desc = `Niveau ${lv} · ${pct} % vers le niveau ${lv + 1} · 🔥 ${streakNow()} jour${streakNow() > 1 ? 's' : ''}`;
   const aRevoir = WORDS.filter((w) => S.cards[w.hz] && isDue(w)).length;
   $$('[data-badge="cartes"]').forEach((b) => { b.textContent = aRevoir > 99 ? '99+' : aRevoir || ''; });
+  const gramDus = typeof exoDus === 'function' ? exoDus().length : 0;
+  $$('[data-badge="grammaire"]').forEach((b) => { b.textContent = gramDus > 99 ? '99+' : gramDus || ''; });
   const leconFaite = LECONS.every((l) => S.lecons[l.id]);
   $$('[data-badge="lecons"]').forEach((b) => { b.classList.toggle('point', !leconFaite); b.textContent = ''; });
 }

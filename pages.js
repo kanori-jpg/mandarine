@@ -410,6 +410,7 @@ function grammaire(id) {
         </div>
         ${g.piege ? `<p class="note attention">⚠️ ${esc(g.piege)}</p>` : ''}
       </section>
+      ${typeof exoBloc === 'function' ? exoBloc(g) : ''}
       <div class="row entre mt">
         ${i > 0 ? `<a class="btn ghost" href="#/grammaire/${GRAMMAIRE[i - 1].id}">← ${esc(GRAMMAIRE[i - 1].titre)}</a>` : '<span></span>'}
         ${i < GRAMMAIRE.length - 1 ? `<a class="btn" href="#/grammaire/${GRAMMAIRE[i + 1].id}">${esc(GRAMMAIRE[i + 1].titre)} →</a>` : '<span></span>'}
@@ -424,6 +425,7 @@ function grammaire(id) {
     <p class="sub">${S.gramVues.length} / ${GRAMMAIRE.length} points lus · +3 XP par point</p>
     <div class="jauge"><i style="width:${Math.round((S.gramVues.length / GRAMMAIRE.length) * 100)}%"></i></div>
   </section>
+  ${typeof exoEntete === 'function' ? exoEntete() : ''}
   <div class="gram-liste mt">
     ${famillesGrammaire().map(([nom, sous, pts]) => `
       <h3 class="mt">${esc(nom)} <small>${pts.filter((g) => S.gramVues.includes(g.id)).length} / ${pts.length}</small></h3>
