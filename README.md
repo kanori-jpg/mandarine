@@ -2208,12 +2208,40 @@ les 28, et le numéro d'un trait fait à 4,42 sur **une seule** combinaison, ast
 exactement la mesure faite à la main. Ces deux-là sont dans `VERIF_TOLERES` avec leur raison :
 un écart toléré doit rester affiché, sinon il devient un oubli.
 
-**Sept spécimens qu'elle signale et que personne n'avait mesurés** (au 12 décembre 2026, à
-corriger ou à tolérer, dans le fichier de Design) : `.say` 2,37 · `.carte-genre` 2,52 ·
-`.btn.red` 2,70 · `.btn` 3,00 · `.btn.green` 3,21 · le texte secondaire du rappel de
-sauvegarde 3,65 · le nom du thème sur une tuile `su` 4,23. Les trois boutons sont le même
-mécanisme que `.marque.revoir` : `--sur-accent` est une encre choisie pour l'accent, posée sur
-le rouge et sur le vert.
+**Sept spécimens qu'elle a signalés le 12 décembre 2026, dont personne n'avait pris la
+mesure** : `.say` 2,37 · `.carte-genre` 2,52 · `.btn.red` 2,70 · `.btn` 3,00 · `.btn.green`
+3,21 · le texte secondaire du rappel de sauvegarde 3,65 · le nom du thème sur une tuile `su`
+4,23. Design les a tous remesurés à la main avant d'y toucher ; quatre tombaient au centième.
+
+**Trois corrigés le jour même.** `.btn.red` et `.btn.green` héritaient de `.btn` son encre
+`--sur-accent`, réglée thème par thème pour l'accent du thème et posée sur `--red` et
+`--green`, qui ne changent jamais. **Un fond constant veut une encre constante** —
+`.btn.gold` le faisait déjà trois lignes plus haut, l'idiome existait et n'avait pas été
+suivi. Le blanc ne passait pas brut, alors le fond est assombri de 6 % sur le rouge et de
+15 % sur le vert : **4,54 et 4,57**, plats sur les 28, contre 2,70 et 3,21. `--red` et
+`--green` eux-mêmes ne bougent pas, ils servent ailleurs en teinte et en bordure où ils
+passaient déjà. Et `.say` était la règle 7 à la lettre, `--accent` sur `--accent-soft` : même
+réponse que les pastilles, fond coloré et encre ordinaire, **9,29 à 14,44**.
+
+12. **Un chiffre plat est l'indice d'une faute quand le fond dépend du thème, et l'indice
+    d'une justesse quand il n'en dépend pas.** Le README avait écrit « 4,27 partout, signature
+    d'une règle qui ne connaît ni le thème ni le mode » comme si la platitude était en soi le
+    symptôme. Elle ne l'est que rapportée au fond : le rouge à 4,54 sur les vingt-huit est
+    plat parce que `--red` est constant, et c'est exactement ce qu'on veut.
+
+**Et le faux positif de l'outil a eu son symétrique à la main, une heure après.** Le spécimen
+de `.carte-genre` que Design a mesuré de son côté n'avait pas de fond peint : elle a comparé
+l'encre à `rgba(0,0,0,0)` et trouvé 3,24 là où la page donne 2,52. C'est la page qui a raison
+— elle remonte chercher la surface réellement peinte — et c'est la règle 11 commise dans
+l'autre sens que la mienne. Un outil qui tourne sur de vrais éléments bat une mesure à la main
+sur un élément reconstruit, et c'est à peu près tout l'argument pour l'avoir écrit.
+
+**Les quatre qui restent** (`.carte-genre` 2,52 · `.btn` 3,00 · le `.sub` du rappel 3,65 · le
+nom du thème sur tuile `su` 4,23) sont des choix de dessin autant que des mesures : l'accent
+comme couleur de texte, l'encre d'un bouton mal réglée sur deux thèmes, du gris sur une teinte
+dorée, du gris sur une teinte verte. `.btn` n'est pas de la famille des deux autres boutons :
+`--sur-accent` **est** l'encre juste pour cet accent, elle est seulement mal réglée sur Nuit
+de Shanghai et Jade — c'est la forme de `--muted`, des valeurs de palette, clarté seule.
 
 La table du relevé n'a pas de CSS : c'est volontaire, on n'habille pas une page d'outil dans
 la feuille du site.
