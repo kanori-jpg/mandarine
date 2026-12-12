@@ -700,11 +700,26 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
   fill: none; stroke: var(--accent); stroke-width: 38;
   stroke-linecap: round; stroke-linejoin: round;
 }
+/* Les numéros d'ordre des traits. Le chiffre d'un trait déjà tiré était en
+   --accent-fonce, et --accent-fonce est la variante sombre d'un accent : elle
+   suppose une surface claire. Sur la grille, qui est --bg2, elle passait sous
+   le seuil sur dix combinaisons des vingt-huit — neuf en mode nuit, jusqu'à
+   1,91 sur encre, et une en mode jour, le thème nuit à 3,93. Même mécanisme
+   que les fonds de réponse : une couleur choisie pour un fond, posée sur tous.
+   Aucune règle de mode ne répare ça, puisque la faute est des deux côtés ;
+   --accent ne répare rien non plus, il échoue sept fois le jour et sept la
+   nuit. --encre, l'encre des caractères, suit la surface — la règle de nuit
+   la redéfinit comme elle redéfinit --bg2 — et tient de 6,85 à 13,18.
+   Le chiffre d'un trait à venir reste à .45, donc illisible : 2,03 à 2,27
+   partout. Ce n'est pas un oubli. Il faudrait l'opacité pleine pour qu'il
+   passe, et il cesserait alors de se lire comme « pas encore fait », qui est
+   tout ce qu'il dit. Pâle et lisible sont contraires ici : c'est un choix de
+   goût, pas une mesure, et il n'est pas à moi. */
 .trace-nums text {
   font-size: 15px; font-weight: 800; fill: var(--muted); opacity: .45;
   text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 3;
 }
-.trace-nums text.fait { fill: var(--accent-fonce); opacity: 1; }
+.trace-nums text.fait { fill: var(--encre); opacity: 1; }
 .trace-encre .encre { fill: none; stroke: var(--blue); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .trace-encre .encre.faux { stroke: var(--red); opacity: .55; }
 .trace.a-ecrire .trace-guide path { opacity: .22; }
