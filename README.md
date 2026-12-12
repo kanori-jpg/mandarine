@@ -2255,21 +2255,47 @@ la feuille du site.
     aussi vérifier ce que personne ne regarde. Elle n'a pas été trouvée en cherchant : elle est
     tombée en branchant autre chose dessus.
 
-Ce qui suggère, pour `#/verifier`, une suite qui ne serait plus du contraste : **des témoins
-sur les mécanismes muets.** Une boîte qui doit avancer après une bonne réponse et retomber à
-zéro après une faute, un XP qui doit s'ajouter, une série qui doit se rompre après un jour
-sauté, une carte qui doit redevenir due à sa date. Ce sont les seules choses du site dont la
-panne ne se voit pas, et ce sont les plus coûteuses.
+D'où **`#/eprouver`**, l'autre page d'outil : quinze épreuves sur ce que le site fait et qui
+ne se voit pas. La boîte qui monte d'un cran après une bonne réponse et retombe à zéro après
+une faute, le délai qui suit la boîte, les 4 XP et le 1 XP, la faute comptée dans `S.erreurs`,
+un mot jamais vu qui doit être dû, les confusions qui s'écrivent et s'effacent, aucune carte
+hors des mots rencontrés, la série qui retombe à zéro quand le dernier jour travaillé n'est
+ni aujourd'hui ni hier.
 
-**Et la raison pour laquelle ce n'est pas encore écrit, qui est la vraie difficulté.** Un
-témoin sur ces mécanismes doit les appeler pour de vrai — `noter()` et rien d'autre — or
-`noter()` écrit dans `S` et appelle `save()`, qui écrit dans le navigateur. Un contrôle qui
-peut abîmer quatre mois de progression n'est pas un contrôle, c'est un risque ; et `save` est
-une constante, donc on ne peut pas l'intercepter proprement. La seule voie propre est celle
-qui existe déjà et qui est écrite plus bas : **ouvrir le site sur `127.0.0.1` au lieu de
-`localhost`.** Deux origines, deux `localStorage`, un profil vide pour rien. Les témoins
-appartiennent donc à une page qui refuse de tourner ailleurs que sur un profil d'essai, et
-c'est cette condition-là qu'il faut écrire en premier, avant le premier témoin.
+**Elle appelle le vrai code**, `noter()` et pas une imitation — on sait ce que vaut une
+imitation depuis `.memo-case.paire`. Ce qui posait un problème : `noter()` écrit dans `S` puis
+appelle `save()`, et un contrôle qui peut abîmer des mois de progression n'est pas un
+contrôle. `save` est une constante, donc irremplaçable — mais ce n'est pas là qu'il faut se
+mettre. **Son seul effet extérieur est un `setItem` sur `KEY`, et `Storage.prototype.setItem`
+se remplace**, le temps du contrôle, rendu dans un `finally`. Trois choses rendent ça propre :
+le `try/catch` de `save()` avale tout, donc une écriture refusée ne casse rien et la fonction
+repart comme si elle avait écrit ; `noter()` mute `S` **avant** d'appeler `save()`, donc on
+observe la vraie boîte bouger dans le vrai état ; et refuser l'écriture vaut mieux que
+sauvegarder puis restaurer, qui n'est pas atomique — ici il n'y a rien à restaurer. Le filtre
+porte sur `KEY` seule, parce que `parcours.js` écrit dans `sessionStorage`, qui partage le
+même prototype. La mémoire est rendue à la fin, sinon un `save()` déclenché plus tard par un
+clic figerait sur le disque l'état laissé par les épreuves. Relevé de la page : **neuf
+écritures refusées, progression enregistrée intacte.**
+
+**La condition d'origine est gardée quand même, pour une autre raison que celle qu'on
+croyait.** Elle ne protège plus la progression — l'interception le fait mieux et sans dépendre
+de l'adresse. Elle garde le cas que l'interception ne verrait pas : une épreuve ajoutée plus
+tard qui écrirait par un autre chemin que `save()`. La page refuse donc de tourner ailleurs
+que sur `127.0.0.1`, et sur le site publié elle ne fait rien d'autre que l'expliquer. Deux
+protections de natures différentes valent mieux que deux fois la même.
+
+**Et la première épreuve écrite était fausse.** J'attendais qu'une faute rende la carte due
+*le jour même* : la page a dit non, et c'est le code qui avait raison. `noter()` pose toujours
+`addDays(BOITES[c.box])`, donc une faute la ramène **demain**, pas tout de suite. L'invariant
+juste n'est pas « elle est due » mais « le délai suit la boîte » — ce qui n'était écrit nulle
+part, et qu'on ne sait maintenant que parce qu'une épreuve s'est trompée à voix haute.
+
+14. **Vérifier qu'un nom de fichier est libre avant d'écrire dedans.** Cette page devait
+    s'appeler `temoins.js`. Or `temoins.js` existe : c'est le contenu entier de 《十一楼》, six
+    voix et dix-huit chapitres, 78 ko chargés par `enqueter.js`. Dans un projet qui tient par
+    « un fichier par domaine, le nom dit le domaine », un nom qui tombe sous la main est
+    souvent déjà pris par autre chose — et un outil qui écrit sans demander écrase. D'où
+    `eprouver.js`, et la vérification d'abord.
 
 ## Ce qui pourrait venir ensuite
 
