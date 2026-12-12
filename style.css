@@ -239,8 +239,21 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-fonce); }
 .btn.ghost { background: var(--bg2); color: var(--ink); box-shadow: none; }
 .btn.gold { background: var(--gold); color: #2a2208; box-shadow: 0 3px 0 #8e6c22; }
-.btn.green { background: var(--green); box-shadow: 0 3px 0 #2a6e4c; }
-.btn.red { background: var(--red); box-shadow: 0 3px 0 #a23a32; }
+/* Ces deux boutons héritaient de .btn son encre, --sur-accent — une encre
+   choisie thème par thème pour aller sur l'accent du thème. Posée sur --red
+   et --green, qui eux ne changent jamais, elle donnait n'importe quoi : le
+   rouge recalé sur les 28 combinaisons, 2,70 au pire, le vert sur 20, 3,21.
+   Un fond constant veut une encre constante : c'est déjà ce que fait .btn.gold
+   juste au-dessus. Le blanc ne passait pas sur les couleurs brutes (4,07 sur
+   le rouge, 3,43 sur le vert), donc les fonds sont assombris du minimum qui
+   le fait passer — 94 % pour le rouge, 4,54, et 85 % pour le vert, 4,57. Six
+   pour cent sur le rouge ne se voient pas ; c'est moins que de changer l'encre
+   en sombre, qui aurait marché aussi (17 % et 26 % vers le noir) mais aurait
+   retourné l'allure des deux boutons sur les quatorze thèmes.
+   --red et --green eux-mêmes ne bougent pas : ils servent ailleurs en teinte
+   et en bordure, où ils passaient déjà. */
+.btn.green { background: color-mix(in srgb, var(--green) 85%, #000); color: #fff; box-shadow: 0 3px 0 #2a6e4c; }
+.btn.red { background: color-mix(in srgb, var(--red) 94%, #000); color: #fff; box-shadow: 0 3px 0 #a23a32; }
 .btn.petit { padding: 7px 13px; font-size: .85rem; }
 /* Le gros haut-parleur doré (cartes « À l'oreille », jeu des tons) : 105 × 71 px.
    Sa hauteur ne vient pas d'un libellé qui passe à la ligne mais de sa taille,
@@ -249,7 +262,11 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
    ne passera jamais à la ligne. */
 .btn.gros { font-size: 1.8rem; padding: 14px 32px; border-radius: 999px; }
 .btn:disabled { opacity: .5; cursor: default; }
-.say { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 7px 14px; font-weight: 800; }
+/* --accent sur --accent-soft : une couleur sur sa propre teinte, le pari de la
+   règle 7, et le thème le perd — recalé sur 13 combinaisons des 28, 2,37 au
+   pire sur encre en nuit. Même réponse que les pastilles : le fond garde la
+   couleur, l'encre redevient ordinaire. 9,29 à 14,44, aucun recalé. */
+.say { background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-weight: 800; }
 .say.say-lent { background: var(--gold); color: #2a2208; }
 .lien-x { color: var(--muted); padding: 2px 6px; border-radius: 6px; }
 .lien-x:hover { background: var(--accent-soft); color: var(--accent); }
