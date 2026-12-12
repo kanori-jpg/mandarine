@@ -65,6 +65,7 @@ const VERIF_PIECES = [
 const VERIF_TOLERES = {
   'pastille du rail': 'blanc sur --red : 4,07. Changer le rouge d’alerte touche tout le site.',
   'numéro fait': 'contre son halo, 4,42 sur aster en jour — 0,08 sous le seuil, sur un thème dont la douceur est le propos.',
+  'dico su, nom du thème': '4,23 sur brume et 4,40 sur aster, deux combinaisons sur 28. C’est une étiquette de catégorie : lui donner l’encre pleine la mettrait au niveau du mot, qui est ce qu’on vient lire.',
 };
 
 /* Deux fautes volontaires : si le contrôle ne les voit pas, c'est lui qui est faux. */

@@ -2248,9 +2248,34 @@ dans la teinte de leur accent. **`.btn` passe de 3,00 à 4,57 au pire sur les 28
 d'ordre et `.btn.on`, la correction les suit (règle 9 : corriger une variable donne la liste
 de ses usages).
 
-**Les trois qui restent** (`.carte-genre` 2,52 · le `.sub` du rappel 3,65 · le nom du thème
-sur tuile `su` 4,23) sont des choix de dessin autant que des mesures : l'accent comme couleur
-de texte, du gris sur une teinte dorée, du gris sur une teinte verte.
+15. **Quand une valeur manque, regarder si les voisins en ont une avant d'en inventer une.**
+    Deux fois dans la même journée, la correction juste était déjà écrite ailleurs dans le
+    fichier : `.btn.gold` portait l'encre constante que `.btn.red` et `.btn.green` auraient dû
+    avoir, et cinq thèmes déclaraient le `--sur-accent` sombre qui manquait à Jade et à Nuit
+    de Shanghai. Dans les deux cas, ce n'était pas une valeur à trouver mais un idiome à
+    suivre.
+
+16. **« Le minimum qui passe » se mesure sur les surfaces qu'on connaît, et interdit en
+    silence toutes celles qu'on ajoutera.** `--muted` a été réglé au plus juste sur les fonds
+    nus — c'était la consigne, et elle était raisonnable. Conséquence qu'on n'a pas vue en la
+    prenant : il ne reste **aucune marge** pour une teinte posée par-dessus. Design a cherché
+    à quel pourcentage une teinte redevient acceptable, et la réponse est : aucun au-dessus de
+    1 %. Nos teintes à 7 et 10 % sont pourtant modestes et elles suffisent au dessin. À 4,8 au
+    lieu de 4,5, les deux écarts qui ont suivi n'existeraient pas. On ne refait pas les gris —
+    la douceur a été choisie en connaissance de cause — mais un seuil pris au ras du minimum
+    est une dette qu'on découvre à la teinte suivante.
+
+**Le texte secondaire du rappel de sauvegarde, corrigé** (`73a29f5`) : il prend l'encre
+pleine, **4,71 à 15,54**, et pas faute de mieux. C'est l'encart qui avertit que toute la
+progression tient dans un navigateur et nulle part ailleurs ; le registre secondaire était le
+mauvais choix au départ, et le corps du texte suffit à tenir la hiérarchie.
+
+**Les deux qui restent** sont des choix de dessin autant que des mesures. Le nom du thème sous
+un mot su (4,23 sur brume, 4,40 sur aster, deux combinaisons sur 28) est **assumé et inscrit
+comme tel** dans `VERIF_TOLERES` : c'est une étiquette de catégorie, et lui donner l'encre
+pleine la mettrait au niveau du mot, qui est ce qu'on vient lire. Reste `.carte-genre` à
+2,52 — le seul des sept qu'on ne puisse pas corriger sans changer le dessin, puisque c'est
+l'accent employé comme couleur de texte et que toute correction lui retire sa couleur.
 
 La table du relevé n'a pas de CSS : c'est volontaire, on n'habille pas une page d'outil dans
 la feuille du site.
