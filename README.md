@@ -2236,12 +2236,21 @@ l'encre à `rgba(0,0,0,0)` et trouvé 3,24 là où la page donne 2,52. C'est la 
 l'autre sens que la mienne. Un outil qui tourne sur de vrais éléments bat une mesure à la main
 sur un élément reconstruit, et c'est à peu près tout l'argument pour l'avoir écrit.
 
-**Les quatre qui restent** (`.carte-genre` 2,52 · `.btn` 3,00 · le `.sub` du rappel 3,65 · le
-nom du thème sur tuile `su` 4,23) sont des choix de dessin autant que des mesures : l'accent
-comme couleur de texte, l'encre d'un bouton mal réglée sur deux thèmes, du gris sur une teinte
-dorée, du gris sur une teinte verte. `.btn` n'est pas de la famille des deux autres boutons :
-`--sur-accent` **est** l'encre juste pour cet accent, elle est seulement mal réglée sur Nuit
-de Shanghai et Jade — c'est la forme de `--muted`, des valeurs de palette, clarté seule.
+**Le bouton principal, corrigé le même jour sur décision de la lectrice.** `.btn` tombait à
+3,00 sur Nuit de Shanghai et 3,99 sur Jade. Ce n'était pas la famille des deux autres
+boutons : `--sur-accent` **est** l'encre juste pour l'accent, elle était seulement mal réglée
+— ces deux thèmes-là n'en déclaraient aucune et héritaient du `#fff` de `:root`, posé sur un
+accent de valeur moyenne. Or cinq thèmes ont déjà leur encre sombre propre (`glycine`,
+`prunier`, `feux`, `brume`, `aster`) : l'idiome existait, ces deux-là ne l'avaient pas suivi.
+Jade reçoit `#06160f`, Nuit de Shanghai `#3a1a0a` — deux valeurs de palette, la clarté seule,
+dans la teinte de leur accent. **`.btn` passe de 3,00 à 4,57 au pire sur les 28.** Et comme
+`--sur-accent` sert aussi l'icône du rail, les tuiles de mémoire, les onglets, les numéros
+d'ordre et `.btn.on`, la correction les suit (règle 9 : corriger une variable donne la liste
+de ses usages).
+
+**Les trois qui restent** (`.carte-genre` 2,52 · le `.sub` du rappel 3,65 · le nom du thème
+sur tuile `su` 4,23) sont des choix de dessin autant que des mesures : l'accent comme couleur
+de texte, du gris sur une teinte dorée, du gris sur une teinte verte.
 
 La table du relevé n'a pas de CSS : c'est volontaire, on n'habille pas une page d'outil dans
 la feuille du site.
