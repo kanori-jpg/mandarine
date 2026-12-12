@@ -2045,10 +2045,28 @@ jusqu'au bout.
 
 **Et la dixième règle est sortie de là, en regardant où ces chiffres se posent vraiment.**
 Le numéro d'un trait fait est placé au départ de sa médiane, donc **sur le pinceau qui vient
-d'être tracé**. Mesurée contre le pinceau, son encre tombe à **1,11** et elle est recalée sur
-les 28 — sur certains thèmes `--encre` et `--accent` ont pratiquement la même luminance. Ce
-qui le sauve n'est ni la grille ni la carte : c'est son halo de 3 px. Un détail qui avait
-l'air d'une finition est la seule chose qui sépare ce chiffre de son propre trait.
+d'être tracé**. Mesurée contre le pinceau — `.trace .pinceau`, `--accent`, largeur 38, aucune
+opacité — son encre va de **1,00** (brume en jour) à **3,20** au mieux : **recalée sur les 28**,
+dans les deux modes et sur les quatorze thèmes. Ce qui la sauve n'est ni la grille ni la carte :
+c'est son halo de 3 px. Un détail qui avait l'air d'une finition est la seule chose qui sépare
+ce chiffre de son propre trait.
+
+Ces deux chiffres ont coûté deux mesures fausses en une heure, une chacun, et c'est la
+onzième règle qui en sort :
+
+11. **Nommer l'élément qu'on modélise, pas la chose qu'on croit modéliser.** « Le pinceau »
+    désigne deux règles dans cette feuille : `.trace .pinceau`, le tracé de la démonstration
+    en `--accent` à opacité pleine, et `.trace-encre .encre`, le tracé de la lectrice en
+    `--blue` à `.45`… non, à `.75`. J'ai pris la couleur de la première et l'opacité de la
+    seconde, et j'ai publié 1,11 pour un élément qui n'existe pas. Design avait mesuré le même
+    chiffre contre la grille, qu'il ne touche jamais. Dans les deux cas le mot était juste et
+    l'élément ne l'était pas.
+
+Et il y a une raison de fond pour laquelle l'encre de la lectrice ne pouvait pas être la
+surface : **il n'y a jamais de chiffre au-dessus de son encre.** Sur la page du tracé le
+groupe `.trace-encre` est vide, et sur « À toi d'écrire », où elle trace vraiment, `svgTrace`
+est appelé avec `numeros: false` (tracer.js:287). C'est la règle 3 retournée — une combinaison
+que l'application ne produit jamais, mesurée comme si elle existait.
 
 10. **La bonne surface n'est pas celle qu'on voit, c'est celle que l'élément touche — et elle
     peut changer selon l'état du même élément.** Le chiffre fait touche son pinceau, le chiffre
