@@ -2290,12 +2290,19 @@ protections de natures différentes valent mieux que deux fois la même.
 juste n'est pas « elle est due » mais « le délai suit la boîte » — ce qui n'était écrit nulle
 part, et qu'on ne sait maintenant que parce qu'une épreuve s'est trompée à voix haute.
 
-14. **Vérifier qu'un nom de fichier est libre avant d'écrire dedans.** Cette page devait
-    s'appeler `temoins.js`. Or `temoins.js` existe : c'est le contenu entier de 《十一楼》, six
-    voix et dix-huit chapitres, 78 ko chargés par `enqueter.js`. Dans un projet qui tient par
-    « un fichier par domaine, le nom dit le domaine », un nom qui tombe sous la main est
-    souvent déjà pris par autre chose — et un outil qui écrit sans demander écrase. D'où
-    `eprouver.js`, et la vérification d'abord.
+14. **Lister les fichiers avant de nommer le sien.** Cette page devait s'appeler
+    `temoins.js`. Or `temoins.js` existe : c'est le contenu entier de 《十一楼》, six voix et
+    dix-huit chapitres, 78 765 octets chargés par `enqueter.js`. Dans un projet qui tient par
+    « un fichier par domaine, le nom dit le domaine », le nom juste pour une idée neuve est
+    précisément celui qu'un autre domaine a déjà pris : `temoins`, `verifier`, `cartes`,
+    `progres` sont tous des mots que ce site emploie déjà pour autre chose. D'où `eprouver.js`.
+
+    Et le corollaire, qui est le plus utile des deux : **ce n'est pas un raisonnement qui a
+    sauvé le roman, c'est un garde-fou d'outil.** Le nom était choisi, l'écriture lancée ; seul
+    le refus de remplacer un fichier qu'on n'a pas lu a arrêté le geste. Donc la règle n'est
+    pas « mieux réfléchir au nom », qui n'aurait rien changé puisque j'y avais réfléchi, c'est
+    de lister d'abord — et de se méfier de toute automatisation qui écrase sans garde-fou,
+    `sed -i` et `>` compris.
 
 ## Ce qui pourrait venir ensuite
 
