@@ -2246,6 +2246,31 @@ de Shanghai et Jade — c'est la forme de `--muted`, des valeurs de palette, cla
 La table du relevé n'a pas de CSS : c'est volontaire, on n'habille pas une page d'outil dans
 la feuille du site.
 
+### La treizième règle, et ce qu'elle réclame
+
+13. **Une panne qui n'a pas de symptôme ne sera pas cherchée.** Le quiz donnait ses XP,
+    affichait ses bonnes réponses, félicitait à la fin : tout ce qui se voit marchait. Seul ce
+    qui ne se voit pas — l'avancement des boîtes de révision — était mort, et depuis le début.
+    Les douze autres règles disent comment vérifier ce qu'on regarde ; celle-ci dit qu'il faut
+    aussi vérifier ce que personne ne regarde. Elle n'a pas été trouvée en cherchant : elle est
+    tombée en branchant autre chose dessus.
+
+Ce qui suggère, pour `#/verifier`, une suite qui ne serait plus du contraste : **des témoins
+sur les mécanismes muets.** Une boîte qui doit avancer après une bonne réponse et retomber à
+zéro après une faute, un XP qui doit s'ajouter, une série qui doit se rompre après un jour
+sauté, une carte qui doit redevenir due à sa date. Ce sont les seules choses du site dont la
+panne ne se voit pas, et ce sont les plus coûteuses.
+
+**Et la raison pour laquelle ce n'est pas encore écrit, qui est la vraie difficulté.** Un
+témoin sur ces mécanismes doit les appeler pour de vrai — `noter()` et rien d'autre — or
+`noter()` écrit dans `S` et appelle `save()`, qui écrit dans le navigateur. Un contrôle qui
+peut abîmer quatre mois de progression n'est pas un contrôle, c'est un risque ; et `save` est
+une constante, donc on ne peut pas l'intercepter proprement. La seule voie propre est celle
+qui existe déjà et qui est écrite plus bas : **ouvrir le site sur `127.0.0.1` au lieu de
+`localhost`.** Deux origines, deux `localStorage`, un profil vide pour rien. Les témoins
+appartiennent donc à une page qui refuse de tourner ailleurs que sur un profil d'essai, et
+c'est cette condition-là qu'il faut écrire en premier, avant le premier témoin.
+
 ## Ce qui pourrait venir ensuite
 
 - Taper ce qu'on a entendu au lieu de choisir entre trois réponses. Trois réponses, on peut
