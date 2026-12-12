@@ -2008,15 +2008,26 @@ du seuil : c'est l'argument de la distinction par la teinte qui ne tient pas sur
 des quatorze. Une pastille porte son mot en entier — « 4 à revoir », « terminé » — et c'est lui
 qui décide quand la couleur ne décide plus.
 
-**Connu et pas corrigé**, deux choses, toutes mesurées le 11 décembre 2026.
+Et ce revers avait une cause en amont, que Design a trouvée elle-même : sa vérification
+comparait les trois fonds **par inégalité de chaîne**. Un tel test répond « distincts » pour
+deux couleurs à quatre unités l'une de l'autre ; il ne pouvait rien répondre d'autre. D'où la
+huitième règle, qui est la sienne :
+
+8. **Un test qui ne peut pas échouer ne prouve rien**, et c'est pire que de ne pas avoir
+   mesuré, parce que ça met un chiffre rassurant sous une affirmation fausse. Le signe, ici :
+   la réponse était booléenne là où la question portait sur une distance.
+
+**Connu et pas corrigé**, une chose, mesurée le 11 décembre 2026.
 
 **La pastille du rail** est du blanc sur `--red`, soit 4,07 contre 1 pour du gras de 9,6 px.
 Elle se lit, et changer le rouge d'alerte touche tout le site.
 
-**Et `--muted` est sous le seuil bien plus largement qu'il n'y paraissait.** La mesure sur la
-seule tuile du dictionnaire donnait trois thèmes ; en mesurant `--muted` contre les trois
-surfaces où le texte secondaire se pose vraiment, c'est **dix thèmes sur quatorze**, tous en
-mode jour :
+### Le gris du texte secondaire
+
+**Dernier épisode de la série, et le plus large : `--muted` était sous le seuil sur dix thèmes
+des quatorze.** La mesure faite sur la seule tuile du dictionnaire en donnait trois ; en
+mesurant la variable contre les trois surfaces où le texte secondaire se pose vraiment, voici
+l'état d'avant, tous les cas en mode jour :
 
 | sur | thèmes sous 4,5 | au pire |
 |---|---|---|
@@ -2031,9 +2042,30 @@ l'élément, pas la variable.** Pour conclure sur une variable, il faut la mesur
 surface où elle se pose — et `--bg2`, la pire des trois, est celle qu'on oublie parce qu'elle
 ne porte presque rien d'autre que du texte secondaire.
 
-Relever `--muted` est une décision de dessin et pas une correction : chaque texte secondaire
-de ces thèmes devient plus présent, et la direction diffère — éclaircir sur les sombres,
-assombrir sur les clairs.
+Relever ce gris n'était pas une correction mais une décision de dessin — chaque texte
+secondaire de ces thèmes devient plus présent — donc elle revenait à la lectrice, et c'est
+elle qui l'a prise, le 12 décembre 2026. Ce qui a fait la décision, c'est la troisième ligne
+du tableau : ce n'était pas « quelques textes un peu pâles », c'était une surface entière du
+site sous le seuil.
+
+Quatre valeurs ont changé, chacune le **minimum qui passe**, teinte et saturation gardées en
+HSL — seule la clarté bouge, parce que ces gris ne sont pas gris et que c'est ce qui distingue
+les ambiances :
+
+| | avant | après | au pire | sens |
+|---|---|---|---|---|
+| `:root`, pour sept thèmes | `#736e63` | `#656057` | 3,71 → 4,55 | assombri |
+| brume | `#a995c0` | `#ad9ac3` | 4,30 → 4,55 | éclairci |
+| aster | `#cfc0e8` | `#ded4ef` | 3,80 → 4,55 | éclairci |
+| zhumo | `#857e78` | `#68635e` | 3,05 → 4,55 | assombri |
+
+Les sept thèmes qui n'ont pas leur propre gris — encre, lanterne, jade, pivoine, glycinejour,
+neige, cerisier — étaient tous fautifs, et tous sur `--bg2` : une seule valeur les règle.
+Les quatre thèmes de nuit (nuit, glycine, prunier, feux) passaient déjà et n'ont pas bougé.
+Vérifié ensuite sur les **84 combinaisons** — quatorze thèmes, deux modes, trois surfaces —
+sans exception : de 4,53 à 7,52. Les trois valeurs les plus serrées sont zhumo sur `--bg2`
+(4,53), brume et aster sur `--card` (4,54) : c'est voulu, le minimum ayant été préféré à une
+marge confortable pour ne pas durcir des ambiances choisies pour leur douceur.
 
 ## Ce qui pourrait venir ensuite
 
