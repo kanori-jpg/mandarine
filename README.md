@@ -2017,7 +2017,44 @@ huitième règle, qui est la sienne :
    mesuré, parce que ça met un chiffre rassurant sous une affirmation fausse. Le signe, ici :
    la réponse était booléenne là où la question portait sur une distance.
 
-**Connu et pas corrigé**, une chose, mesurée le 11 décembre 2026.
+### Les numéros d'ordre des traits, trouvés par ricochet
+
+**Corriger `--muted` a donné la liste de ses usages, et c'est comme ça qu'un dixième défaut
+est tombé** — à l'endroit dont la lisibilité est tout le propos. Le numéro d'un trait **déjà
+tiré** était en `--accent-fonce`, la variante sombre d'un accent : **elle suppose une surface
+claire**, et la grille est `--bg2`. Sous le seuil sur **dix combinaisons des vingt-huit**, neuf
+en mode nuit, jusqu'à **1,91 sur encre**, et une en mode jour. Même mécanisme que les fonds de
+réponse, à un endroit où personne n'avait regardé. D'où la neuvième règle, celle de Design :
+
+9. **Corriger une variable, c'est se donner la liste de ses usages.** Les quatre gris ont
+   donné `.trace-nums` gratuitement, et personne ne l'aurait cherché autrement.
+
+Deux fausses pistes, écartées par la mesure et non par le raisonnement — elles valent d'être
+dites parce qu'elles étaient toutes deux séduisantes. Une règle `data-nuit` : la faute a l'air
+nocturne, mais il y a un recalé en mode jour, donc **aucune règle de mode ne la répare**. Et
+`--accent`, « le frère clair » de `--accent-fonce` : il échoue sept fois le jour et sept la
+nuit. C'est `--encre` qui tient, l'encre des caractères, parce que la règle de nuit la
+redéfinit comme elle redéfinit `--bg2` : elle suit la surface. **6,85 à 13,18 contre la
+grille, aucune exception.**
+
+Une précision de méthode, mesurée après : ces chiffres portent un halo de 3 px en `--card`
+(`paint-order: stroke`), donc le voisin immédiat du glyphe est le halo et pas la grille.
+Contre le halo, le pire tombe à **4,42** sur une combinaison des vingt-huit. Ça reste un autre
+monde que le 1,91 d'avant, et c'est le genre de détail qu'on ne voit qu'en lisant la règle
+jusqu'au bout.
+
+**Connu et pas corrigé**, deux choses, mesurées les 11 et 12 décembre 2026.
+
+**Le numéro d'un trait à venir** est à `opacity: .45`, donc illisible : 2,03 à 2,27 sur les 28.
+Ce n'est pas un oubli. Et le chiffre qui manquait à la discussion : **il faudrait entre 81 et
+88 % d'opacité selon le thème pour passer 4,5**, donc il n'existe pas de compromis — à 85 % le
+« pas encore fait » a disparu. Pâle et lisible sont vraiment contraires ici.
+
+Reste une piste qui ne passe pas par l'opacité, et qui demande le jugement de Design : le
+numéro dont on a besoin n'est pas n'importe lequel des à-venir, c'est **le suivant**. Les
+autres peuvent rester des fantômes. `poserTraits()` (tracer.js) connaît déjà le rang —
+`i <= jusque` donne les faits, donc `i === jusque + 1` donne le prochain — et une classe de
+plus suffirait à rendre lisible celui-là seul.
 
 **La pastille du rail** est du blanc sur `--red`, soit 4,07 contre 1 pour du gras de 9,6 px.
 Elle se lit, et changer le rouge d'alerte touche tout le site.
