@@ -2057,7 +2057,7 @@ onzième règle qui en sort :
 11. **Nommer l'élément qu'on modélise, pas la chose qu'on croit modéliser.** « Le pinceau »
     désigne deux règles dans cette feuille : `.trace .pinceau`, le tracé de la démonstration
     en `--accent` à opacité pleine, et `.trace-encre .encre`, le tracé de la lectrice en
-    `--blue` à `.45`… non, à `.75`. J'ai pris la couleur de la première et l'opacité de la
+    `--blue` à `.75`. J'ai pris la couleur de la première et l'opacité de la
     seconde, et j'ai publié 1,11 pour un élément qui n'existe pas. Design avait mesuré le même
     chiffre contre la grille, qu'il ne touche jamais. Dans les deux cas le mot était juste et
     l'élément ne l'était pas.
