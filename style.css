@@ -528,6 +528,12 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
    de donner : elle se remarque sans s'annoncer. Remplacer la couleur en
    gardant le pourcentage des autres aurait corrigé la lisibilité en écrasant
    l'intention. */
+/* Le nom du thème sous un mot su tombe à 4,23 sur brume et 4,40 sur aster,
+   en jour, par le même mécanisme que l'encart doré : --muted n'a plus de marge
+   pour une teinte. Laissé tel quel, et pour une raison qui n'est pas la même
+   que là-haut : deux combinaisons sur vingt-huit, et ce texte est une
+   étiquette de catégorie, pas un avertissement. Lui donner l'encre pleine le
+   mettrait au niveau du mot lui-même, qui est ce qu'on vient lire. */
 .dico-case.su { border-color: var(--green); background: color-mix(in srgb, var(--green) 7%, var(--card)); }
 .dico-theme { margin-top: 4px; }
 .fiche { text-align: center; }
@@ -1571,3 +1577,15 @@ html[data-nuit="oui"] {
   border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line));
 }
 .card.rappel-sauve .grand-em { color: var(--gold); }
+/* Ma teinte dorée mangeait la marge de --muted : 3,65 au pire, recalé sur
+   quatre combinaisons, toutes en jour sur un thème sombre. Et la teinte n'y
+   est pour rien toute seule — --muted a été réglé au minimum qui passe sur
+   les surfaces nues, donc il ne reste rien pour une teinte par-dessus :
+   mesuré, aucun pourcentage au-dessus de 1 % ne le laisse passer partout.
+   Baisser la teinte n'est donc pas une sortie, il faudrait la supprimer.
+   Ce texte-ci prend l'encre pleine, et pas parce que c'était le seul moyen :
+   c'est l'avertissement qui dit que toute la progression tient dans ce
+   navigateur et nulle part ailleurs. Le registre secondaire était le mauvais
+   choix de départ ; la hiérarchie reste tenue par le corps du texte.
+   4,71 au pire. */
+.card.rappel-sauve .sub { color: var(--ink); }
