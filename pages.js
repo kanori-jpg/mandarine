@@ -596,6 +596,8 @@ function progres() {
     <div class="dico">${erreurs.map((w) => `<a class="dico-case" href="#/dictionnaire/${encodeURIComponent(w.hz)}">${HZ(w.hz, '', w.py)}${PY(w.py)}<b>${esc(w.fr)}</b><small>${S.erreurs[w.hz]} erreur${S.erreurs[w.hz] > 1 ? 's' : ''}</small></a>`).join('')}</div>
   </section>` : ''}
 
+  ${typeof confBloc === 'function' ? confBloc() : ''}
+
   <section class="card mt">
     <h3>Mes badges <small class="sub">${S.badges.length} / ${BADGES.length}</small></h3>
     <div class="badges">

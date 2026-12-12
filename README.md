@@ -2146,6 +2146,78 @@ sans exception : de 4,53 à 7,52. Les trois valeurs les plus serrées sont zhumo
 (4,53), brume et aster sur `--card` (4,54) : c'est voulu, le minimum ayant été préféré à une
 marge confortable pour ne pas durcir des ambiances choisies pour leur douceur.
 
+## Ce qu'on confond
+
+Le site comptait les fautes et jetait les réponses. Or c'est la réponse donnée qui porte
+l'information : répondre « vendre » pour 买, ce n'est pas que le mot est difficile, c'est que
+买 et 卖 se ressemblent. Un compteur par mot dit « celui-là résiste » ; une paire dit « voilà
+ce qu'il faut démêler », et une confusion ne se défait qu'en travaillant les deux ensemble.
+
+`confusions.js` range la paire **sans ordre** — les deux hanzi triés, joints par une barre —
+parce que confondre 买 avec 卖 et 卖 avec 买 est un seul phénomène. Et elle s'efface comme elle
+s'est écrite : chaque discrimination juste retire une occurrence, la paire disparaît à zéro.
+Ce n'est pas une liste de hontes, c'est une file d'attente. `#/confusions` pose la question
+avec **deux options seulement**, les deux membres de la paire : c'est la discrimination qu'on
+travaille, donc tout autre leurre serait une aide.
+
+**Ce que la proposition supposait et qui était faux.** J'avais écrit que « le site jette la
+réponse que tu as donnée ». Vrai au quiz et au chrono ; **faux pour les cartes**, qui
+s'auto-évaluent — on retourne la carte et on dit « je savais » ou « à revoir ». Il n'y a là
+aucune mauvaise réponse à enregistrer, et aucune confusion à en tirer. Le site ne peut nommer
+que ce qu'on lui a montré.
+
+**Et une chose qu'on a trouvée en branchant l'autre.** Le quiz ne passait pas son mot à son
+propre juge : `mot: w` n'existait nulle part dans `jeux.js`, donc `q.mot` était toujours
+indéfini. Conséquences, trois, qui dormaient là depuis le début : le quiz n'appelait jamais
+`noter()`, donc **il ne faisait avancer ni reculer aucune boîte de révision** ; il
+n'incrémentait pas `S.erreurs`, donc ses fautes n'arrivaient jamais dans « les mots qui
+résistent » ; et sa correction affichait un bouton « réécouter » au lieu du mot avec son
+pinyin et son sens, parce que la branche qui les montre testait `q.mot`. Quatre questions
+câblées, et les trois se réparent.
+
+## Le contrôle des contrastes — `#/verifier`
+
+Les onze règles ci-dessus disent comment vérifier ; cette page les exécute. Elle n'est liée de
+nulle part : c'est un outil, pas une pièce du site.
+
+**Pourquoi dans le navigateur et pas en script.** Un script devrait réimplémenter la cascade,
+`color-mix()`, l'opacité composée et l'héritage pour deviner ce qu'une règle produit — il se
+tromperait là où nous nous sommes trompés. Ici le navigateur calcule et nous lisons :
+`getComputedStyle()` sur de vrais éléments, dans les 28 combinaisons de thème et de mode.
+
+Ce qu'elle applique, et qui est exactement ce qui nous avait manqué :
+
+- **la surface est celle que l'élément touche** (règle 10) : on remonte depuis l'élément
+  lui-même jusqu'au premier fond non transparent ;
+- **un état qui n'existe pas ne se mesure pas** (règle 3) : chaque spécimen porte toutes les
+  classes que l'application lui donne vraiment — `.memo-case.vue.paire`, jamais `.paire` seule ;
+- **un chiffre ne décrit que son élément** (règle 5) : d'où une liste de spécimens plutôt
+  qu'une conclusion sur une variable ;
+- **un test qui ne peut pas échouer ne prouve rien** (règle 8) : deux spécimens sont
+  volontairement fautifs, et la page se déclare cassée s'ils ne sont pas signalés ;
+- le seuil vient de la **taille rendue** et pas de notre avis : 3 contre 1 à partir de
+  18,66 px en gras ou 24 px en maigre, 4,5 en dessous.
+
+**Elle a trouvé son premier faux positif toute seule, et c'était le mien** : elle annonçait
+1,00 pour `.btn` en comparant du blanc à la carte *derrière* le bouton, parce que je partais du
+parent. Un bouton porte son propre fond. L'erreur de la règle 11 — nommer l'élément qu'on
+modélise — commise dans l'outil qui sert à l'éviter.
+
+**Et elle se valide sur ce qu'on savait déjà** : elle retrouve la pastille du rail à 4,07 sur
+les 28, et le numéro d'un trait fait à 4,42 sur **une seule** combinaison, aster en jour,
+exactement la mesure faite à la main. Ces deux-là sont dans `VERIF_TOLERES` avec leur raison :
+un écart toléré doit rester affiché, sinon il devient un oubli.
+
+**Sept spécimens qu'elle signale et que personne n'avait mesurés** (au 12 décembre 2026, à
+corriger ou à tolérer, dans le fichier de Design) : `.say` 2,37 · `.carte-genre` 2,52 ·
+`.btn.red` 2,70 · `.btn` 3,00 · `.btn.green` 3,21 · le texte secondaire du rappel de
+sauvegarde 3,65 · le nom du thème sur une tuile `su` 4,23. Les trois boutons sont le même
+mécanisme que `.marque.revoir` : `--sur-accent` est une encre choisie pour l'accent, posée sur
+le rouge et sur le vert.
+
+La table du relevé n'a pas de CSS : c'est volontaire, on n'habille pas une page d'outil dans
+la feuille du site.
+
 ## Ce qui pourrait venir ensuite
 
 - Taper ce qu'on a entendu au lieu de choisir entre trois réponses. Trois réponses, on peut

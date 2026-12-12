@@ -57,13 +57,13 @@ function quiz(quoi) {
       const p = pick(phrases, 1)[0];
       pose.push({ type: 'Comprendre', q: `${HZ(p.hz, 'moyen', p.py)}<p class="sub">Que veut dire cette phrase ?</p>`, say: p.hz, bonne: p.fr, opts: options(p.fr, phrases.map((x) => x.fr)) });
     } else if (genre === 'fr-hz') {
-      pose.push({ type: 'Dire', q: `<p class="carte-q">${esc(w.fr)}</p><p class="sub">Comment l’écrit-on ?</p>`, say: w.hz, bonne: w.hz, opts: options(w.hz, liste.map((x) => x.hz)), chinois: true });
+      pose.push({ type: 'Dire', q: `<p class="carte-q">${esc(w.fr)}</p><p class="sub">Comment l’écrit-on ?</p>`, say: w.hz, bonne: w.hz, opts: options(w.hz, liste.map((x) => x.hz)), chinois: true, mot: w });
     } else if (genre === 'ecoute') {
-      pose.push({ type: 'Écouter', q: `<button class="btn gold gros" data-say="${esc(w.hz)}">🔊</button><p class="sub">Écoute et choisis le sens</p>`, say: w.hz, bonne: w.fr, opts: options(w.fr, liste.map((x) => x.fr)), auto: true });
+      pose.push({ type: 'Écouter', q: `<button class="btn gold gros" data-say="${esc(w.hz)}">🔊</button><p class="sub">Écoute et choisis le sens</p>`, say: w.hz, bonne: w.fr, opts: options(w.fr, liste.map((x) => x.fr)), auto: true, mot: w });
     } else if (genre === 'hz-py') {
-      pose.push({ type: 'Lire', q: `${HZ(w.hz, 'grand')}<p class="sub">Quel est son pinyin ?</p>`, say: w.hz, bonne: w.py, opts: options(w.py, liste.map((x) => x.py)), py: true });
+      pose.push({ type: 'Lire', q: `${HZ(w.hz, 'grand')}<p class="sub">Quel est son pinyin ?</p>`, say: w.hz, bonne: w.py, opts: options(w.py, liste.map((x) => x.py)), py: true, mot: w });
     } else {
-      pose.push({ type: 'Reconnaître', q: `${HZ(w.hz, 'grand')}<p class="sub">Que veut-il dire ?</p>`, say: w.hz, bonne: w.fr, opts: options(w.fr, liste.map((x) => x.fr)) });
+      pose.push({ type: 'Reconnaître', q: `${HZ(w.hz, 'grand')}<p class="sub">Que veut-il dire ?</p>`, say: w.hz, bonne: w.fr, opts: options(w.fr, liste.map((x) => x.fr)), mot: w });
     }
     pose[pose.length - 1].mot = w;
   });
@@ -115,6 +115,8 @@ function quiz(quoi) {
       });
       S.stats.q++; if (juste) S.stats.ok++;
       if (q.mot) noter(q.mot, juste); else addXP(juste ? 3 : 1);
+      // La réponse donnée dit ce qu'on confond, pas seulement qu'on s'est trompé.
+      if (!juste && q.mot && typeof confNoter === 'function') confNoter(q.mot.hz, choix);
       if (juste) bons++;
       const w = q.mot;
       $('#suite').hidden = false;
@@ -244,7 +246,10 @@ function chrono() {
     $$('.opt').forEach((b) => (b.onclick = () => {
       const juste = b.dataset.o === w.fr;
       b.classList.add(juste ? 'juste' : 'faux');
-      if (juste) { score++; addXP(1); } else { S.erreurs[w.hz] = (S.erreurs[w.hz] || 0) + 1; reste = Math.max(1, reste - 3); }
+      if (juste) { score++; addXP(1); } else {
+        S.erreurs[w.hz] = (S.erreurs[w.hz] || 0) + 1; reste = Math.max(1, reste - 3);
+        if (typeof confNoter === 'function') confNoter(w.hz, b.dataset.o);
+      }
       S.stats.q++; if (juste) S.stats.ok++;
       $('#score').textContent = `${score} ✓`;
       later(tirer, juste ? 120 : 500);
