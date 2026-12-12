@@ -719,6 +719,15 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
   font-size: 15px; font-weight: 800; fill: var(--muted); opacity: .45;
   text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 3;
 }
+/* Le numéro du trait qu'on s'apprête à tirer. Même gris, opacité pleine : il devient
+   lisible par son poids sans cesser de dire « pas encore fait » par sa couleur. Et il n'a
+   pas encore de pinceau sous lui, donc rien ne vient lui disputer son halo — le chiffre
+   d'un trait fait, lui, est posé sur son propre trait, où l'encre contre le pinceau tombe
+   à 1,11 : c'est le halo qui le sauve, et pas la grille. Mesuré sur les 28 : 4,54 au pire
+   contre le halo, 4,53 contre la grille nue, sans couleur neuve. La classe vient de
+   poserTraits(), tracer.js. Choisi par la lectrice le 12 décembre 2026, parmi trois
+   réponses dont celle-ci n'était pas la première. */
+.trace-nums text.suivant { opacity: 1; }
 .trace-nums text.fait { fill: var(--encre); opacity: 1; }
 .trace-encre .encre { fill: none; stroke: var(--blue); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .trace-encre .encre.faux { stroke: var(--red); opacity: .55; }

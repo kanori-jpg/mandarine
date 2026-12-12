@@ -118,7 +118,13 @@ function etatTrait(p, fait) {
 }
 function poserTraits(svg, jusque = -1) {
   svg.querySelectorAll('.pinceau').forEach((p, i) => etatTrait(p, i <= jusque));
-  svg.querySelectorAll('.trace-nums text').forEach((t, i) => t.classList.toggle('fait', i <= jusque));
+  // Trois états, et c'est voulu : fait à l'encre, le prochain en gris franc, les autres
+  // fantômes. Le numéro dont on a besoin est celui du trait qu'on s'apprête à tirer ; les
+  // suivants n'ont à dire que « pas encore ».
+  svg.querySelectorAll('.trace-nums text').forEach((t, i) => {
+    t.classList.toggle('fait', i <= jusque);
+    t.classList.toggle('suivant', i === jusque + 1);
+  });
 }
 // Certains navigateurs embarqués ne déclenchent jamais requestAnimationFrame : on prend
 // le premier des deux qui répond, l'image ou le minuteur.
@@ -153,7 +159,8 @@ function animerTrace(svg, { lent = false, depuis = 0, jusque = null, fini = null
   const suivant = () => {
     if (!svg.isConnected) return;
     if (i > dernier) { fini && fini(); return; }
-    if (nums[i]) nums[i].classList.add('fait');
+    if (nums[i]) { nums[i].classList.add('fait'); nums[i].classList.remove('suivant'); }
+    if (nums[i + 1]) nums[i + 1].classList.add('suivant');
     tracerUn(traits[i], lent, () => { i += 1; timers.push(setTimeout(suivant, lent ? 300 : 150)); });
   };
   suivant();

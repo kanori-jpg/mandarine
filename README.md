@@ -2043,18 +2043,42 @@ Contre le halo, le pire tombe à **4,42** sur une combinaison des vingt-huit. Ç
 monde que le 1,91 d'avant, et c'est le genre de détail qu'on ne voit qu'en lisant la règle
 jusqu'au bout.
 
-**Connu et pas corrigé**, deux choses, mesurées les 11 et 12 décembre 2026.
+**Et la dixième règle est sortie de là, en regardant où ces chiffres se posent vraiment.**
+Le numéro d'un trait fait est placé au départ de sa médiane, donc **sur le pinceau qui vient
+d'être tracé**. Mesurée contre le pinceau, son encre tombe à **1,11** et elle est recalée sur
+les 28 — sur certains thèmes `--encre` et `--accent` ont pratiquement la même luminance. Ce
+qui le sauve n'est ni la grille ni la carte : c'est son halo de 3 px. Un détail qui avait
+l'air d'une finition est la seule chose qui sépare ce chiffre de son propre trait.
 
-**Le numéro d'un trait à venir** est à `opacity: .45`, donc illisible : 2,03 à 2,27 sur les 28.
-Ce n'est pas un oubli. Et le chiffre qui manquait à la discussion : **il faudrait entre 81 et
-88 % d'opacité selon le thème pour passer 4,5**, donc il n'existe pas de compromis — à 85 % le
-« pas encore fait » a disparu. Pâle et lisible sont vraiment contraires ici.
+10. **La bonne surface n'est pas celle qu'on voit, c'est celle que l'élément touche — et elle
+    peut changer selon l'état du même élément.** Le chiffre fait touche son pinceau, le chiffre
+    à venir touche la grille nue. Même sélecteur, deux fonds, et une mesure qui n'en regarde
+    qu'un se croit complète.
 
-Reste une piste qui ne passe pas par l'opacité, et qui demande le jugement de Design : le
-numéro dont on a besoin n'est pas n'importe lequel des à-venir, c'est **le suivant**. Les
-autres peuvent rester des fantômes. `poserTraits()` (tracer.js) connaît déjà le rang —
-`i <= jusque` donne les faits, donc `i === jusque + 1` donne le prochain — et une classe de
-plus suffirait à rendre lisible celui-là seul.
+**Les trois états du numéro d'un trait.** Le numéro d'un trait à venir était à `opacity: .45`,
+donc illisible : 2,03 à 2,27 sur les 28. Le rendre lisible demandait **entre 81 et 88 %
+d'opacité selon le thème**, c'est-à-dire presque l'opacité pleine : il n'existait pas de
+compromis, et pâle et lisible étaient vraiment contraires. Mais la question était mal posée,
+parce que le numéro dont on a besoin n'est pas n'importe lequel des à-venir : **c'est le
+suivant**, celui du trait qu'on s'apprête à tirer. Les autres n'ont à dire que « pas encore ».
+
+D'où trois états au lieu de deux, choisis par la lectrice le 12 décembre 2026 parmi trois
+réponses : **fait** à l'encre, **le suivant** en gris franc (`.suivant`, `opacity: 1`, posé par
+`poserTraits()` sur `i === jusque + 1`), **les autres** fantômes à 45 %. Le suivant garde le
+gris `--muted` — celui qu'on venait de corriger — donc il devient lisible par son poids sans
+cesser de dire « pas encore fait » par sa couleur, et **sans qu'on ait inventé un ton de
+plus** : 4,54 au pire contre son halo, 4,53 contre la grille nue, aucune exception sur les 28.
+Et comme un trait à venir n'a pas encore de pinceau sous lui, le problème de la règle 10 ne
+le concerne pas.
+
+`animerTrace()` fait avancer les trois états pendant l'animation, pour que le gris franc suive
+le pinceau au lieu de rester sur le premier trait.
+
+**Connu et pas corrigé**, deux choses.
+
+Le numéro d'un trait fait tombe à **4,42** contre son halo sur une combinaison des vingt-huit,
+aster en mode jour — 0,08 sous le seuil, sur un thème dont la douceur est le propos. Le noter
+juste vaut mieux que le forcer.
 
 **La pastille du rail** est du blanc sur `--red`, soit 4,07 contre 1 pour du gras de 9,6 px.
 Elle se lit, et changer le rouge d'alerte touche tout le site.
