@@ -2270,7 +2270,30 @@ pleine, **4,71 à 15,54**, et pas faute de mieux. C'est l'encart qui avertit que
 progression tient dans un navigateur et nulle part ailleurs ; le registre secondaire était le
 mauvais choix au départ, et le corps du texte suffit à tenir la hiérarchie.
 
-**Les deux qui restent** sont des choix de dessin autant que des mesures. Le nom du thème sous
+**L'étiquette d'exercice, tranchée par la lectrice** (`397cc84`, v53) : `.carte-genre` passe
+de `--accent` à `--muted`, **2,52 → 4,54, zéro recalée**. C'est l'étiquette en majuscules
+au-dessus de chaque question — « À l'oreille », « Du français au chinois », « Lequel des
+deux ? », les types de questions HSK — donc la seule indication de ce qu'on attend d'elle sur
+une carte. Trois sorties lui ont été proposées avec leurs chiffres : `--muted` 4,54 pour
+garder le rang sans la couleur, `--encre` 5,48 pour la franchise, ou l'écart assumé. Elle a
+pris le gris.
+
+**État au 13 décembre 2026, mesuré et non supposé : 29 spécimens × 28 combinaisons = 812
+mesures, aucun spécimen sous le seuil.** Il reste trois écarts, tous décidés et inscrits dans
+`VERIF_TOLERES` avec leur raison : la pastille du rail à 4,07, l'étiquette du dictionnaire à
+4,23, le numéro d'un trait fait contre son halo à 4,42. Côté mécanismes, les quinze épreuves
+passent, neuf écritures refusées, progression intacte.
+
+17. **Refaire le calcul de l'autre avant de s'en servir.** Sur la dernière série, la
+    contre-mesure a rattrapé trois choses sur quatre : un `.carte-genre` à 3,24 mesuré contre
+    un fond transparent, un `.btn` relu à 3,00 sur une feuille périmée faute d'avoir vidé le
+    cache, et la description entière d'un élément, conclue depuis le nom de sa classe sans
+    ouvrir les fichiers qui l'emploient — avec le conseil inverse du bon qui en découlait.
+    Aucune des trois n'était une négligence ; toutes les trois auraient produit une correction
+    plausible et fausse. C'est la seule des dix-sept règles qui ne porte pas sur ce qu'on
+    mesure mais sur qui mesure, et c'est celle qui a le plus servi.
+
+**Les deux qui restaient** sont des choix de dessin autant que des mesures. Le nom du thème sous
 un mot su (4,23 sur brume, 4,40 sur aster, deux combinaisons sur 28) est **assumé et inscrit
 comme tel** dans `VERIF_TOLERES` : c'est une étiquette de catégorie, et lui donner l'encre
 pleine la mettrait au niveau du mot, qui est ce qu'on vient lire. Reste `.carte-genre` à
