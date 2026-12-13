@@ -544,7 +544,18 @@ main { max-width: 1000px; width: 100%; margin: 0 auto; padding: 24px 18px 190px;
 
 /* ============ Cartes ============ */
 .carte { text-align: center; }
-.carte-genre { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; font-weight: 900; color: var(--accent); margin-bottom: 12px; }
+/* Cette étiquette dit quel exercice on fait — « À l'oreille », « Du français au
+   chinois », « Lequel des deux ? », les types de questions HSK. C'est la seule
+   indication de ce qu'on attend, posée par app.js:687, confusions.js:127,
+   exercer.js, hsk.js et jeux.js. En --accent sur --card elle tombait à 2,52,
+   recalée sur dix combinaisons des vingt-huit — le pire relevé qui restait.
+   Je l'avais d'abord prise pour un ornement au-dessus d'un titre de roman, sur
+   la foi de son nom et de son voisinage dans ce fichier, sans regarder ce qui
+   la produit. Le conseil qui en découlait était l'inverse du bon.
+   Mesuré sur un spécimen réel : --muted 4,54 et --encre 5,48 passent les 28,
+   --accent-fonce 1,66 non. La lectrice a choisi --muted en sachant qu'elle
+   perdait la couleur du thème et gardait le rang d'étiquette. */
+.carte-genre { display: block; text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; font-weight: 900; color: var(--muted); margin-bottom: 12px; }
 .carte-face { min-height: 110px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .carte-q { font-size: 1.7rem; font-weight: 800; margin: 0; }
 .carte-dos { border-top: 1px dashed var(--line); padding-top: 14px; margin-top: 10px; }
