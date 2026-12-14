@@ -56,6 +56,7 @@ mur.js          « Les mots sur le mur » : ses 4 parties et ses 16 chapitres (c
 pluie.js        « La pluie de Yiwu » : ses 4 parties et ses 15 chapitres (contenu seul)
 jours.js        « Vingt jours » : ses 4 parties et ses 20 chapitres (contenu seul)
 ecart.js        « L’écart » : ses 4 parties et ses 15 chapitres (contenu seul)
+groupe.js       « Quitter le groupe » : ses 4 parties et ses 15 chapitres (contenu seul)
 aventure.js     le récit dont on décide : 5 actes, 15 scènes, 4 fins (contenu seul)
 temoins.js      l'enquête : 6 voix, 3 tours, 18 chapitres + l'aveu (contenu seul)
 documents.js    les 17 documents de « Dans la vraie vie » et leurs questions (contenu seul)
@@ -457,13 +458,15 @@ const LIVRES = [
   { id: 'pluie', data: PLUIE, cle: 'pluie', cleOu: 'pluieOu', em: '📘' },
   { id: 'jours', data: JOURS, cle: 'jours', cleOu: 'joursOu', em: '📙' },
   { id: 'ecart', data: ECART, cle: 'ecart', cleOu: 'ecartOu', em: '📓' },
+  { id: 'groupe', data: GROUPE, cle: 'groupe', cleOu: 'groupeOu', em: '📒' },
 ];
 ```
 
 Ajouter un livre, c’est ajouter une ligne ici et une balise dans `index.html` : l’étagère, les
 jauges, les signets, le compte des chapitres et jusqu’au « Cinq récits entiers » du
 chapeau se recalculent seuls. Chaque livre garde son coin dans `S` — `S.roman` / `S.romanOu`,
-`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu`, `S.jours` / `S.joursOu`, `S.ecart` / `S.ecartOu` : avancer dans l’un ne fait pas avancer les
+`S.mur` / `S.murOu`, `S.pluie` / `S.pluieOu`, `S.jours` / `S.joursOu`, `S.ecart` / `S.ecartOu`,
+`S.groupe` / `S.groupeOu` : avancer dans l’un ne fait pas avancer les
 autres, et on peut laisser un livre au chapitre 9 pendant des semaines sans le perdre.
 
 Sur l’étagère, les cartes portent `.roman-dos` en plus de `.roman-tete` : une page de titre

@@ -99,7 +99,7 @@ const defaults = () => ({
   xp: 0, yuan: 0, days: {}, streak: 0, lastDay: null, cards: {}, badges: [], best: { chrono: 0, memoire: 0, tons: 0, chercher: 0 },
   goal: 40, stats: { quiz: 0, q: 0, ok: 0 }, lecons: {}, jour: {}, cartesJour: null, erreurs: {}, mesMots: [], night: false, theme: 'encre',
   pinyinVu: [], clesVues: [], gramVues: [], decoVues: [], sansPinyin: false, trad: false, lastExport: null,
-  sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, roman: {}, romanOu: 0, mur: {}, murOu: 0, pluie: {}, pluieOu: 0, jours: {}, joursOu: 0, ecart: {}, ecartOu: 0, parler: {}, enquete: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
+  sonsAvis: {}, sonsRefaitVu: {}, tracesEcrites: [], histoires: {}, roman: {}, romanOu: 0, mur: {}, murOu: 0, pluie: {}, pluieOu: 0, jours: {}, joursOu: 0, ecart: {}, ecartOu: 0, groupe: {}, groupeOu: 0, parler: {}, enquete: {}, docs: {}, annonces: {}, tonsChanges: {}, histPy: false, histFr: false, paliers: {},
   voixHumaines: true, voixRefusees: {}, hskCible: null, hskCopies: [],
   pcFaites: null, pcJour: null,   // combien d'étapes du parcours étaient acquises, et le jour où ça a bougé
   cartesRaz: 0,                   // les cartes ont-elles été remises à zéro (voir plus bas)
