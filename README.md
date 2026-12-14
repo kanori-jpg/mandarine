@@ -74,6 +74,7 @@ parler.js       « À toi de parler » : les scènes, les choix, les aides, le j
 enqueter.js     « L'enquête » : les chapitres, les trois accusations, le chapitre 19
 signaler.js     le bouton 🚩 après chaque écoute et la page « Les sons »
 sw.js, pwa.js   le site hors connexion, l'application installable
+synchro.js      la progression d'un appareil à l'autre, par un gist secret du compte GitHub
 traces.js       fabriqué : le dessin de chaque caractère, trait par trait (1 Mo)
 composants.js   fabriqué : de quoi chaque caractère est fait (clé, parties, type) — 40 Ko
 audio/          les enregistrements de synthèse (zh/*.mp3), sons.js la table, index.json le suivi
@@ -255,6 +256,56 @@ Trois choix valent d'être dits :
 
 Le fichier est fabriqué par le navigateur et téléchargé localement : il ne part nulle part, et
 le rappel le dit — c'est la question que se pose n'importe qui devant un bouton « enregistrer ».
+
+## D'un appareil à l'autre
+
+Le fichier répond à la perte, pas au va-et-vient : on travaille le soir sur l'ordinateur, on
+ouvre le site dans le métro, et le téléphone est un débutant. **`synchro.js`** répond à ça, de
+la même façon que le site frère en hébreu : la progression est rangée dans un **gist secret**
+du compte GitHub, sous le nom `zhongwen-progression.json`. Chaque appareil garde son propre
+code d'accès (permission `gist` seulement), dans son navigateur et nulle part ailleurs — il
+n'est ni dans `S`, ni dans les fichiers de sauvegarde. Le réglage est à la fin de *Mes
+progrès*, sous l'enregistrement par fichier (l'ancre `#syncCarte`, posée par pages.js).
+
+L'envoi est la partie facile : quelques secondes après chaque `save()`, et tout de suite quand
+on quitte la page. **Le difficile, c'est la rencontre.** Deux appareils qui ont travaillé
+chacun de leur côté ne se remplacent pas l'un l'autre, ils fusionnent, et chaque sorte de
+donnée a sa règle :
+
+- **Ce qui monte prend le plus haut** : l'XP, les records, les statistiques, les jours
+  travaillés, les mots qui résistent.
+- **Une carte garde la boîte la plus avancée** — et, à boîte égale, la revue la plus lointaine.
+  Idem pour les points de grammaire.
+- **Ce qui est fait reste fait** : une histoire lue, un chapitre lu, une scène jouée, un
+  document compris, un palier réussi. `fusFait()` descend dans les objets à tous les étages,
+  parce que les formes diffèrent (`{ lu, date }`, `{ faites: {…} }`, `{ best, reussi, date }`) :
+  un booléen vrai quelque part reste vrai, un nombre prend le plus haut, et une date prend la
+  **plus ancienne** — c'est la première fois que la chose a été faite.
+- **Ce qui s'accumule se réunit** : badges, pinyin vu, clés vues, caractères tracés, mes mots.
+- **Les réglages viennent de l'appareil qui a servi en dernier** : le thème, l'objectif, le
+  pinyin caché, les yuans. Deux exceptions qui comptent : une progression **vide** ne l'emporte
+  jamais (un appareil tout neuf n'impose pas ses réglages à celui qui a tout fait), et la
+  **série de jours** est celle de l'appareil qui a travaillé le plus récemment, pas celle du
+  plus avancé.
+
+**Le seul cas qui demande de la méfiance est la remise à zéro.** Sans marque, l'autre appareil
+ramènerait tout à la synchronisation suivante, et le bouton rouge ne voudrait plus rien dire.
+La marque est `S.remiseAZero`, la date en millisecondes, posée aussi par la **restauration d'un
+fichier** — restaurer, c'est dire « voilà la vérité ». Quand les deux côtés ne portent pas la
+même, le plus ancien ne garde que les **signalements de sons** (`GARDES_REMISE`) : ce n'est pas
+de la progression, et les refaire un par un serait une peine. Et le fichier **change de nom** à
+chaque remise (`zhongwen-progression-<date>.json`), le site lisant toujours le plus récent : un
+appareil resté sur une vieille version, qui n'écrit que dans `zhongwen-progression.json`, ne
+peut plus rien faire revenir.
+
+Deux précautions encore. Ce qui arrive du gist passe par `nettoyer()`, qui ne garde que les
+clés connues de `defaults()` et du bon genre : un fichier abîmé ne peut pas casser le site au
+démarrage. Et la **première** fusion sur un appareil écrit d'abord l'ancienne progression dans
+`zhongwen-avant-synchro`, qu'aucun code ne relit : c'est une porte de sortie, pas une donnée.
+
+La progression fusionnée est mise en place **sans recharger la page** (`appliquer()`), et seules
+les pages d'ensemble sont redessinées — jamais un exercice, une leçon ou un chapitre en cours,
+jamais pendant qu'on écrit dans un champ.
 
 ## Le son
 
@@ -636,9 +687,17 @@ et c’est la première qui décide si la perte touche la lectrice ou seulement 
 elle se tranche dans le code, pas à l’usage : `save()` est un `localStorage.setItem` et rien
 d’autre (`app.js:99`), et le seul `fetch` sortant de tout le site est celui des sons signalés
 (`signaler.js:41`, vers `api/signalements`) — les autres sont ceux du service worker, qui ne
-va chercher que les fichiers du site. **Donc `S` ne quitte jamais le navigateur où il est
-né.** Le navigateur de tous les jours, sur l’ordinateur comme sur le téléphone, garde le sien
-et rien ne relie les deux : c’est l’architecture qui le garantit, pas la chance.
+va chercher que les fichiers du site. **Donc `S` ne quittait jamais le navigateur où il était
+né.** Le navigateur de tous les jours, sur l’ordinateur comme sur le téléphone, gardait le
+sien et rien ne reliait les deux : c’est l’architecture qui le garantissait, pas la chance.
+
+**Ce paragraphe a cessé d’être vrai le jour où `synchro.js` est arrivé**, et il vaut mieux le
+dire que le laisser périmer. Il reste vrai tant qu’on ne relie pas d’appareil : la
+synchronisation ne part pas toute seule, elle attend un code d’accès collé à la main sur
+*Mes progrès*. Une fois relié, `S` sort — vers un gist **secret** du compte GitHub de la
+lectrice, et nulle part ailleurs : pas de serveur à nous, rien à lire pour personne d’autre,
+et le code d’accès ne sert qu’à ça (permission `gist`, rien de plus). C’est le prix du
+va-et-vient entre l’ordinateur et le téléphone, et il se paie en connaissance de cause.
 
 **Et regarder un état peut l’abîmer, mais pas partout.** Vérifié en interceptant
 `Storage.prototype.setItem` pour *refuser* l’écriture au lieu de la subir, puis en se

@@ -623,6 +623,8 @@ function progres() {
     ${S.lastExport
       ? `<p class="sub">Dernière sauvegarde : ${new Date(S.lastExport).toLocaleString('fr-FR')}${sauveJours() ? ` — il y a ${sauveJours()} jour${sauveJours() > 1 ? 's' : ''}` : ' — aujourd’hui'}</p>`
       : '<p class="sub">Jamais enregistrée.</p>'}
+    <h3 class="mt">☁️ Entre mes appareils</h3>
+    <div id="syncCarte"></div>
   </section>
   <p class="sub center mt"><a href="#/credits">Crédits et mentions</a></p>`;
 
@@ -638,7 +640,9 @@ function progres() {
       try {
         const d = JSON.parse(r.result);
         if (!d || typeof d !== 'object' || d.xp === undefined) throw new Error('fichier');
-        S = Object.assign(defaults(), d); save();
+        S = Object.assign(defaults(), d);
+        S.remiseAZero = Date.now(); // la progression restaurée fait foi : la synchronisation ne ramène pas l'ancienne (synchro.js)
+        save();
         toast('Progression restaurée.');
         location.reload();
       } catch { toast('Ce fichier n’est pas une sauvegarde de Zhongwen.'); }
@@ -647,7 +651,7 @@ function progres() {
   };
   $('#remise').onclick = () => {
     if (!confirm('Tout remettre à zéro : XP, série, cartes, badges et mots ajoutés. C’est sans retour. Continuer ?')) return;
-    S = defaults(); save(); location.reload();
+    S = defaults(); S.remiseAZero = Date.now(); save(); location.reload();
   };
 }
 routes.progres = progres;
