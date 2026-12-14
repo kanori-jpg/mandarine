@@ -24,6 +24,12 @@
    toujours le plus récent, si bien qu'un appareil resté sur une vieille version du site,
    qui n'écrit que dans zhongwen-progression.json, ne peut plus rien faire revenir.
 
+   Un mot retiré de « Mes mots » demande la même méfiance, pour la même raison : absent ici,
+   présent là-bas, il ressemble à un mot neuf, et la fusion le remettrait. D'où S.mesMotsAjouts
+   et S.mesMotsRetires, deux dates par mot, tenues par-dessus ajouterMesMots() et
+   retirerMesMots() sans toucher à app.js : un mot retiré après son dernier ajout ne revient
+   pas, un mot rajouté après son retrait revient.
+
    La carte de réglage est à la fin de « Mes progrès », sous l'enregistrement par fichier
    (l'ancre #syncCarte, dans pages.js). */
 (() => {
@@ -96,6 +102,9 @@
           Object.entries(b || {}).forEach(([kk, x]) => { if (typeof x === 'number') a[kk] = Math.max(a[kk] || 0, x); }); return;
         case 'lastDay': case 'cartesJour': case 'pcJour': case 'lastExport':
           if ((b || '') > (a || '')) r[k] = b; return;
+        // Les dates d'ajout et de retrait d'un mot : la plus récente des deux appareils
+        case 'mesMotsAjouts': case 'mesMotsRetires':
+          Object.entries(b || {}).forEach(([w, d]) => { a[w] = Math.max(a[w] || 0, d || 0); }); return;
         // Mes mots : les deux listes réunies, sans doublon
         case 'mesMots': {
           if (!Array.isArray(a) || !Array.isArray(b)) return;
@@ -111,6 +120,11 @@
           // Les nombres (yuans, objectif) et les réglages (thème, nuit, pinyin) : ceux de l'appareil le plus récent
       }
     });
+    // Un mot retiré après son dernier ajout ne revient pas par l'autre appareil
+    if (Array.isArray(r.mesMots)) {
+      const ret = r.mesMotsRetires || {}, aj = r.mesMotsAjouts || {};
+      r.mesMots = r.mesMots.filter((m) => !ret[m[0]] || (aj[m[0]] || 0) > ret[m[0]]);
+    }
     // La série de jours : celle de l'appareil qui a travaillé le plus récemment
     if ((autre.lastDay || '') > (base.lastDay || '')) r.streak = autre.streak;
     return r;
@@ -118,11 +132,12 @@
 
   /* Ne garder que des clés connues, et du bon genre : un fichier abîmé ou écrit par une
      version plus vieille ne doit pas pouvoir casser le site au démarrage. */
+  const HORS_DEFAUTS = ['remiseAZero', 'mesMotsAjouts', 'mesMotsRetires']; // tenues par synchro.js, pas par app.js
   function nettoyer(p) {
     if (!estObj(p)) return null;
     const d = defaults(), net = {};
     Object.entries(p).forEach(([k, v]) => {
-      if (!(k in d) && k !== 'remiseAZero') return;
+      if (!(k in d) && !HORS_DEFAUTS.includes(k)) return;
       const ref = d[k];
       if (Array.isArray(ref) && !Array.isArray(v)) return;
       if (estObj(ref) && !estObj(v)) return;
@@ -157,12 +172,31 @@
   }
   const contenu = (progression, savedAt) => JSON.stringify({ application: 'zhongwen', version: 1, savedAt, appareil: nomAppareil(), progression });
 
+  /* ---------- « Mes mots » : garder la date de chaque ajout et de chaque retrait ----------
+     app.js ne les garde pas, et n'a pas à connaître la synchronisation : on se pose par-dessus
+     ses deux fonctions, que tout le site appelle par leur nom. */
+  const ajouterOrig = ajouterMesMots, retirerOrig = retirerMesMots;
+  ajouterMesMots = function (m) {
+    const pris = ajouterOrig.call(this, m);
+    if (pris) { S.mesMotsAjouts = S.mesMotsAjouts || {}; S.mesMotsAjouts[m[0]] = Date.now(); save(); }
+    return pris;
+  };
+  retirerMesMots = function (hz) {
+    S.mesMotsRetires = S.mesMotsRetires || {};
+    S.mesMotsRetires[hz] = Date.now();
+    return retirerOrig.call(this, hz);
+  };
+
   /* ---------- Mettre la progression fusionnée en place, sans recharger ---------- */
   function appliquer(p) {
     const avant = new Set((S.mesMots || []).map((m) => m[0]));
     Object.keys(p).forEach((k) => { S[k] = p[k]; });
     setItemOrig.call(localStorage, KEY, JSON.stringify(S));
-    // Les mots ajoutés sur l'autre appareil entrent aussi dans les cartes et le dictionnaire d'ici
+    const apres = new Set((S.mesMots || []).map((m) => m[0]));
+    // Les mots retirés sur l'autre appareil quittent aussi les cartes et le dictionnaire d'ici
+    // (la fonction d'origine : le retrait est déjà daté, il ne faut pas le redater)
+    avant.forEach((hz) => { if (!apres.has(hz)) retirerOrig(hz); });
+    // Et les mots ajoutés là-bas y entrent
     (S.mesMots || []).forEach((m) => { if (!avant.has(m[0])) inscrireMot(m); });
     if (typeof header === 'function') header();
     if (typeof majRail === 'function') majRail();

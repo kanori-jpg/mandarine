@@ -281,7 +281,8 @@ donnée a sa règle :
   parce que les formes diffèrent (`{ lu, date }`, `{ faites: {…} }`, `{ best, reussi, date }`) :
   un booléen vrai quelque part reste vrai, un nombre prend le plus haut, et une date prend la
   **plus ancienne** — c'est la première fois que la chose a été faite.
-- **Ce qui s'accumule se réunit** : badges, pinyin vu, clés vues, caractères tracés, mes mots.
+- **Ce qui s'accumule se réunit** : badges, pinyin vu, clés vues, caractères tracés, mes mots —
+  avec une réserve pour les derniers, dite plus bas.
 - **Les réglages viennent de l'appareil qui a servi en dernier** : le thème, l'objectif, le
   pinyin caché, les yuans. Deux exceptions qui comptent : une progression **vide** ne l'emporte
   jamais (un appareil tout neuf n'impose pas ses réglages à celui qui a tout fait), et la
@@ -298,9 +299,20 @@ chaque remise (`zhongwen-progression-<date>.json`), le site lisant toujours le p
 appareil resté sur une vieille version, qui n'écrit que dans `zhongwen-progression.json`, ne
 peut plus rien faire revenir.
 
+**« Mes mots » demandait la même méfiance que la remise à zéro**, et pour la même raison :
+réunir deux listes marche dans un sens seulement. Un mot **retiré** sur un appareil est absent
+ici, présent là-bas — il ressemble trait pour trait à un mot neuf, et la fusion le remettait.
+D'où `S.mesMotsAjouts` et `S.mesMotsRetires`, une date par mot dans chaque sens : **un mot
+retiré après son dernier ajout ne revient pas**, et un mot rajouté après son retrait revient.
+Les deux journaux sont tenus par synchro.js, qui se pose par-dessus `ajouterMesMots()` et
+`retirerMesMots()` — tout le site les appelle par leur nom, donc app.js n'a pas à connaître la
+synchronisation. Et quand la fusion fait partir un mot, `appliquer()` le sort aussi des cartes
+et du dictionnaire d'ici, avec la fonction d'origine : le retrait est déjà daté, le redater
+l'emporterait sur un rajout fait ailleurs.
+
 Deux précautions encore. Ce qui arrive du gist passe par `nettoyer()`, qui ne garde que les
-clés connues de `defaults()` et du bon genre : un fichier abîmé ne peut pas casser le site au
-démarrage. Et la **première** fusion sur un appareil écrit d'abord l'ancienne progression dans
+clés connues de `defaults()` — plus les trois que synchro.js tient lui-même (`HORS_DEFAUTS`) —
+et du bon genre : un fichier abîmé ne peut pas casser le site au démarrage. Et la **première** fusion sur un appareil écrit d'abord l'ancienne progression dans
 `zhongwen-avant-synchro`, qu'aucun code ne relit : c'est une porte de sortie, pas une donnée.
 
 La progression fusionnée est mise en place **sans recharger la page** (`appliquer()`), et seules
